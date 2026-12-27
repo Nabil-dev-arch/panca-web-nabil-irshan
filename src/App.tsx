@@ -1,0 +1,107 @@
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { AuthModal } from './components/AuthModal';
+import { AwakeningView } from './components/AwakeningView';
+import { PlatformNavbar } from './components/PlatformNavbar';
+import { GarudaIntroOverlay } from './components/three/GarudaIntroOverlay';
+import { PlatformProvider, usePlatform } from './context/PlatformContext';
+
+const KnowledgeView = lazy(() =>
+  import('./components/KnowledgeView').then((m) => ({ default: m.KnowledgeView }))
+);
+const DilemmaSimulatorView = lazy(() =>
+  import('./components/DilemmaSimulatorView').then((m) => ({
+    default: m.DilemmaSimulatorView,
+  }))
+);
+const PeoplesCourtView = lazy(() =>
+  import('./components/PeoplesCourtView').then((m) => ({
+    default: m.PeoplesCourtView,
+  }))
+);
+const ArenaView = lazy(() =>
+  import('./components/ArenaView').then((m) => ({ default: m.ArenaView }))
+);
+const JourneyView = lazy(() =>
+  import('./components/JourneyView').then((m) => ({ default: m.JourneyView }))
+);
+const ArchiveView = lazy(() =>
+  import('./components/ArchiveView').then((m) => ({ default: m.ArchiveView }))
+);
+
+function WorkspaceFallback() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="min-h-screen bg-[#F9F8F5] text-[#161616] flex flex-col items-center justify-center gap-3 pt-20"
+    >
+      <div
+        aria-hidden="true"
+        className="w-6 h-6 rounded-full border-2 border-[#161616]/15 border-t-[#B91C1C] animate-spin"
+      />
+      <p className="text-[11px] uppercase tracking-[0.2em] text-[#57534E]">
+        Memuat ruang Nusantara…
+      </p>
+    </div>
+  );
+}
+
+function PlatformWorkspace() {
+  const { activeSection, reducedMotion } = usePlatform();
+  const [introOpen, setIntroOpen] = useState<boolean>(() => !reducedMotion);
+
+  useEffect(() => {
+    if (reducedMotion && introOpen) {
+      setIntroOpen(false);
+    }
+  }, [reducedMotion, introOpen]);
+
+  const handleCloseIntro = useCallback(() => {
+    setIntroOpen(false);
+  }, []);
+
+  const handleReplayIntro = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setIntroOpen(true);
+  }, []);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F9F8F5] text-[#161616]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#161616] focus:text-[#F9F8F5] focus:text-xs focus:font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
+      >
+        Lewati ke konten utama
+      </a>
+
+      <GarudaIntroOverlay open={introOpen} onComplete={handleCloseIntro} />
+      <PlatformNavbar />
+      <AuthModal />
+
+      <main id="main-content" className="flex-1">
+        {activeSection === 'awakening' ? (
+          <AwakeningView onReplayIntro={handleReplayIntro} />
+        ) : (
+          <Suspense fallback={<WorkspaceFallback />}>
+            {activeSection === 'knowledge' && <KnowledgeView />}
+            {activeSection === 'simulator' && <DilemmaSimulatorView />}
+            {activeSection === 'court' && <PeoplesCourtView />}
+            {activeSection === 'arena' && <ArenaView />}
+            {activeSection === 'journey' && <JourneyView />}
+            {activeSection === 'archive' && <ArchiveView />}
+          </Suspense>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export function App() {
+  return (
+    <PlatformProvider>
+      <PlatformWorkspace />
+    </PlatformProvider>
+  );
+}
+
+export default App;
