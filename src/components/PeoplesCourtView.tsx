@@ -394,7 +394,7 @@ export function PeoplesCourtView() {
                       {activeCase.title}
                     </h2>
                     <p className="text-sm text-[#161616]/90 leading-relaxed">
-                      {activeCase.summary}
+                      {activeCase.background}
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[#161616]/10 text-xs">
                       <div className="p-3.5 rounded-lg bg-[#F9F8F5] border border-[#161616]/8 space-y-1">

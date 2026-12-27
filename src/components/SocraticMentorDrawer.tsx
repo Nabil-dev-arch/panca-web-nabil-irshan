@@ -65,13 +65,14 @@ export function SocraticMentorDrawer({
       const contentType = response.headers.get('content-type') || '';
       if (response.ok && contentType.includes('application/json')) {
         const data = (await response.json()) as { reply?: string };
-        if (data?.reply) {
+        const replyText = data?.reply;
+        if (typeof replyText === 'string' && replyText.trim()) {
           setMessages((prev) => [
             ...prev,
             {
               id: `m-${Date.now()}`,
               role: 'mentor',
-              content: data.reply,
+              content: replyText,
               mode: 'Gemini AI Live',
             },
           ]);
