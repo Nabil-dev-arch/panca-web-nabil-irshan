@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { usePlatform } from '../../context/PlatformContext';
@@ -26,6 +26,14 @@ export function ReadingDrawer({
   children,
 }: ReadingDrawerProps) {
   const { reducedMotion } = usePlatform();
+  const scrollBodyRef = useRef<HTMLDivElement | null>(null);
+
+  // Reset scroll posisi ke paling atas setiap kali drawer dibuka atau pindah modul
+  useEffect(() => {
+    if (open && scrollBodyRef.current) {
+      scrollBodyRef.current.scrollTop = 0;
+    }
+  }, [open, title, subtitle]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -99,7 +107,10 @@ export function ReadingDrawer({
               </button>
             </header>
 
-            <div className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-10 py-8 space-y-8">
+            <div
+              ref={scrollBodyRef}
+              className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-10 py-8 space-y-8"
+            >
               {children}
             </div>
           </motion.aside>

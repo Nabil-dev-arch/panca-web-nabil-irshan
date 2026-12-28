@@ -1,6 +1,5 @@
 import { FormEvent, useId, useState } from 'react';
 import { BookOpen, MessageSquareText, Send } from 'lucide-react';
-import { usePlatform } from '../context/PlatformContext';
 
 interface SocraticMentorDrawerProps {
   contextType: 'knowledge' | 'dilemma' | 'court';
@@ -14,14 +13,20 @@ interface DialogueMessage {
   role: 'user' | 'mentor';
   content: string;
   mode?: string;
-  sources?: string[];
 }
+
+const MAX_RETRIES = 2; // 1 percobaan awal + 2 kali retry otomatis
+const BUSY_MESSAGE = 'Server Gemini sedang sibuk, silahkan coba sesaat lagi.';
+
+const delay = (ms: number) =>
+  new Promise<void>((resolve) => {
+    window.setTimeout(resolve, ms);
+  });
 
 /**
  * Interactive Socratic dialogue widget inside ReadingDrawer.
  * Calls the secure server endpoint /api/socratic (Vercel Serverless Function)
- * which reads GEMINI_API_KEY from environment variables without exposing it to the browser.
- * Falls back cleanly to structured analysis when the endpoint is unavailable.
+ * with 2 automatic retries before showing a clean busy message.
  */
 export function SocraticMentorDrawer({
   contextType,
@@ -29,7 +34,6 @@ export function SocraticMentorDrawer({
   contextSummary,
   suggestedPrompts,
 }: SocraticMentorDrawerProps) {
-  const { askSocraticMentor } = usePlatform();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -49,61 +53,53 @@ export function SocraticMentorDrawer({
     setInput('');
     setLoading(true);
 
-    let errorReason = '';
     try {
-      const response = await fetch('/api/socratic', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contextType,
-          contextId,
-          contextSummary,
-          userPrompt: clean,
-        }),
-      });
+      for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
+        try {
+          const response = await fetch('/api/socratic', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contextType,
+              contextId,
+              contextSummary,
+              userPrompt: clean,
+            }),
+          });
 
-      const contentType = response.headers.get('content-type') || '';
-      if (response.ok && contentType.includes('application/json')) {
-        const data = (await response.json()) as { reply?: string };
-        const replyText = data?.reply;
-        if (typeof replyText === 'string' && replyText.trim()) {
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: `m-${Date.now()}`,
-              role: 'mentor',
-              content: replyText,
-              mode: 'Gemini AI Live',
-            },
-          ]);
-          return;
+          const contentType = response.headers.get('content-type') || '';
+          if (response.ok && contentType.includes('application/json')) {
+            const data = (await response.json()) as { reply?: string };
+            const replyText = data?.reply;
+            if (typeof replyText === 'string' && replyText.trim()) {
+              setMessages((prev) => [
+                ...prev,
+                {
+                  id: `m-${Date.now()}`,
+                  role: 'mentor',
+                  content: replyText.trim(),
+                  mode: 'Gemini AI Live',
+                },
+              ]);
+              return;
+            }
+          }
+        } catch {
+          // Lanjut ke percobaan berikutnya
+        }
+
+        if (attempt < MAX_RETRIES) {
+          await delay(600 * (attempt + 1));
         }
       }
 
-      if (contentType.includes('application/json')) {
-        const errData = (await response.json().catch(() => ({}))) as { error?: string };
-        errorReason = errData.error || `HTTP ${response.status}`;
-      } else {
-        errorReason =
-          'Endpoint /api/socratic tidak aktif (biasanya karena dijalankan lewat npm run dev biasa, bukan Vercel / npx vercel dev).';
-      }
-      throw new Error(errorReason);
-    } catch {
-      const res = await askSocraticMentor({
-        contextType,
-        contextId,
-        contextSummary,
-        userPrompt: clean,
-      });
-      const note = errorReason ? `[Catatan koneksi AI: ${errorReason}]\n\n` : '';
       setMessages((prev) => [
         ...prev,
         {
           id: `m-${Date.now()}`,
           role: 'mentor',
-          content: `${note}${res.reply}`,
-          mode: 'Mode Analisis Terstruktur',
-          sources: res.sources,
+          content: BUSY_MESSAGE,
+          mode: 'Koneksi Sibuk',
         },
       ]);
     } finally {

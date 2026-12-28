@@ -17,13 +17,21 @@ const STARTER_PROMPTS = [
   'Jelaskan Pasal 28E dan 28J dengan bahasa santai',
 ];
 
+const MAX_RETRIES = 2; // 1 percobaan awal + 2 kali retry otomatis
+const BUSY_MESSAGE = 'Server Gemini sedang sibuk, silahkan coba sesaat lagi.';
+
+const delay = (ms: number) =>
+  new Promise<void>((resolve) => {
+    window.setTimeout(resolve, ms);
+  });
+
 /**
  * Global floating Socratic AI chatbot accessible from every page.
- * Uses the secure server endpoint /api/socratic (Vercel Serverless Function)
- * and falls back cleanly to structured local analysis when offline.
+ * Calls /api/socratic (Vercel Serverless Function) with 2 automatic retries
+ * before showing a clean busy message.
  */
 export function FloatingSocraticWidget() {
-  const { activeSection, askSocraticMentor } = usePlatform();
+  const { activeSection } = usePlatform();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -60,48 +68,51 @@ export function FloatingSocraticWidget() {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/socratic', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contextType,
-          contextId: `floating-${activeSection}`,
-          contextSummary: `Pengguna sedang berada di halaman ${activeSection} platform Pancasila — The Humanity Test dan ingin berdiskusi, bertanya, atau mengadu argumen.`,
-          userPrompt: clean,
-        }),
-      });
+      for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
+        try {
+          const response = await fetch('/api/socratic', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contextType,
+              contextId: `floating-${activeSection}`,
+              contextSummary: `Pengguna sedang berada di halaman ${activeSection} platform Pancasila — The Humanity Test dan ingin berdiskusi, bertanya, atau mengadu argumen.`,
+              userPrompt: clean,
+            }),
+          });
 
-      const contentType = response.headers.get('content-type') || '';
-      if (response.ok && contentType.includes('application/json')) {
-        const data = (await response.json()) as { reply?: string };
-        if (typeof data?.reply === 'string' && data.reply.trim()) {
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: `m-${Date.now()}`,
-              role: 'mentor',
-              content: data.reply!.trim(),
-              mode: 'Gemini AI Live',
-            },
-          ]);
-          return;
+          const contentType = response.headers.get('content-type') || '';
+          if (response.ok && contentType.includes('application/json')) {
+            const data = (await response.json()) as { reply?: string };
+            if (typeof data?.reply === 'string' && data.reply.trim()) {
+              setMessages((prev) => [
+                ...prev,
+                {
+                  id: `m-${Date.now()}`,
+                  role: 'mentor',
+                  content: data.reply!.trim(),
+                  mode: 'Gemini AI Live',
+                },
+              ]);
+              return;
+            }
+          }
+        } catch {
+          // Lanjut ke percobaan berikutnya
+        }
+
+        if (attempt < MAX_RETRIES) {
+          await delay(600 * (attempt + 1));
         }
       }
-      throw new Error('Fallback ke analisis terstruktur');
-    } catch {
-      const res = await askSocraticMentor({
-        contextType,
-        contextId: `floating-${activeSection}`,
-        contextSummary: `Diskusi umum di halaman ${activeSection}.`,
-        userPrompt: clean,
-      });
+
       setMessages((prev) => [
         ...prev,
         {
           id: `m-${Date.now()}`,
           role: 'mentor',
-          content: res.reply,
-          mode: 'Mode Analisis Terstruktur',
+          content: BUSY_MESSAGE,
+          mode: 'Koneksi Sibuk',
         },
       ]);
     } finally {
