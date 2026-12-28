@@ -1,6 +1,7 @@
 import { Component, ErrorInfo, lazy, ReactNode, Suspense, useCallback, useEffect, useState } from 'react';
 import { AuthModal } from './components/AuthModal';
 import { AwakeningView } from './components/AwakeningView';
+import { FloatingSocraticWidget } from './components/FloatingSocraticWidget';
 import { PlatformNavbar } from './components/PlatformNavbar';
 import { GarudaIntroOverlay } from './components/three/GarudaIntroOverlay';
 import { PlatformProvider, usePlatform } from './context/PlatformContext';
@@ -77,6 +78,7 @@ function PlatformWorkspace() {
       <GarudaIntroOverlay open={introOpen} onComplete={handleCloseIntro} />
       <PlatformNavbar />
       <AuthModal />
+      <FloatingSocraticWidget />
 
       <main id="main-content" className="flex-1">
         {activeSection === 'awakening' ? (

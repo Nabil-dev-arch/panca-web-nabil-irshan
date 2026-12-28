@@ -27,22 +27,22 @@ const CHAPTERS: ReadonlyArray<{ id: ChapterId; num: string; label: string }> = [
 
 const DEFINITION_PILLARS = [
   {
-    tag: '01 · Yuridis',
+    tag: '01 · Sisi Hukum',
     title: 'Dasar Negara',
-    line: 'Fondasi tertinggi yang mengikat pembentukan hukum dan kebijakan publik Indonesia.',
-    ref: 'Pembukaan UUD 1945 Alinea Ke-4',
+    line: 'Aturan tertinggi yang menjadi fondasi semua undang-undang dan kebijakan pemerintah di Indonesia.',
+    ref: 'Tercantum di Pembukaan UUD 1945 Alinea ke-4',
   },
   {
-    tag: '02 · Etis',
+    tag: '02 · Sisi Moral',
     title: 'Pandangan Hidup',
-    line: 'Kompas moral warga dalam bersikap adil, bertoleransi, dan bergotong royong.',
-    ref: 'Weltanschauung Bangsa',
+    line: 'Pedoman bersikap bagi warga dalam kehidupan sehari-hari: adil, toleran, dan saling membantu.',
+    ref: 'Disebut Soekarno sebagai Weltanschauung (cara pandang hidup bangsa)',
   },
   {
-    tag: '03 · Dinamis',
+    tag: '03 · Sisi Zaman',
     title: 'Ideologi Terbuka',
-    line: 'Nilai dasarnya tetap, tetapi penerapannya selalu berdialog dengan tantangan zaman.',
-    ref: 'TAP MPR XVIII/MPR/1998',
+    line: 'Nilai intinya tetap, tapi penerapannya bisa dibahas dan disesuaikan dengan masalah zaman sekarang.',
+    ref: 'Ditegaskan TAP MPR XVIII/1998 (mencabut tafsir tunggal era Orde Baru)',
   },
 ];
 

@@ -7,72 +7,72 @@ export const COURT_CASES: CourtCase[] = [
     title: 'Mayoritas Tidak Selalu Benar',
     englishTitle: 'The Majority Is Not Always Right',
     subtitle:
-      'Gugatan Komunitas Budaya Mahasiswa terhadap Keputusan Pembatalan Festival Adat Berbasis Voting Mayoritas.',
+      'Gugatan mahasiswa budaya yang acara pentasnya dibatalkan gara-gara voting suara terbanyak.',
     isFictionalNote:
-      'Simulasi Peradilan Etis & Konstitusional Fiktif untuk Tujuan Edukasi, Bukan Nasihat Hukum Resmi. Rujukan pasal UUD NRI Tahun 1945 bersumber dari naskah konstitusi resmi.',
+      'Cerita simulasi sidang fiktif untuk belajar, bukan nasihat hukum resmi. Kutipan pasal UUD 1945 diambil dari naskah resmi.',
     background:
-      'Dewan Mahasiswa Universitas Nusantara mengesahkan Surat Keputusan pembatalan pentas budaya komunitas mahasiswa minoritas dalam Festival Kampus Tahunan setelah pemungutan suara terbuka di auditorium menghasilkan 312 suara setuju melarang dan 88 suara menolak. Alasan resmi dalam SK adalah "menjaga ketertiban mayoritas dan mencegah keributan media sosial".',
+      'Dewan Mahasiswa membatalkan pentas budaya kelompok mahasiswa minoritas di Festival Kampus setelah voting cepat menghasilkan 312 suara setuju membatalkan dan 88 suara menolak. Alasannya karena takut acara ricuh gara-gara komentar negatif dan ancaman dari beberapa akun tidak dikenal di media sosial.',
     coreConflict:
-      'Apakah legitimasi suara mayoritas dalam forum demokratis cukup untuk membatasi kebebasan berekspresi budaya warga kampus yang setara menurut konstitusi?',
+      'Apakah suara terbanyak boleh dipakai untuk membatalkan acara damai kelompok kecil yang sebenarnya tidak melanggar aturan?',
     parties: {
-      applicant: 'Aliansi Mahasiswa Kebinekaan Nusantara (Pemohon Hak Budaya)',
-      respondent: 'Presidium Dewan Mahasiswa & Komite Ketertiban Kampus (Termohon)',
+      applicant: 'Aliansi Mahasiswa Kebinekaan Nusantara (Pihak yang Menggugat)',
+      respondent: 'Pengurus Dewan Mahasiswa (Pihak yang Membatalkan Acara)',
     },
     timeline: [
       {
         date: '12 Agustus',
-        title: 'Persetujuan Awal Panitia',
+        title: 'Acara Awalnya Disetujui',
         detail:
-          'Proposal pentas musik tradisional dan pameran busana adat disetujui resmi oleh panitia acara tanpa catatan pelanggaran.',
+          'Proposal pentas musik dan pameran baju adat sudah disetujui resmi oleh panitia tanpa ada pelanggaran.',
       },
       {
         date: '29 Agustus',
-        title: 'Kampanye Disinformasi di Medsos',
+        title: 'Muncul Hoaks di Media Sosial',
         detail:
-          'Akun anonim menyebarkan narasi keliru bahwa pertunjukan tersebut membawa agenda separatisme dan menyinggung kelompok mayoritas.',
+          'Akun tidak dikenal menyebarkan kabar bohong bahwa acara tersebut akan memicu perpecahan dan menyinggung kelompok besar.',
       },
       {
         date: '2 September',
-        title: 'Voting Darurat & Pembatalan SK',
+        title: 'Voting Cepat & Pembatalan',
         detail:
-          'Dewan Mahasiswa menggelar voting kilat 15 menit tanpa memanggil perwakilan budaya untuk klarifikasi, lalu menerbitkan SK Pembatalan.',
+          'Dewan Mahasiswa langsung menggelar voting 15 menit tanpa mengajak panitia budaya bicara dulu, lalu membatalkan acara.',
       },
       {
         date: '5 September',
-        title: 'Permohonan Sidang Rakyat',
+        title: 'Masalah Dibawa ke Sidang',
         detail:
-          'Pemohon mengajukan keberatan atas dasar pelanggaran asas kesetaraan, kebebasan berekspresi, dan musyawarah yang adil.',
+          'Perwakilan budaya menggugat karena hak tampil mereka dicabut tanpa bukti dan tanpa diajak berdiskusi.',
       },
     ],
     evidences: [
       {
         id: 'ev-01-a',
         code: 'BUKTI P-01',
-        title: 'Proposal & Rundown Acara Terverifikasi',
+        title: 'Proposal & Daftar Isi Acara Asli',
         category: 'Dokumen',
         summary:
-          'Dokumen lengkap berisi lirik lagu rakyat, penjelasan filosofis tarian syukur panen, serta izin tertulis pimpinan fakultas sejak 12 Agustus.',
-        reliabilityNote: 'Asli & bertanda tangan panitia resmi; membantah tudingan muatan separatisme.',
+          'Berisi lirik lagu daerah, penjelasan tarian syukur panen, dan surat izin fakultas sejak 12 Agustus.',
+        reliabilityNote: 'Asli dan bertanda tangan resmi. Membuktikan tidak ada isi yang memecah belah.',
         supportsSide: 'Pemohon',
       },
       {
         id: 'ev-01-b',
         code: 'BUKTI T-01',
-        title: 'Berita Acara Voting Kuorum (312 vs 88)',
+        title: 'Catatan Hasil Voting (312 vs 88)',
         category: 'Dokumen',
         summary:
-          'Catatan kehadiran 400 perwakilan himpunan yang sah secara aturan organisasi mahasiswa dalam rapat pleno darurat.',
-        reliabilityNote: 'Sah secara administratif prosedur voting, namun berlangsung tanpa sesi klarifikasi Pemohon.',
+          'Hasil voting dari 400 perwakilan himpunan mahasiswa yang hadir dalam rapat darurat.',
+        reliabilityNote: 'Jumlah peserta memang sah menurut aturan rapat, tapi rapat tidak memberi kesempatan membela diri.',
         supportsSide: 'Termohon',
       },
       {
         id: 'ev-01-c',
         code: 'BUKTI N-01',
-        title: 'Tangkapan Layar Ancaman Kericuhan Anonim',
+        title: 'Screenshot Ancaman Akun Tanpa Nama',
         category: 'Data Lapangan',
         summary:
-          'Sekitar 14 unggahan akun anonim mengancam akan membubarkan acara secara paksa apabila pentas budaya tetap digelar.',
-        reliabilityNote: 'Menunjukkan adanya potensi ketegangan, namun sumber ancaman belum teridentifikasi berasal dari kampus.',
+          'Ada sekitar 14 unggahan dari akun palsu yang mengancam akan membubarkan acara kalau tetap diadakan.',
+        reliabilityNote: 'Memang ada ancaman ribut, tapi belum terbukti apakah pengancamnya benar-benar mahasiswa kampus ini.',
         supportsSide: 'Netral / Kontekstual',
       },
     ],
@@ -80,40 +80,40 @@ export const COURT_CASES: CourtCase[] = [
       {
         id: 'w-01-1',
         name: 'Maria Wenda',
-        role: 'Koordinator Pentas Budaya (Saksi Pemohon)',
+        role: 'Koordinator Pentas Budaya (Saksi Penggugat)',
         side: 'Pemohon / Korban',
         statement:
-          'Kami menyiapkan tarian persaudaraan ini selama empat bulan dengan dana swadaya. Saat rapat voting digelar, mikrofon kami dimatikan dan tidak diberi waktu 3 menit pun untuk menunjukkan teks acara asli.',
+          'Kami menyiapkan tarian ini empat bulan pakai uang patungan sendiri. Pas rapat voting, mikrofon kami dimatikan dan tidak dikasih waktu 3 menit pun untuk menunjukkan isi acara aslinya.',
         crossExamQuestion:
-          'Apakah Pemohon bersedia mengubah bagian acara jika ditemukan simbol yang memicu salah paham?',
+          'Kalau memang ada bagian acara yang bikin salah paham, apakah kalian mau menyesuaikannya?',
         crossExamAnswer:
-          'Kami sangat terbuka berdialog jika ada bukti nyata. Masalahnya, tidak ada satu pun simbol kami yang diperiksa, kami dihukum oleh gosip anonim.',
-        tensionPoint: 'Menyoroti ketiadaan hak jawab dan pengabaian prinsip musyawarah berkeadaban.',
+          'Kami terbuka banget untuk diskusi kalau ada bukti jelas. Masalahnya tidak ada yang mau mengecek isi acara kami, kami langsung dihukum gara-gara gosip di medsos.',
+        tensionPoint: 'Menunjukkan kelompok kecil tidak diberi kesempatan bicara sama sekali.',
       },
       {
         id: 'w-01-2',
         name: 'Bagus Prakoso',
-        role: 'Ketua Presidium Dewan Mahasiswa (Saksi Termohon)',
+        role: 'Ketua Dewan Mahasiswa (Saksi Tergugat)',
         side: 'Termohon / Pihak Berwenang',
         statement:
-          'Saya pribadi tidak membenci budaya mereka. Namun sebagai pimpinan, saya terikat hasil voting 78% anggota forum dan berkewajiban mencegah bentrokan fisik di lapangan.',
+          'Saya pribadi tidak benci budaya mereka. Tapi saya harus mengikuti hasil voting 78% anggota rapat dan menjaga supaya tidak terjadi keributan fisik di kampus.',
         crossExamQuestion:
-          'Mengapa Dewan memilih membatalkan acara korban ancaman daripada mengamankan acara dan menyelidiki pengancam?',
+          'Kenapa memilih membatalkan acara yang tidak salah, bukan mengamankan acara dan mencari siapa yang mengancam?',
         crossExamAnswer:
-          'Waktu persiapan sangat mepet dan mayoritas anggota forum saat itu memilih langkah paling aman agar festival keseluruhan tidak dibubarkan rektorat.',
-        tensionPoint: 'Mengungkap logika "mengorbankan minoritas demi meredam ancaman pihak lain" (*heckler’s veto*).',
+          'Waktunya mepet banget dan sebagian besar peserta rapat memilih jalan paling aman supaya seluruh festival tidak dibubarkan rektorat.',
+        tensionPoint: 'Memperlihatkan kebiasaan mengorbankan pihak yang tidak bersalah hanya karena takut pada pengancam.',
       },
     ],
     arguments: {
       applicantThesis: [
-        'Suara mayoritas tidak dapat mencabut hak konstitusional warga untuk mengekspresikan identitas budaya yang damai (Pasal 28E & 28I UUD 1945).',
-        'Pembatalan tanpa hak jawab melanggar prinsip permusyawaratan berhikmat kebijaksanaan (Sila ke-4).',
-        'Tunduk pada ancaman akun anonim menciptakan preseden berbahaya bahwa siapa pun bisa membungkam kelompok lain cukup dengan mengancam kericuhan.',
+        'Suara terbanyak tidak boleh dipakai untuk menghapus hak orang lain menampilkan budaya secara damai (Pasal 28E & 28I UUD 1945).',
+        'Membatalkan acara tanpa memberi kesempatan menjelaskan melanggar semangat musyawarah (Sila ke-4).',
+        'Kalau ancaman akun palsu selalu dituruti, nanti siapa pun bisa membubarkan acara orang cukup dengan mengancam ribut.',
       ],
       respondentThesis: [
-        'Keputusan diambil melalui kuorum demokratis sah sesuai Anggaran Dasar Organisasi.',
-        'Pasal 28J Ayat (2) UUD 1945 membolehkan pembatasan hak demi keamanan dan ketertiban umum.',
-        'Pengurus bertanggung jawab mencegah bentrokan fisik yang membahayakan ribuan mahasiswa lain.',
+        'Voting sudah sah sesuai aturan jumlah peserta rapat organisasi.',
+        'Pasal 28J Ayat (2) UUD 1945 membolehkan pembatasan hak kalau menyangkut keamanan dan ketertiban bersama.',
+        'Pengurus wajib mencegah bentrokan yang bisa membahayakan ribuan mahasiswa lain.',
       ],
     },
     legalRefs: [
@@ -122,7 +122,7 @@ export const COURT_CASES: CourtCase[] = [
         article: 'Pasal 28E Ayat (2) & (3) UUD NRI 1945',
         excerpt:
           'Setiap orang berhak atas kebebasan meyakini kepercayaan, menyatakan pikiran dan sikap sesuai dengan hati nuraninya, serta berserikat, berkumpul, dan mengeluarkan pendapat.',
-        relevance: 'Melindungi kebebasan ekspresi budaya dan berkumpul secara damai.',
+        relevance: 'Melindungi kebebasan menampilkan budaya dan berkumpul secara damai.',
         verifiedSource: 'Naskah UUD NRI Tahun 1945 (Amandemen Kedua)',
       },
       {
@@ -130,7 +130,7 @@ export const COURT_CASES: CourtCase[] = [
         article: 'Pasal 28I Ayat (2) UUD NRI 1945',
         excerpt:
           'Setiap orang berhak bebas dari perlakuan yang bersifat diskriminatif atas dasar apa pun dan berhak mendapatkan perlindungan terhadap perlakuan yang bersifat diskriminatif itu.',
-        relevance: 'Melarang penghapusan hak kelompok minoritas atas dasar identitas atau ketidaksukaan mayoritas.',
+        relevance: 'Melarang penghapusan hak kelompok kecil hanya karena tidak disukai kelompok besar.',
         verifiedSource: 'Naskah UUD NRI Tahun 1945 (Amandemen Kedua)',
       },
       {
@@ -138,44 +138,44 @@ export const COURT_CASES: CourtCase[] = [
         article: 'Pasal 28J Ayat (2) UUD NRI 1945',
         excerpt:
           'Pembatasan hak dengan undang-undang semata-mata untuk menjamin pengakuan serta penghormatan atas hak orang lain dan memenuhi tuntutan yang adil sesuai pertimbangan moral, nilai agama, keamanan, dan ketertiban umum dalam suatu masyarakat demokratis.',
-        relevance: 'Menuntut syarat proporsionalitas dan bukti nyata bila membatasi hak, tidak boleh atas dasar rumor.',
+        relevance: 'Membatasi hak orang harus masuk akal dan punya bukti nyata, bukan cuma gara-gara rumor.',
         verifiedSource: 'Naskah UUD NRI Tahun 1945 (Amandemen Kedua)',
       },
     ],
     philosophicalQuestions: [
-      'Apakah demokrasi Pancasila mengizinkan 78% suara menghapus hak dasar 22% warga yang tidak melakukan pelanggaran hukum?',
-      'Jika aparat/otoritas melarang acara damai karena takut pada pengancam kekerasan, siapa sebenarnya yang diberi kuasa?',
+      'Apakah demokrasi Pancasila membolehkan 78% orang menghapus hak dasar 22% orang yang tidak melanggar aturan?',
+      'Kalau panitia melarang acara damai cuma karena takut ancaman keributan, siapa sebenarnya yang menang?',
     ],
     verdictOptions: [
       {
         id: 'v-annul-protect',
-        label: 'Batalkan SK Dewan Mahasiswa & Pulihkan Hak Pentas dengan Pengamanan Kolektif',
+        label: 'Batalkan Larangan & Izinkan Pentas Tetap Jalan dengan Pengamanan Bersama',
         summary:
-          'Menyatakan voting mayoritas tidak sah apabila mencabut hak dasar ekspresi budaya tanpa bukti pelanggaran hukum; mewajibkan dialog klarifikasi dan pengamanan acara.',
+          'Voting tidak sah kalau mencabut hak dasar tanpa bukti pelanggaran. Acara tetap digelar dengan pengamanan panitia dan dialog terbuka.',
         constitutionalAlignment:
-          'Selaras dengan Sila ke-2, ke-3, ke-4 serta Pasal 28E dan 28I UUD 1945.',
+          'Cocok dengan Sila ke-2, ke-3, ke-4 serta Pasal 28E dan 28I UUD 1945.',
         dissentingRisk:
-          'Menuntut kesiapan pengamanan nyata dari penyelenggara agar kekhawatiran bentrokan tidak terwujud.',
+          'Panitia harus bekerja lebih siap mengamankan lokasi supaya ancaman tidak benar-benar terjadi.',
       },
       {
         id: 'v-conditional-defer',
-        label: 'Tunda Acara Sementara untuk Mediasi Wajib 14 Hari dengan Jaminan Tampil',
+        label: 'Tunda Acara 2 Minggu untuk Diskusi Wajib, Tapi Dijamin Tetap Tampil',
         summary:
-          'Menolak pembatalan permanen namun menunda acara selama 2 minggu untuk verifikasi terbuka lintas kelompok sebelum pentas tetap digelar.',
+          'Tidak dibatalkan selamanya, tapi ditunda sebentar agar semua pihak sempat mengecek isi acara bersama.',
         constitutionalAlignment:
-          'Menyeimbangkan kehati-hatian ketertiban (Pasal 28J) dan perlindungan hak budaya (Pasal 28I).',
+          'Mencoba menyeimbangkan kehati-hatian keamanan (Pasal 28J) dan hak tampil budaya (Pasal 28I).',
         dissentingRisk:
-          'Penundaan berpotensi tetap dianggap menyulitkan kelompok minoritas apabila jadwal festival utama sudah terlewat.',
+          'Tetap terasa merugikan kelompok budaya kalau jadwal utama festival keburu lewat.',
       },
       {
         id: 'v-uphold-majority',
-        label: 'Kuatkan SK Pembatalan Atas Dasar Kuorum Mayoritas dan Keamanan Umum',
+        label: 'Setujui Pembatalan Acara Demi Suara Terbanyak dan Rasa Aman',
         summary:
-          'Menerima argumen bahwa suara terbanyak dan pencegahan potensi gesekan lebih utama.',
+          'Menganggap keputusan voting terbanyak dan pencegahan keributan lebih penting.',
         constitutionalAlignment:
-          'Berisiko bertentangan dengan perlindungan anti-diskriminasi (Pasal 28I Ayat 2) dan hikmat kebijaksanaan (Sila 4).',
+          'Berisiko melanggar perlindungan anti-diskriminasi (Pasal 28I Ayat 2) dan semangat musyawarah (Sila 4).',
         dissentingRisk:
-          'Melegitimasi tirani mayoritas serta memberi insentif bagi ancaman anonim di masa depan.',
+          'Membuat kelompok kecil makin terpinggirkan dan ancaman akun palsu makin sering dipakai.',
       },
     ],
   },
@@ -185,55 +185,55 @@ export const COURT_CASES: CourtCase[] = [
     title: 'Harga Sebuah Pembangunan',
     englishTitle: 'The Price of Development',
     subtitle:
-      'Uji Kebijakan Penggusuran Kawasan Pesisir Nelayan Tradisional Demi Zona Logistik & Pelabuhan Baru.',
+      'Gugatan warga nelayan yang diminta pindah jauh dari laut demi proyek pelabuhan baru.',
     isFictionalNote:
-      'Simulasi Peradilan Etis & Konstitusional Fiktif untuk Tujuan Edukasi, Bukan Nasihat Hukum Resmi.',
+      'Cerita simulasi sidang fiktif untuk belajar, bukan nasihat hukum resmi.',
     background:
-      'Pemerintah Kota menetapkan kawasan pesisir Kampung Karang sebagai Zona Strategis Pelabuhan Terpadu. Proyek ini diproyeksikan meningkatkan pendapatan daerah 35% dan menyerap 6.500 tenaga kerja baru. Namun 220 kepala keluarga nelayan tradisional menerima surat pengosongan 30 hari dengan kompensasi hanya berupa ganti bangunan kayu tanpa mengganti akses melaut dan jaminan pemulihan mata pencaharian.',
+      'Pemerintah Kota mau membangun pelabuhan baru di pesisir Kampung Karang. Proyek ini diperkirakan menaikkan pemasukan daerah 35% dan membuka 6.500 lowongan kerja. Masalahnya, 220 keluarga nelayan disuruh pindah dalam 30 hari dan cuma dapat ganti uang bangunan rumah, tanpa tempat baru untuk menaruh perahu dan melaut.',
     coreConflict:
-      'Bagaimana menguji batas antara kepentingan pertumbuhan ekonomi publik dengan hak atas penghidupan layak dan martabat warga rentan?',
+      'Sejauh mana kepentingan ekonomi kota boleh mengorbankan mata pencaharian warga kecil yang tinggal di sana sejak lama?',
     parties: {
-      applicant: 'Paguyuban Nelayan Kampung Karang (Pemohon Hak Hidup Layak)',
-      respondent: 'Otoritas Pembangunan Pelabuhan & Pemerintah Kota (Termohon)',
+      applicant: 'Paguyuban Nelayan Kampung Karang (Pihak yang Menggugat)',
+      respondent: 'Pengelola Pelabuhan & Pemerintah Kota (Pihak Pengembang)',
     },
     timeline: [
       {
         date: 'Januari',
-        title: 'Penetapan Lokasi Sepihak',
-        detail: 'Peta zonasi pelabuhan terbit sebelum konsultasi publik menyentuh RT pesisir.',
+        title: 'Lokasi Proyek Ditetapkan Sepihak',
+        detail: 'Peta proyek pelabuhan terbit sebelum warga pesisir pernah diajak berdiskusi.',
       },
       {
         date: 'Maret',
-        title: 'Tawaran Kompensasi Bangunan',
+        title: 'Tawaran Ganti Uang Bangunan',
         detail:
-          'Tim penilai menawarkan kompensasi tunai setara material rumah, jauh di bawah biaya membeli hunian dekat laut.',
+          'Warga hanya ditawari uang senilai bahan bangunan rumah, jauh dari cukup untuk beli tempat tinggal dekat laut.',
       },
       {
         date: 'April',
-        title: 'Surat Peringatan Pengosongan',
+        title: 'Surat Peringatan Pindah 30 Hari',
         detail:
-          'Warga yang menolak dipindahkan ke rumah susun berjarak 18 km dari pantai diberi tenggat 30 hari.',
+          'Warga yang menolak dipindah ke rumah susun berjarak 18 km dari pantai diberi batas waktu 30 hari.',
       },
     ],
     evidences: [
       {
         id: 'ev-02-a',
         code: 'BUKTI P-01',
-        title: 'Studi Dampak Sosial Independen Universitas',
+        title: 'Hasil Riset Kampus Tentang Dampak ke Warga',
         category: 'Data Lapangan',
         summary:
-          'Menunjukkan 84% keluarga nelayan akan kehilangan 70% pendapatan jika dipindah 18 km ke pedalaman tanpa tambatan perahu.',
-        reliabilityNote: 'Riset akademik terukur dengan survei seluruh 220 KK terdampak.',
+          '84% keluarga nelayan akan kehilangan 70% penghasilan kalau dipindah 18 km jauh dari laut tanpa dermaga perahu.',
+        reliabilityNote: 'Survei langsung ke seluruh 220 keluarga terdampak.',
         supportsSide: 'Pemohon',
       },
       {
         id: 'ev-02-b',
         code: 'BUKTI T-01',
-        title: 'Proyeksi Ekonomi Regional 10 Tahun',
+        title: 'Rencana Manfaat Ekonomi 10 Tahun',
         category: 'Dokumen',
         summary:
-          'Dokumen kelayakan ekonomi yang memproyeksikan penurunan biaya logistik pangan regional hingga 18% bagi 1,2 juta penduduk.',
-        reliabilityNote: 'Proyeksi makroekonomi sah, namun belum memasukkan biaya pemulihan sosial nelayan.',
+          'Memperkirakan ongkos kirim barang dan pangan daerah bisa turun sampai 18% untuk 1,2 juta warga kota.',
+        reliabilityNote: 'Hitungan ekonominya masuk akal, tapi belum memasukkan biaya pemulihan hidup nelayan.',
         supportsSide: 'Termohon',
       },
     ],
@@ -241,38 +241,38 @@ export const COURT_CASES: CourtCase[] = [
       {
         id: 'w-02-1',
         name: 'Pak Idris (61)',
-        role: 'Nelayan Turun-Temurun Kampung Karang',
+        role: 'Nelayan Kampung Karang',
         side: 'Pemohon / Korban',
         statement:
-          'Kami tidak menolak kemajuan kota. Tetapi jika kami dilempar ke rumah susun jauh dari laut dengan uang cukup untuk makan 6 bulan, ke mana kami mencari nafkah? Pembangunan kok memiskinkan warga?',
+          'Kami nggak menolak kota makin maju. Tapi kalau kami dipindah jauh dari laut dengan uang cuma cukup makan 6 bulan, kami mau kerja apa? Masa pembangunan malah bikin warga miskin?',
         crossExamQuestion:
-          'Jika pemerintah menyiapkan dermaga nelayan khusus dan pelatihan kerja alternatif di dekat area pelabuhan, apakah warga bersedia berunding?',
+          'Kalau pemerintah bikinkan dermaga nelayan khusus dan pelatihan kerja di dekat pelabuhan, apakah warga mau diajak berunding?',
         crossExamAnswer:
-          'Sejak awal kami meminta diajak bicara seperti manusia, bukan disuruh tanda tangan formulir pengosongan.',
-        tensionPoint: 'Menegaskan perbedaan antara "ganti rugi fisik" dan "pemulihan martabat hidup".',
+          'Dari awal kami cuma minta diajak bicara baik-baik seperti manusia, bukan langsung disuruh tanda tangan surat pindah.',
+        tensionPoint: 'Menjelaskan beda antara sekadar "bayar harga rumah" dan "memastikan warga tetap bisa hidup layak".',
       },
       {
         id: 'w-02-2',
         name: 'Ir. Nadia Kusuma',
-        role: 'Direktur Perencanaan Kota (Termohon)',
+        role: 'Direktur Perencanaan Kota',
         side: 'Termohon / Pihak Berwenang',
         statement:
-          'Anggaran daerah terbatas dan jadwal investor memiliki tenggat ketat. Jika setiap proyek harus memenuhi seluruh tuntutan tambahan warga, pembangunan publik akan macet.',
+          'Uang daerah terbatas dan investor punya target waktu ketat. Kalau semua tambahan permintaan warga dituruti, pembangunan bisa macet.',
         crossExamQuestion:
-          'Berapa persen biaya tambahan yang diperlukan untuk membangun dermaga nelayan baru dan perumahan dekat pesisir dibanding total nilai proyek?',
+          'Sebenarnya butuh tambahan biaya berapa persen untuk bikin dermaga nelayan dan hunian dekat pantai?',
         crossExamAnswer:
-          'Sekitar 3,8% dari nilai total investasi, namun hal itu memerlukan revisi desain tata ruang yang memakan waktu 4 bulan.',
-        tensionPoint: 'Terungkap bahwa pemulihan hak nelayan secara teknis mungkin dilakukan (3,8% anggaran).',
+          'Sekitar 3,8% dari total biaya proyek, tapi desainnya harus diubah dulu sekitar 4 bulan.',
+        tensionPoint: 'Terungkap bahwa solusi buat nelayan sebenarnya sangat terjangkau (cuma 3,8% anggaran).',
       },
     ],
     arguments: {
       applicantThesis: [
-        'Pasal 27 Ayat (2) dan Pasal 33 UUD 1945 menuntut pembangunan untuk sebesar-besar kemakmuran rakyat, bukan mengorbankan warga rentan menjadi miskin baru.',
-        'Penggusuran tanpa partisipasi bermakna (*meaningful participation*) melanggar Sila ke-2 dan ke-4.',
+        'Pasal 27 Ayat (2) dan Pasal 33 UUD 1945 mengharuskan pembangunan untuk kesejahteraan rakyat, bukan bikin warga kecil tambah miskin.',
+        'Memindahkan warga tanpa mengajak bicara melanggar Sila ke-2 dan ke-4.',
       ],
       respondentThesis: [
-        'Kepentingan publik skala kota (1,2 juta warga) memerlukan infrastruktur logistik modern.',
-        'Pemkot telah menyediakan unit rusun sewa dan ganti rugi bangunan sesuai ketentuan nilai aset fisik.',
+        'Kebutuhan 1,2 juta warga kota butuh pelabuhan modern supaya ekonomi dan barang lancar.',
+        'Pemerintah sudah menyiapkan rumah susun sewa dan ganti uang bangunan sesuai hitungan.',
       ],
     },
     legalRefs: [
@@ -281,7 +281,7 @@ export const COURT_CASES: CourtCase[] = [
         article: 'Pasal 27 Ayat (2) & Pasal 28H Ayat (1) UUD NRI 1945',
         excerpt:
           'Tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan serta berhak hidup sejahtera lahir dan batin.',
-        relevance: 'Kompensasi pengadaan tanah tidak boleh menghancurkan sumber penghidupan dasar warga.',
+        relevance: 'Uang ganti rugi tidak boleh memutus sumber penghidupan utama warga.',
         verifiedSource: 'Naskah UUD NRI Tahun 1945',
       },
       {
@@ -289,36 +289,36 @@ export const COURT_CASES: CourtCase[] = [
         article: 'Pasal 33 Ayat (3) UUD NRI 1945',
         excerpt:
           'Bumi dan air dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat.',
-        relevance: 'Menempatkan kesejahteraan rakyat (termasuk rakyat pesisir) sebagai tujuan utama pengelolaan ruang.',
+        relevance: 'Pembangunan harus mensejahterakan rakyat, termasuk nelayan pesisir.',
         verifiedSource: 'Naskah UUD NRI Tahun 1945',
       },
     ],
     philosophicalQuestions: [
-      'Apakah keadilan sosial (Sila 5) membenarkan penderitaan 220 keluarga miskin demi keuntungan ekonomi warga kota yang sudah lebih mapan?',
-      'Apa bedanya "ganti rugi" (membayar benda mati) dengan "ganti untung bermartabat" (memulihkan masa depan manusia)?',
+      'Apakah adil membuat 220 keluarga nelayan sengsara demi menguntungkan ekonomi warga kota yang sudah lebih mapan?',
+      'Apa beda antara membayar harga tembok rumah dengan memulihkan mata pencaharian orang?',
     ],
     verdictOptions: [
       {
         id: 'v-suspend-redesign',
-        label: 'Tangguhkan Pengosongan & Wajibkan Desain Inklusif + Pemulihan Nafkah (Alokasi 3,8%)',
+        label: 'Tunda Penggusuran & Wajibkan Desain Ulang dengan Dermaga Nelayan (+3,8% Biaya)',
         summary:
-          'Melarang penggusuran paksa hingga pemerintah merevisi desain yang menyertakan kampung nelayan modern/dermaga khusus serta kompensasi memulihkan penghidupan.',
-        constitutionalAlignment: 'Mengintegrasikan Pasal 33, Pasal 27(2), Sila ke-2, ke-4, dan ke-5 secara utuh.',
-        dissentingRisk: 'Menunda peluncuran investasi pelabuhan selama sekitar 4 bulan.',
+          'Tidak boleh ada penggusuran paksa sampai pemerintah menyiapkan tempat tinggal dekat pantai dan dermaga khusus agar nelayan tetap bisa bekerja.',
+        constitutionalAlignment: 'Selaras penuh dengan Pasal 33, Pasal 27(2), serta Sila ke-2, ke-4, dan ke-5.',
+        dissentingRisk: 'Jadwal mulai proyek pelabuhan mundur sekitar 4 bulan.',
       },
       {
         id: 'v-allow-strict-comp',
-        label: 'Izinkan Proyek Lanjut dengan Syarat Kenaikan Kompensasi Tunai Tanpa Relokasi Pesisir',
-        summary: 'Mempercepat proyek namun mewajibkan kenaikan santunan finansial serta dana transisi 2 tahun.',
-        constitutionalAlignment: 'Mengurangi kerugian finansial, meski tetap memutus ikatan budaya laut nelayan.',
-        dissentingRisk: 'Uang tunai sering habis sebelum nelayan berhasil beradaptasi dengan profesi baru.',
+        label: 'Lanjutkan Proyek dengan Syarat Uang Ganti Rugi Dinaikkan untuk Modal Pindah Profesi',
+        summary: 'Proyek tetap cepat jalan, tapi warga dapat uang tunai lebih besar dan bantuan biaya hidup 2 tahun.',
+        constitutionalAlignment: 'Membantu secara uang, meski nelayan tetap terpisah jauh dari laut.',
+        dissentingRisk: 'Uang tunai rawan habis sebelum warga berhasil menemukan pekerjaan baru.',
       },
       {
         id: 'v-reject-applicant',
-        label: 'Tolak Gugatan Pemohon Demi Kepentingan Makroekonomi Kota',
-        summary: 'Menyetujui pengosongan sesuai jadwal dengan paket rusun yang sudah disiapkan Pemkot.',
-        constitutionalAlignment: 'Lemah pada dimensi Sila ke-2 dan ke-5 karena membiarkan kelompok rentan terpinggirkan.',
-        dissentingRisk: 'Melahirkan kemiskinan struktural baru dan preseden pengabaian partisipasi rakyat.',
+        label: 'Tolak Gugatan Nelayan Demi Kemajuan Ekonomi Kota',
+        summary: 'Menyetujui jadwal pengosongan sesuai rencana awal pemerintah.',
+        constitutionalAlignment: 'Lemah pada Sila ke-2 dan ke-5 karena membiarkan warga kecil terpinggirkan.',
+        dissentingRisk: 'Ratusan keluarga berisiko jatuh miskin dan makin tidak percaya pada pemerintah.',
       },
     ],
   },
@@ -328,53 +328,53 @@ export const COURT_CASES: CourtCase[] = [
     title: 'Kesetaraan di Hadapan Hukum',
     englishTitle: 'Equality Before the Law',
     subtitle:
-      'Uji Ketimpangan Penegakan Hukum Antara Warga Biasa dan Terdakwa Berstatus Pejabat/Konglomerat dalam Kasus Perbuatan Serupa.',
+      'Perbandingan perlakuan hukum antara kurir harian biasa dan direktur perusahaan kaya.',
     isFictionalNote:
-      'Simulasi Peradilan Etis & Konstitusional Fiktif untuk Tujuan Edukasi, Bukan Nasihat Hukum Resmi.',
+      'Cerita simulasi sidang fiktif untuk belajar, bukan nasihat hukum resmi.',
     background:
-      'Dalam dua bulan yang sama di wilayah hukum yang sama, Dimas (kurir harian, usia 22) ditahan 90 hari dan dituntut 2 tahun penjara atas tuduhan pemalsuan dokumen izin pengangkutan barang senilai Rp4 juta karena desakan atasan. Di sisi lain, Surya (direktur perusahaan besar sekaligus donor utama yayasan daerah) yang terbukti menandatangani surat izin limbah fiktif bernilai ratusan juta rupiah hanya dikenai wajib lapor dan denda administratif ringan.',
+      'Di kota yang sama, Dimas (kurir harian, 22 tahun) ditahan 90 hari dan dituntut 2 tahun penjara karena membawa surat jalan palsu senilai Rp4 juta akibat disuruh atasannya. Di saat yang sama, Surya (direktur perusahaan besar yang sering menyumbang dana daerah) terbukti menandatangani surat limbah palsu bernilai ratusan juta rupiah, tapi tidak ditahan dan hanya disuruh bayar denda ringan.',
     coreConflict:
-      'Bagaimana menegakkan Pasal 27 Ayat (1) dan Pasal 28D Ayat (1) UUD 1945 ketika kekuasaan ekonomi-politik memengaruhi standar perlakuan hukum?',
+      'Bagaimana menjaga agar hukum berlaku adil bagi semua orang (Pasal 27 & 28D UUD 1945) tanpa membedakan kaya atau miskin?',
     parties: {
-      applicant: 'Tim Advokasi Warga & Pengawas Peradilan Publik (Pemohon Kesetaraan)',
-      respondent: 'Majelis Pemeriksa & Penuntut Regional (Termohon)',
+      applicant: 'Tim Pendamping Warga & Pengawas Hukum (Pihak yang Menggugat)',
+      respondent: 'Majelis Pemeriksa & Penuntut Daerah (Pihak Penegak Hukum)',
     },
     timeline: [
       {
         date: '5 Mei',
-        title: 'Penahanan Langsung Kurir Dimas',
-        detail: 'Dimas langsung ditahan tanpa pengacara pendamping dengan alasan dikhawatirkan menghilangkan barang bukti.',
+        title: 'Kurir Dimas Langsung Ditahan',
+        detail: 'Dimas ditahan tanpa didampingi pengacara dengan alasan takut menghilangkan barang bukti.',
       },
       {
         date: '19 Mei',
-        title: 'Pemeriksaan Direktur Surya',
-        detail: 'Didampingi 4 kuasa hukum, tidak ditahan dengan jaminan "tokoh masyarakat kooperatif" dan pengembalian denda administrasi.',
+        title: 'Direktur Surya Tidak Ditahan',
+        detail: 'Datang bersama 4 pengacara, dianggap kooperatif, lalu cukup bayar denda tanpa masuk sel.',
       },
       {
         date: '10 Juni',
-        title: 'Petisi Ketimpangan Hukum',
-        detail: 'Publik mempertanyakan mengapa dampak kerusakan publik jauh lebih besar justru diperlakukan jauh lebih lunak.',
+        title: 'Warga Protes Ketimpangan',
+        detail: 'Masyarakat mempertanyakan kenapa kerugian yang jauh lebih besar malah dihukum jauh lebih ringan.',
       },
     ],
     evidences: [
       {
         id: 'ev-03-a',
         code: 'BUKTI P-01',
-        title: 'Matriks Perbandingan Berkas Perkara & Dampak Kerugian',
+        title: 'Perbandingan Dua Kasus Secara Langsung',
         category: 'Dokumen',
         summary:
-          'Membandingkan unsur kesengajaan, nilai kerugian publik, dan alasan penahanan dua berkas perkara tersebut secara berdampingan.',
-        reliabilityNote: 'Data putusan sela dan berita acara resmi yang diverifikasi publik.',
+          'Membandingkan niat pelaku, besar kerugian bagi warga, dan alasan penahanan antara kasus Dimas dan kasus Surya.',
+        reliabilityNote: 'Diambil dari catatan resmi pengadilan yang bisa dicek publik.',
         supportsSide: 'Pemohon',
       },
       {
         id: 'ev-03-b',
         code: 'BUKTI T-01',
-        title: 'Surat Jaminan Kooperatif & Pembayaran Pemulihan Denda',
+        title: 'Surat Jaminan & Bukti Bayar Denda Perusahaan',
         category: 'Dokumen',
         summary:
-          'Perusahaan Surya telah menyetorkan denda administratif dan memiliki alamat serta jaminan penahanan yang jelas.',
-        reliabilityNote: 'Menunjukkan syarat objektif tidak ditahan terpenuhi secara teknis bagi Surya, tetapi fasilitas jaminan yang sama tidak ditawarkan kepada Dimas.',
+          'Perusahaan Surya sudah melunasi denda dan punya alamat serta penjamin yang jelas.',
+        reliabilityNote: 'Menjelaskan kenapa Surya tidak ditahan, tapi kesempatan jaminan yang sama tidak pernah ditawarkan ke Dimas.',
         supportsSide: 'Termohon',
       },
     ],
@@ -382,37 +382,37 @@ export const COURT_CASES: CourtCase[] = [
       {
         id: 'w-03-1',
         name: 'Dimas Santoso',
-        role: 'Kurir Harian (Terdakwa A)',
+        role: 'Kurir Harian',
         side: 'Pemohon / Korban',
         statement:
-          'Saya hanya membawa truk barang dan takut dipecat jika menolak surat jalan dari mandor. Saya tidak punya uang jaminan maupun pengacara untuk membela diri.',
-        crossExamQuestion: 'Mengapa Anda tidak melapor saat tahu surat jalan itu bermasalah?',
+          'Saya cuma nyetir truk barang dan takut dipecat kalau menolak surat jalan dari mandor. Saya nggak punya uang jaminan ataupun pengacara untuk membela diri.',
+        crossExamQuestion: 'Kenapa tidak melapor waktu tahu surat jalannya bermasalah?',
         crossExamAnswer:
-          'Anak saya baru lahir di rumah sakit, dan saya baru sadar surat itu bermasalah di pos pemeriksaan, bukan niat menipu negara.',
-        tensionPoint: 'Menunjukkan ketimpangan akses bantuan hukum dan kerentanan relasi kuasa pekerja.',
+          'Anak saya baru lahir di rumah sakit. Saya baru tahu surat itu palsu waktu dicek di jalan, bukan niat menipu.',
+        tensionPoint: 'Memperlihatkan betapa sulitnya orang kecil mendapat pembelaan hukum.',
       },
       {
         id: 'w-03-2',
         name: 'Jaksa R. Pratama',
-        role: 'Perwakilan Penuntut Umum (Termohon)',
+        role: 'Perwakilan Penuntut Umum',
         side: 'Termohon / Pihak Berwenang',
         statement:
-          'Setiap berkas dinilai terpisah berdasarkan pasal masing-masing dan tingkat kerja sama tersangka. Tidak ada perlakuan istimewa berdasarkan kekayaan.',
+          'Tiap kasus dinilai terpisah sesuai pasal dan sikap kerja sama tersangka. Tidak ada niat mengistimewakan orang kaya.',
         crossExamQuestion:
-          'Jika seorang terdakwa tidak mampu menyewa pengacara dan tidak memahami hak penangguhan penahanan, bukankah penerapan "syarat jaminan" secara otomatis merugikan orang miskin?',
+          'Kalau warga miskin tidak mampu bayar pengacara dan tidak paham cara minta penangguhan tahanan, bukankah aturan jaminan otomatis merugikan mereka?',
         crossExamAnswer:
-          'Secara aturan formal memang ada celah akses bantuan hukum gratis yang belum selalu tersedia cepat di tingkat pemeriksaan awal.',
-        tensionPoint: 'Mengungkap bagaimana hukum yang tampak "netral di teks" menjadi timpang dalam akses praktik.',
+          'Jujur, layanan pengacara gratis dari negara memang belum selalu cepat tersedia saat awal pemeriksaan.',
+        tensionPoint: 'Aturan yang terlihat sama di atas kertas bisa jadi tidak adil karena akses yang berbeda.',
       },
     ],
     arguments: {
       applicantThesis: [
-        'Hukum yang tajam ke bawah dan tumpul ke atas secara telanjang melanggar Pasal 27 Ayat (1) dan Pasal 28D Ayat (1) UUD 1945.',
-        'Keadilan substantif wajib melihat tingkat kesengajaan, relasi kuasa, dan dampak kerugian masyarakat, bukan kemampuan membayar jaminan.',
+        'Hukum yang keras ke orang kecil tapi lunak ke orang kaya jelas melanggar Pasal 27 Ayat (1) dan Pasal 28D Ayat (1) UUD 1945.',
+        'Hukuman seharusnya melihat niat jahat dan besar kerugian masyarakat, bukan siapa yang mampu bayar jaminan.',
       ],
       respondentThesis: [
-        'Diskresi penahanan bergantung pada penilaian subjektif-objektif penyidik per kasus yang berbeda.',
-        'Penyelesaian administratif korporasi dipandang lebih cepat memulihkan kas negara dibanding pemenjaraan pimpinan perusahaan.',
+        'Keputusan menahan atau tidak ditentukan penyidik berdasarkan kondisi tiap kasus.',
+        'Membayar denda perusahaan dianggap lebih cepat mengembalikan uang negara daripada memenjarakan direkturnya.',
       ],
     },
     legalRefs: [
@@ -421,7 +421,7 @@ export const COURT_CASES: CourtCase[] = [
         article: 'Pasal 27 Ayat (1) UUD NRI 1945',
         excerpt:
           'Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya.',
-        relevance: 'Menolak segala bentuk impunitas atau perlakuan istimewa berbasis status kekayaan dan jabatan.',
+        relevance: 'Semua warga wajib diperlakukan sama di depan hukum tanpa melihat jabatan atau kekayaan.',
         verifiedSource: 'Naskah UUD NRI Tahun 1945',
       },
       {
@@ -429,28 +429,28 @@ export const COURT_CASES: CourtCase[] = [
         article: 'Pasal 28D Ayat (1) UUD NRI 1945',
         excerpt:
           'Setiap orang berhak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil serta perlakuan yang sama di hadapan hukum.',
-        relevance: 'Menjamin standar perlakuan dan bantuan hukum yang setara bagi kurir miskin maupun direktur perusahaan.',
+        relevance: 'Menjamin kurir miskin maupun direktur kaya mendapat bantuan dan perlakuan hukum yang setara.',
         verifiedSource: 'Naskah UUD NRI Tahun 1945 (Amandemen Kedua)',
       },
     ],
     philosophicalQuestions: [
-      'Apakah "persamaan di hadapan hukum" cukup diukur dari kesamaan teks pasal, jika hanya yang kaya mampu membeli pembelaan terbaik dan penangguhan penahanan?',
+      'Apakah hukum sudah bisa disebut adil kalau hanya orang kaya yang sanggup menyewa pembela terbaik?',
     ],
     verdictOptions: [
       {
         id: 'v-equalize-audit',
-        label: 'Bebaskan Penahanan Kurir dengan Pendampingan Hukum & Buka Ulang Pemeriksaan Pidana Korporasi',
+        label: 'Bebaskan Penahanan Dimas & Periksa Ulang Kasus Limbah Perusahaan Secara Setara',
         summary:
-          'Memulihkan hak kesetaraan Dimas sebagai pekerja tertekan sekaligus mewajibkan penuntutan setara atas kesengajaan pemalsuan limbah oleh pejabat perusahaan.',
-        constitutionalAlignment: 'Menegakkan secara penuh Pasal 27(1), Pasal 28D(1), Sila ke-2, dan Sila ke-5.',
-        dissentingRisk: 'Menimbulkan gesekan dengan kekuatan ekonomi lokal yang terbiasa berdamai secara administratif.',
+          'Memberi Dimas pendampingan hukum gratis dan memastikan pemalsuan izin limbah oleh perusahaan juga diperiksa tegas.',
+        constitutionalAlignment: 'Menegakkan penuh Pasal 27(1), Pasal 28D(1), Sila ke-2, dan Sila ke-5.',
+        dissentingRisk: 'Bisa mendapat tekanan dari pihak berpengaruh yang terbiasa beres lewat denda saja.',
       },
       {
         id: 'v-lenient-both',
-        label: 'Terapkan Keadilan Restoratif untuk Dimas Namun Pertahankan Denda Administratif Korporasi',
-        summary: 'Meringankan kurir tanpa mengubah putusan lunak terhadap direktur perusahaan.',
-        constitutionalAlignment: 'Membantu korban lemah tetapi membiarkan standar ganda bagi pemegang kuasa tetap hidup.',
-        dissentingRisk: 'Kesan hukum lunak bagi pemodal masih bertahan.',
+        label: 'Ringankan Hukuman Dimas, Tapi Biarkan Direktur Surya Cukup Bayar Denda',
+        summary: 'Menolong kurir tanpa mengubah putusan ringan terhadap pimpinan perusahaan.',
+        constitutionalAlignment: 'Membantu orang kecil, tapi membiarkan perbedaan perlakuan hukum tetap terjadi.',
+        dissentingRisk: 'Masyarakat tetap menganggap orang kaya lebih kebal hukum.',
       },
     ],
   },
@@ -460,73 +460,73 @@ export const COURT_CASES: CourtCase[] = [
     title: 'Batas-Batas Kebebasan',
     englishTitle: 'The Limits of Freedom',
     subtitle:
-      'Uji Pidato Tokoh Publik yang Memicu Ketegangan Sosial: Kritik Sah atau Penghasutan?',
+      'Pidato tokoh terkenal yang mengkritik bantuan pemerintah, tapi ikut menghina kelompok pedagang tertentu.',
     isFictionalNote:
-      'Simulasi Peradilan Etis & Konstitusional Fiktif untuk Tujuan Edukasi, Bukan Nasihat Hukum Resmi.',
+      'Cerita simulasi sidang fiktif untuk belajar, bukan nasihat hukum resmi.',
     background:
-      'Seorang tokoh opini populer menyampaikan orasi terbuka yang menuding kebijakan alokasi subsidi daerah memihak satu kelompok etnis/sosial tertentu dan menyebut warga penerima sebagai "penumpang gelap negeri". Potongan video memicu boikot antarpedagang dan intimidasi di dua pasar lokal.',
+      'Seorang tokoh populer berpidato terbuka mengkritik pembagian bantuan pemerintah yang dianggap tidak adil. Tapi di tengah pidato, ia menyebut warga penerima bantuan dari kelompok tertentu sebagai "penumpang gelap negeri". Potongan videonya viral dan memicu aksi boikot serta perusakan kios di dua pasar lokal.',
     coreConflict:
-      'Di mana garis batas antara kebebasan berpendapat yang dijamin konstitusi dengan ucapan yang mengancam martabat dan kedamaian sosial warga?',
+      'Di mana batas antara bebas mengkritik pemerintah dengan ucapan yang menghina orang dan memicu keributan?',
     parties: {
-      applicant: 'Koalisi Pembela Kebebasan Berekspresi (Pembela Hak Bicara)',
-      respondent: 'Forum Warga Pasar Terdampak & Komisi Kerukunan (Pemohon Pembatasan Adil)',
+      applicant: 'Kelompok Pembela Kebebasan Bicara',
+      respondent: 'Perwakilan Pedagang Pasar & Warga Terdampak',
     },
     timeline: [
       {
         date: '4 Juli',
-        title: 'Orasi Publik & Siaran Langsung',
-        detail: 'Orasi berdurasi 40 menit membahas ketimpangan anggaran daerah namun menyertakan label merendahkan kelompok warga.',
+        title: 'Pidato Disiarkan Langsung',
+        detail: 'Pidato 40 menit membahas anggaran pemerintah, tapi menyelipkan julukan merendahkan bagi kelompok warga tertentu.',
       },
       {
         date: '6 Juli',
-        title: 'Eskalasi Intimidasi Lapangan',
-        detail: 'Kios pedagang kelompok sasaran dicoret-coret dan akses pemasok diblokir sekelompok massa.',
+        title: 'Kios Pedagang Mulai Diganggu',
+        detail: 'Dua hari setelah video viral, kios pedagang dicoret-coret dan pengiriman barang diblokir sekelompok massa.',
       },
     ],
     evidences: [
       {
         id: 'ev-04-a',
         code: 'BUKTI P-01',
-        title: 'Transkrip Utuh 40 Menit Orasi',
+        title: 'Rekaman Lengkap Pidato 40 Menit',
         category: 'Rekaman',
         summary:
-          'Menunjukkan 30 menit berisi kritik data anggaran pemda yang sah, namun 3 menit di antaranya memuat stereotip merendahkan martabat warga tertentu.',
-        reliabilityNote: 'Membuktikan ada campuran antara kritik kebijakan publik yang sah dan retorika stigmatisasi kelompok.',
+          '30 menit berisi kritik data anggaran yang sah, tapi 3 menit di antaranya berisi ejekan yang merendahkan kelompok warga.',
+        reliabilityNote: 'Membuktikan pidatonya bercampur antara kritik pemerintah yang sah dan hinaan ke warga.',
         supportsSide: 'Netral / Kontekstual',
       },
       {
         id: 'ev-04-b',
         code: 'BUKTI T-01',
-        title: 'Laporan Kerugian Pedagang Pasar',
+        title: 'Laporan Kerusakan Kios Pasar',
         category: 'Data Lapangan',
-        summary: 'Dokumentasi vandalisme dan intimidasi langsung 48 jam setelah orasi viral.',
-        reliabilityNote: 'Menunjukkan dampak sosial nyata, meski pelaku lapangan juga bertindak sendiri.',
+        summary: 'Foto dan laporan aksi perusakan serta intimidasi 2 hari setelah video viral.',
+        reliabilityNote: 'Menunjukkan ada dampak nyata di lapangan, meski pelaku perusakan bertindak sendiri.',
         supportsSide: 'Termohon',
       },
     ],
     witnesses: [
       {
         id: 'w-04-1',
-        name: 'Darmawan (Orator)',
+        name: 'Darmawan (Pembicara)',
         role: 'Tokoh Publik',
         side: 'Pemohon / Korban',
         statement:
-          'Saya mengkritik ketidakadilan alokasi subsidi pemerintah, bukan menyuruh orang merusak pasar. Jika setiap kritik pedas dipidana, demokrasi mati.',
+          'Saya mengkritik pembagian bantuan pemerintah yang nggak adil, bukan menyuruh orang merusak pasar. Kalau setiap kritik keras dipenjara, demokrasi bisa mati.',
         crossExamQuestion:
-          'Mengapa Anda melabeli sesama warga miskin penerima subsidi sebagai "penumpang gelap negeri" alih-alih mengarahkan kritik hanya kepada pembuat kebijakan?',
+          'Kenapa Anda menyebut warga miskin sebagai "penumpang gelap negeri" dan tidak mengkritik pejabatnya saja?',
         crossExamAnswer:
-          'Itu gaya retorika keras untuk menggugah kesadaran publik, saya akui pilihan diksi terhadap warga kurang tepat.',
-        tensionPoint: 'Memisahkan sasaran kritik kebijakan dari stigmatisasi manusia rentan.',
+          'Itu memang bahasa yang keras untuk menarik perhatian publik. Saya akui pilihan kata ke warga kurang tepat.',
+        tensionPoint: 'Harus bisa memisahkan mana kritik untuk pejabat, mana hinaan ke sesama warga.',
       },
     ],
     arguments: {
       applicantThesis: [
-        'Kritik kebijakan pemerintah adalah inti demokrasi yang dilindungi Pasal 28E Ayat (3) UUD 1945.',
-        'Pembicara tidak bisa dipidana otomatis atas tindakan vandalisme pihak ketiga kecuali terbukti menghasut kekerasan secara langsung.',
+        'Mengkritik kebijakan pemerintah adalah hak warga yang dilindungi Pasal 28E Ayat (3) UUD 1945.',
+        'Pembicara tidak otomatis bersalah atas perusakan yang dilakukan orang lain selama ia tidak menyuruh merusak.',
       ],
       respondentThesis: [
-        'Pasal 28J Ayat (2) memberi batas jelas agar kebebasan bicara tidak merusak hak rasa aman dan martabat kelompok lain.',
-        'Retorika stigmatisasi dari tokoh berpengaruh memiliki daya picu nyata terhadap konflik horizontal (Sila 2 & 3).',
+        'Pasal 28J Ayat (2) memberi batas agar kebebasan bicara tidak merusak rasa aman dan harga diri orang lain.',
+        'Ucapan menghina dari tokoh terkenal mudah memicu konflik di tengah masyarakat (Sila 2 & 3).',
       ],
     },
     legalRefs: [
@@ -534,35 +534,35 @@ export const COURT_CASES: CourtCase[] = [
         id: 'lr-04-1',
         article: 'Pasal 28E Ayat (3) UUD NRI 1945',
         excerpt: 'Setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat.',
-        relevance: 'Melindungi kritik terhadap alokasi anggaran negara.',
+        relevance: 'Melindungi hak warga untuk mengkritik kebijakan dan anggaran pemerintah.',
         verifiedSource: 'Naskah UUD NRI Tahun 1945',
       },
       {
         id: 'lr-04-2',
         article: 'Pasal 28G Ayat (1) & Pasal 28J Ayat (1) UUD NRI 1945',
         excerpt: 'Setiap orang berhak atas perlindungan diri pribadi, kehormatan, martabat, serta wajib menghormati hak asasi orang lain.',
-        relevance: 'Menolak ujaran yang menstigmatisasi martabat kelompok warga dan membahayakan keselamatan pasar.',
+        relevance: 'Melarang ucapan yang merendahkan harga diri warga dan membahayakan keselamatan pedagang.',
         verifiedSource: 'Naskah UUD NRI Tahun 1945',
       },
     ],
     philosophicalQuestions: [
-      'Bagaimana menghindari dua jebakan sekaligus: pembiaran ujaran kebencian atau kriminalisasi kritik terhadap pemerintah?',
+      'Bagaimana menghindari dua kesalahan sekaligus: membiarkan hinaan ke warga atau membungkam kritik ke pemerintah?',
     ],
     verdictOptions: [
       {
         id: 'v-proportionate-remedy',
-        label: 'Tolak Pemidanaan Kritik Anggaran, Namun Tetapkan Sanksi Etik & Pemulihan Publik Atas Stigmatisasi Warga',
+        label: 'Jangan Penjarakan Kritik Anggaran, Tapi Wajibkan Permintaan Maaf & Hukum Pelaku Perusakan',
         summary:
-          'Melindungi hak mengkritik pemerintah namun mewajibkan klarifikasi pemulihan martabat bagi pedagang terdampak serta menindak tegas pelaku vandalisme.',
-        constitutionalAlignment: 'Menyeimbangkan secara jernih Pasal 28E, Pasal 28J, Sila ke-2, ke-3, dan ke-4.',
-        dissentingRisk: 'Menuntut kecermatan hakim agar tidak menjadi sensor politik maupun membiarkan dehumanisasi.',
+          'Hak mengkritik pemerintah tetap dijaga, tapi pembicara wajib meminta maaf atas hinaannya dan perusak kios tetap ditindak hukum.',
+        constitutionalAlignment: 'Menyeimbangkan Pasal 28E, Pasal 28J, serta Sila ke-2, ke-3, dan ke-4.',
+        dissentingRisk: 'Hakim harus jeli agar tidak membatasi kritik yang sah namun tetap menjaga rasa aman warga.',
       },
       {
         id: 'v-criminalize-speech',
-        label: 'Jatuhkan Sanksi Pidana Penuh Atas Seluruh Orasi Demi Ketertiban',
-        summary: 'Menggunakan pidana berat untuk memberi efek jera terhadap pernyataan kontroversial.',
-        constitutionalAlignment: 'Berisiko menciptakan efek takut (*chilling effect*) terhadap pengkritik kebijakan publik.',
-        dissentingRisk: 'Kritik anggaran yang sah ikut terbungkam.',
+        label: 'Jatuhkan Hukuman Penjara Atas Seluruh Pidato Demi Ketertiban',
+        summary: 'Menggunakan hukuman berat agar tokoh publik kapok bicara kontroversial.',
+        constitutionalAlignment: 'Berisiko membuat orang jadi takut mengkritik kebijakan pemerintah.',
+        dissentingRisk: 'Kritik yang benar soal uang negara ikut dibungkam.',
       },
     ],
   },
@@ -572,51 +572,51 @@ export const COURT_CASES: CourtCase[] = [
     title: 'Korupsi Atas Kepercayaan',
     englishTitle: 'The Corruption of Trust',
     subtitle:
-      'Penyalahgunaan Wewenang Dana Bantuan Sosial oleh Pejabat Publik dengan Dalih "Diskresi Darurat".',
+      'Pejabat memberi proyek sembako banjir ke perusahaan adik iparnya sendiri dengan harga kemahalan.',
     isFictionalNote:
-      'Simulasi Peradilan Etis & Konstitusional Fiktif untuk Tujuan Edukasi, Bukan Nasihat Hukum Resmi.',
+      'Cerita simulasi sidang fiktif untuk belajar, bukan nasihat hukum resmi.',
     background:
-      'Di tengah krisis pangan pascabanjir, seorang Kepala Dinas menunjuk langsung perusahaan milik adik iparnya untuk memasok 20.000 paket sembako tanpa lelang terbuka, dengan harga 28% di atas harga pasar. Saat diperiksa, pejabat berdalih bahwa prosedur darurat memperbolehkan penunjukan langsung agar bantuan cepat sampai dan tidak ada niat memperkaya diri pribadi.',
+      'Saat darurat banjir, seorang Kepala Dinas langsung menunjuk perusahaan milik adik iparnya untuk mengirim 20.000 paket sembako tanpa lelang terbuka. Harganya 28% lebih mahal dari harga pasar dan berasnya jelek. Pejabat itu beralasan "kondisi darurat membolehkan penunjukan cepat biar bantuan lekas sampai".',
     coreConflict:
-      'Apakah kedaruratan krisis membenarkan penyimpangan prosedur pengadaan dan konflik kepentingan keluarga dengan dalih kecepatan pelayanan?',
+      'Bolehkah keadaan darurat bencana dipakai sebagai alasan memberi proyek ke keluarga sendiri dengan harga lebih mahal?',
     parties: {
-      applicant: 'Inspektorat Rakyat & Perwakilan Penyintas Banjir (Pemohon Akuntabilitas)',
-      respondent: 'Mantan Kepala Dinas Penanganan Krisis (Termohon)',
+      applicant: 'Pengawas Publik & Perwakilan Korban Banjir',
+      respondent: 'Mantan Kepala Dinas Penanganan Bencana',
     },
     timeline: [
       {
         date: '10 November',
-        title: 'Status Darurat Bencana',
-        detail: 'Anggaran tak terduga Rp12 miliar dibuka untuk bantuan pangan cepat.',
+        title: 'Status Darurat Banjir',
+        detail: 'Dana darurat Rp12 miliar dibuka untuk bantuan makanan cepat bagi warga terdampak.',
       },
       {
         date: '12 November',
-        title: 'Penunjukan Perusahaan Kerabat',
-        detail: 'Kontrak diberikan dalam 6 jam kepada perusahaan baru milik ipar pejabat dengan selisih harga +28%.',
+        title: 'Proyek Dikasih ke Perusahaan Ipar',
+        detail: 'Dalam 6 jam, proyek diserahkan ke perusahaan baru milik adik ipar pejabat dengan harga 28% lebih mahal.',
       },
       {
         date: '20 November',
-        title: 'Temuan Selisih Kualitas & Harga',
-        detail: 'Warga menerima beras berkualitas rendah; selisih Rp2,6 miliar menguap dari nilai gizi yang seharusnya diterima korban.',
+        title: 'Kualitas Bantuan Buruk',
+        detail: 'Warga menerima beras berkutu. Ada selisih Rp2,6 miliar yang hilang dari anggaran makanan korban.',
       },
     ],
     evidences: [
       {
         id: 'ev-05-a',
         code: 'BUKTI P-01',
-        title: 'Perbandingan Harga Pasar & Kualitas Paket',
+        title: 'Bukti Harga Pasar & Penawaran Koperasi Lokal',
         category: 'Data Lapangan',
-        summary: 'Tiga koperasi pangan lokal sanggup memasok mutu lebih baik pada harga pasar normal dalam waktu 24 jam.',
-        reliabilityNote: 'Membantah klaim bahwa tidak ada pilihan pemasok lain saat darurat.',
+        summary: 'Tiga koperasi lokal sebenarnya sanggup mengirim beras lebih bagus dengan harga normal dalam 24 jam.',
+        reliabilityNote: 'Membantah alasan bahwa tidak ada pilihan lain selain perusahaan adik iparnya.',
         supportsSide: 'Pemohon',
       },
       {
         id: 'ev-05-b',
         code: 'BUKTI P-02',
-        title: 'Akta Kepemilikan Pemasok & Aliran Dana',
+        title: 'Bukti Kepemilikan Perusahaan & Transfer Uang',
         category: 'Dokumen',
-        summary: 'Menunjukkan kepemilikan perusahaan pemasok oleh keluarga dekat pejabat dan transfer fee konsultasi pasca-pembayaran.',
-        reliabilityNote: 'Bukti langsung konflik kepentingan dan kerugian keuangan warga terdampak.',
+        summary: 'Dokumen membuktikan perusahaan itu milik kerabat dekat pejabat dan ada aliran uang jasa setelah proyek dibayar.',
+        reliabilityNote: 'Bukti langsung adanya permainan keluarga dan kerugian bagi korban banjir.',
         supportsSide: 'Pemohon',
       },
     ],
@@ -624,23 +624,23 @@ export const COURT_CASES: CourtCase[] = [
       {
         id: 'w-05-1',
         name: 'Ibu Suryani',
-        role: 'Perwakilan Warga Penyintas Banjir',
+        role: 'Warga Pengungsian Banjir',
         side: 'Pemohon / Korban',
         statement:
-          'Kami bertahan di tenda pengungsian hanya berharap paket pangan layak untuk anak-anak. Ternyata berasnya berkutu sementara uang negara mengalir ke keluarga pejabat.',
-        crossExamQuestion: 'Apakah bantuan tetap datang lebih cepat meski kualitasnya kurang baik?',
+          'Kami tinggal di tenda cuma berharap makanan layak buat anak-anak. Ternyata berasnya berkutu, sementara uang negara malah mengalir ke keluarga pejabat.',
+        crossExamQuestion: 'Apakah bantuan tetap datang lebih cepat meski kualitasnya jelek?',
         crossExamAnswer:
-          'Koperasi desa sebelah sebenarnya siap mengirim hari itu juga dengan harga jujur, tapi tidak pernah diberi izin masuk.',
-        tensionPoint: 'Membuktikan bahwa korupsi bencana langsung merampas hak hidup layak korban paling lemah.',
+          'Koperasi desa sebelah sebenarnya siap kirim hari itu juga dengan harga jujur, tapi nggak pernah dikasih izin masuk.',
+        tensionPoint: 'Membuktikan korupsi dana bencana langsung merugikan korban yang paling kesusahan.',
       },
     ],
     arguments: {
       applicantThesis: [
-        'Kedaruratan bukan izin merampok hak korban bencana; diskresi tetap tunduk pada asas bebas konflik kepentingan dan manfaat bagi rakyat.',
-        'Korupsi dana bencana merupakan pelanggaran berat Sila ke-1, ke-2, ke-4, dan ke-5 sekaligus.',
+        'Kondisi darurat bukan izin untuk mengambil hak korban bencana. Pejabat tetap wajib jujur dan bebas kepentingan keluarga.',
+        'Korupsi bantuan bencana melanggar Sila ke-1, ke-2, ke-4, dan ke-5 sekaligus.',
       ],
       respondentThesis: [
-        'Situasi bencana menuntut keputusan sangat cepat dan risiko kesalahan administratif tidak seharusnya disamakan dengan niat jahat.',
+        'Saat bencana semua keputusan harus serba cepat, jadi kesalahan prosedur tidak boleh langsung dianggap niat jahat.',
       ],
     },
     legalRefs: [
@@ -649,35 +649,35 @@ export const COURT_CASES: CourtCase[] = [
         article: 'Pasal 1 Ayat (3) & Pasal 23 Ayat (1) UUD NRI 1945',
         excerpt:
           'Negara Indonesia adalah negara hukum; pengelolaan keuangan negara dilaksanakan secara terbuka dan bertanggung jawab untuk sebesar-besarnya kemakmuran rakyat.',
-        relevance: 'Menutup celah penyalahgunaan diskresi anggaran di luar kepentingan publik.',
+        relevance: 'Uang negara harus dikelola jujur dan terbuka, termasuk saat kondisi darurat.',
         verifiedSource: 'Naskah UUD NRI Tahun 1945',
       },
       {
         id: 'lr-05-2',
         article: 'Pasal 34 Ayat (1) UUD NRI 1945',
         excerpt: 'Fakir miskin dan anak-anak yang terlantar dipelihara oleh negara.',
-        relevance: 'Mengkhianati dana bantuan kelompok rentan adalah pelanggaran mandat langsung konstitusi.',
+        relevance: 'Mengkhianati bantuan untuk warga yang sedang kesusahan melanggar langsung kewajiban negara.',
         verifiedSource: 'Naskah UUD NRI Tahun 1945',
       },
     ],
     philosophicalQuestions: [
-      'Mengapa pengkhianatan kepercayaan publik dalam situasi bencana memiliki bobot moral jauh lebih berat daripada pencurian biasa?',
+      'Kenapa mencuri uang bantuan bencana dianggap jauh lebih kejam dibanding pencurian biasa?',
     ],
     verdictOptions: [
       {
         id: 'v-guilty-full-recovery',
-        label: 'Nyatakan Bersalah Menyalahgunakan Wewenang, Wajibkan Pengembalian Penuh + Pemulihan Hak Korban',
+        label: 'Nyatakan Bersalah, Wajib Kembalikan Uang Penuh & Pulihkan Bantuan Korban',
         summary:
-          'Menolak dalih kedaruratan ketika terbukti ada konflik kepentingan keluarga dan alternatif jujur tersedia; memulihkan hak bantuan penyintas.',
-        constitutionalAlignment: 'Menegakkan akuntabilitas negara hukum (Pasal 1 Ayat 3, Pasal 23, Pasal 34) serta Sila 2 & 5.',
-        dissentingRisk: 'Mengharuskan pemisahan tegas antara korupsi nyata dan kesalahan teknis tulus di masa depan agar pejabat tidak takut bertindak cepat secara jujur.',
+          'Menolak alasan darurat karena terbukti ada permainan keluarga padahal ada pemasok jujur lain. Uang wajib kembali untuk warga.',
+        constitutionalAlignment: 'Menegakkan Pasal 1(3), Pasal 23, Pasal 34, serta Sila 2 & 5.',
+        dissentingRisk: 'Tetap perlu membedakan mana korupsi sengaja dan mana kesalahan teknis tulus di lapangan.',
       },
       {
         id: 'v-admin-only',
-        label: 'Jatuhkan Sanksi Administratif Pencopotan Jabatan Tanpa Pertanggungjawaban Pidana/Pemulihan',
-        summary: 'Memandang langkah pejabat sekadar maladministrasi darurat.',
-        constitutionalAlignment: 'Mengabaikan bukti konflik kepentingan dan kerugian hak dasar penyintas.',
-        dissentingRisk: 'Menciptakan impunitas bagi korupsi pengadaan darurat.',
+        label: 'Cukup Copot Jabatan Saja Tanpa Pengembalian Uang atau Hukuman Pidana',
+        summary: 'Menganggap kejadian itu cuma kesalahan administrasi saat darurat.',
+        constitutionalAlignment: 'Mengabaikan bukti permainan keluarga dan kerugian besar para korban.',
+        dissentingRisk: 'Membuat pejabat lain merasa aman menyelewengkan dana bencana.',
       },
     ],
   },

@@ -6,12 +6,14 @@ import {
   Check,
   Flame,
   Link2,
+  ListChecks,
   RotateCcw,
   SlidersHorizontal,
 } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
+import { ARENA_MCQ_QUESTIONS } from '../data/arenaMcqQuestions';
 
-type ArenaGameMode = 'mitos' | 'rangkai' | 'spektrum';
+type ArenaGameMode = 'mitos' | 'rangkai' | 'spektrum' | 'kuis';
 
 interface MythCard {
   id: string;
@@ -230,6 +232,15 @@ export function ArenaView() {
   >([]);
   const [specFinished, setSpecFinished] = useState(false);
   const [specXpEarned, setSpecXpEarned] = useState<number | null>(null);
+
+  // Mode 04 · Kuis Pilihan Ganda (20 Soal A-E)
+  const [mcqIdx, setMcqIdx] = useState(0);
+  const [mcqSelected, setMcqSelected] = useState<number | null>(null);
+  const [mcqResults, setMcqResults] = useState<
+    Array<{ questionId: string; isCorrect: boolean; userAnswer: string }>
+  >([]);
+  const [mcqFinished, setMcqFinished] = useState(false);
+  const [mcqXpEarned, setMcqXpEarned] = useState<number | null>(null);
 
   useEffect(() => {
     return () => {
@@ -476,6 +487,52 @@ export function ArenaView() {
   const stepInitial = reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 };
   const stepExit = reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 };
 
+  const currentMcq = ARENA_MCQ_QUESTIONS[mcqIdx];
+  const optionLetters = ['A', 'B', 'C', 'D', 'E'] as const;
+
+  const handleMcqPick = async (optionIdx: number) => {
+    if (mcqSelected !== null || mcqFinished || !currentMcq) return;
+    setMcqSelected(optionIdx);
+    const isCorrect = optionIdx === currentMcq.correctIndex;
+    const updated = [
+      ...mcqResults,
+      {
+        questionId: currentMcq.id,
+        isCorrect,
+        userAnswer: optionLetters[optionIdx],
+      },
+    ];
+    setMcqResults(updated);
+    if (updated.length === ARENA_MCQ_QUESTIONS.length) {
+      const score = updated.filter((r) => r.isCorrect).length;
+      const xp = await recordQuizAttempt({
+        assessmentId: 'arena-mcq-20',
+        mode: 'Pilihan Ganda 20 Soal',
+        score,
+        maxScore: ARENA_MCQ_QUESTIONS.length,
+        answersSummary: updated,
+      });
+      setMcqXpEarned(xp);
+    }
+  };
+
+  const nextMcq = () => {
+    if (mcqIdx + 1 >= ARENA_MCQ_QUESTIONS.length) {
+      setMcqFinished(true);
+    } else {
+      setMcqIdx((i) => i + 1);
+      setMcqSelected(null);
+    }
+  };
+
+  const resetMcq = () => {
+    setMcqIdx(0);
+    setMcqSelected(null);
+    setMcqResults([]);
+    setMcqFinished(false);
+    setMcqXpEarned(null);
+  };
+
   return (
     <section
       aria-label="Arena Gim Pancasila"
@@ -493,6 +550,7 @@ export function ArenaView() {
               { id: 'mitos', label: '01 · Mitos vs Fakta', icon: Flame },
               { id: 'rangkai', label: '02 · Rangkai Pasal', icon: Link2 },
               { id: 'spektrum', label: '03 · Spektrum Nilai', icon: SlidersHorizontal },
+              { id: 'kuis', label: '04 · Pilihan Ganda', icon: ListChecks },
             ] as const
           ).map((item) => {
             const active = mode === item.id;
@@ -1045,6 +1103,162 @@ export function ArenaView() {
                     >
                       <span>Kembali ke Mitos vs Fakta</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          )}
+
+          {mode === 'kuis' && (
+            <motion.div
+              key="mode-kuis"
+              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+            >
+              {!mcqFinished && currentMcq ? (
+                <div className="bg-white rounded-2xl border border-[#161616]/12 p-6 sm:p-8 space-y-6">
+                  {/* Top progress */}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#57534E] tabular-nums">
+                      <span>Soal {mcqIdx + 1} dari {ARENA_MCQ_QUESTIONS.length}</span>
+                      <span className="text-[#8F6B24]">
+                        Benar: {mcqResults.filter((r) => r.isCorrect).length}
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 rounded-full bg-[#F2EFE9] overflow-hidden">
+                      <div
+                        className="h-full bg-[#B91C1C] transition-[width] duration-300"
+                        style={{
+                          width: `${((mcqIdx + (mcqSelected !== null ? 1 : 0)) / ARENA_MCQ_QUESTIONS.length) * 100}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Question */}
+                  <h2 className="font-display text-xl sm:text-2xl font-bold text-[#161616] leading-snug">
+                    {currentMcq.question}
+                  </h2>
+
+                  {/* Options A-E */}
+                  <div className="space-y-2.5">
+                    {currentMcq.options.map((opt, idx) => {
+                      const picked = mcqSelected === idx;
+                      const isRight = idx === currentMcq.correctIndex;
+                      const revealed = mcqSelected !== null;
+
+                      let btnStyle =
+                        'bg-[#F9F8F5] border-[#161616]/12 text-[#161616] hover:border-[#B91C1C] hover:bg-white';
+                      if (revealed) {
+                        if (isRight) {
+                          btnStyle = 'bg-[#ECFDF5] border-[#166534] text-[#14532D]';
+                        } else if (picked && !isRight) {
+                          btnStyle = 'bg-[#FEF2F2] border-[#B91C1C] text-[#7F1D1D]';
+                        } else {
+                          btnStyle = 'bg-[#F9F8F5]/60 border-[#161616]/10 text-[#57534E]';
+                        }
+                      }
+
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          disabled={revealed}
+                          onClick={() => void handleMcqPick(idx)}
+                          className={`w-full text-left rounded-xl border px-4 py-3.5 flex items-start gap-3.5 transition-colors ${btnStyle} ${FOCUS_RING}`}
+                        >
+                          <span
+                            className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 border ${
+                              revealed && isRight
+                                ? 'bg-[#166534] text-white border-[#166534]'
+                                : revealed && picked && !isRight
+                                  ? 'bg-[#B91C1C] text-white border-[#B91C1C]'
+                                  : 'bg-white text-[#161616] border-[#161616]/15'
+                            }`}
+                          >
+                            {optionLetters[idx]}
+                          </span>
+                          <span className="text-sm sm:text-[15px] leading-relaxed pt-0.5">
+                            {opt}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Explanation + Next */}
+                  {mcqSelected !== null && (
+                    <div className="border-t border-[#161616]/10 pt-5 space-y-4">
+                      <div className="rounded-xl bg-[#F2EFE9]/70 p-4 space-y-1">
+                        <p
+                          className={`text-xs font-bold ${
+                            mcqSelected === currentMcq.correctIndex
+                              ? 'text-[#166534]'
+                              : 'text-[#B91C1C]'
+                          }`}
+                        >
+                          {mcqSelected === currentMcq.correctIndex
+                            ? 'Jawaban tepat!'
+                            : `Kurang tepat. Jawaban yang benar adalah ${optionLetters[currentMcq.correctIndex]}.`}
+                        </p>
+                        <p className="text-sm text-[#161616] leading-relaxed">
+                          {currentMcq.explanation}
+                        </p>
+                      </div>
+
+                      <div className="flex justify-end">
+                        <button
+                          type="button"
+                          onClick={nextMcq}
+                          className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#B91C1C] text-white text-sm font-bold hover:bg-[#991B1B] transition-colors ${FOCUS_RING}`}
+                        >
+                          <span>
+                            {mcqIdx + 1 >= ARENA_MCQ_QUESTIONS.length
+                              ? 'Lihat Skor Akhir'
+                              : 'Soal Berikutnya'}
+                          </span>
+                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div
+                  aria-live="polite"
+                  className="bg-white rounded-2xl border border-[#161616]/12 p-7 sm:p-9 space-y-6 text-center"
+                >
+                  <div className="space-y-2">
+                    <p className="text-xs font-bold text-[#8F6B24] tabular-nums">
+                      Kuis Pilihan Ganda Selesai
+                      {mcqXpEarned !== null ? ` · +${mcqXpEarned} XP` : ''}
+                    </p>
+                    <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#161616] tabular-nums">
+                      {mcqResults.filter((r) => r.isCorrect).length} / {ARENA_MCQ_QUESTIONS.length} Benar
+                    </h2>
+                    <p className="text-sm text-[#57534E]">
+                      Nilai akhir:{' '}
+                      <strong className="text-[#161616]">
+                        {Math.round(
+                          (mcqResults.filter((r) => r.isCorrect).length /
+                            ARENA_MCQ_QUESTIONS.length) *
+                            100
+                        )}
+                      </strong>
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={resetMcq}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-sm font-bold hover:bg-[#B91C1C] transition-colors ${FOCUS_RING}`}
+                    >
+                      <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                      <span>Ulangi Kuis</span>
                     </button>
                   </div>
                 </div>
