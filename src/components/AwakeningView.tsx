@@ -1055,9 +1055,9 @@ export function AwakeningView({
                 initials: 'IP',
                 photo: '/images/dev-irshan.webp',
                 isLead: false,
-                github: 'https://github.com/irshanpratama',
-                instagram: 'https://instagram.com/irshanpratama',
-                linkedin: 'https://linkedin.com/in/irshanpratama',
+                github: 'https://github.com/m-shan-p-1104',
+                instagram: 'https://instagram.com/m.shann_p',
+                linkedin: 'https://linkedin.com/in/m-irshan-pratama-bb98bb348',
               },
             ].map((dev) => (
               <article
