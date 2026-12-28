@@ -333,6 +333,7 @@ export function AwakeningView({
   const activeTension = TENSION_CASES[activeTensionIdx];
   const activeSpace = EXPERIENCE_SPACES[activeSpaceIdx];
   const activeOutcome = activeTension.outcomes[stance];
+  const beamAngle = stance === 'left' ? -10 : stance === 'right' ? 10 : 0;
 
   return (
     <div className="relative bg-[#F9F8F5] text-[#161616]">
@@ -489,22 +490,27 @@ export function AwakeningView({
       </section>
 
       {/* ================================================================= */}
-      {/* BAND 2 · DUA HAL BAIK, SATU PILIHAN (2-Color Minimal Layout)      */}
+      {/* BAND 2 · NERACA NILAI (Tema Terang, Cerita Lengkap & Jelas)       */}
       {/* ================================================================= */}
       <section
         id="world-tension"
-        className="scroll-mt-20 bg-[#141414] text-[#F9F8F5] py-20 sm:py-28 px-6 sm:px-10 lg:px-14"
+        className="scroll-mt-20 border-y border-[#161616]/10 bg-[#F2EFE9]/75 text-[#161616] py-20 sm:py-28 px-6 sm:px-10 lg:px-14"
       >
-        <div className="max-w-[920px] mx-auto space-y-10">
-          {/* Header + Case Switcher */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.06]">
-              Dua hal baik.
-              <br />
-              <span className="text-[#E5C17B]">Satu pilihan.</span>
-            </h2>
+        <div className="max-w-[1040px] mx-auto space-y-10">
+          {/* Header + Case Tabs */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-2">
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.06] text-[#161616]">
+                Dua hal baik.
+                <br />
+                <span className="text-[#B91C1C]">Satu pilihan.</span>
+              </h2>
+              <p className="text-sm sm:text-base text-[#57534E] max-w-lg leading-relaxed">
+                Geser neraca di bawah untuk melihat apa yang terjadi saat kita terlalu condong ke satu sisi dibanding mencari titik tengah yang adil.
+              </p>
+            </div>
 
-            <div className="flex items-center gap-6" role="tablist" aria-label="Pilih kasus">
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Pilih studi kasus">
               {TENSION_CASES.map((item, idx) => {
                 const selected = idx === activeTensionIdx;
                 return (
@@ -517,83 +523,235 @@ export function AwakeningView({
                       setActiveTensionIdx(idx);
                       setStance('balanced');
                     }}
-                    className={`pb-2 text-sm font-bold tabular-nums border-b-2 transition-colors ${
+                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-colors ${
                       selected
-                        ? 'border-[#E5C17B] text-[#E5C17B]'
-                        : 'border-transparent text-[#F9F8F5]/50 hover:text-[#F9F8F5]'
+                        ? 'bg-[#161616] text-[#F9F8F5] border-[#161616]'
+                        : 'bg-white text-[#57534E] border-[#161616]/15 hover:border-[#161616]/40 hover:text-[#161616]'
                     }`}
                   >
-                    {item.num}
+                    Kasus {item.num}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Story Context */}
-          <div className="space-y-2.5 border-t border-[#F9F8F5]/14 pt-8">
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#F9F8F5]">
-              {activeTension.title}
-            </h3>
-            <p className="text-base sm:text-xl text-[#F9F8F5]/80 leading-relaxed max-w-2xl">
+          {/* Situational Story Card (Clear & Easy to Read) */}
+          <div className="rounded-2xl bg-white border border-[#161616]/12 p-6 sm:p-8 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-[#161616]">
+                {activeTension.title}
+              </h3>
+              <span className="text-xs font-semibold text-[#8F6B24] bg-[#8F6B24]/10 px-3 py-1 rounded-full">
+                {activeTension.pairLabel}
+              </span>
+            </div>
+            <p className="text-sm font-bold text-[#57534E]">
+              Situasi yang terjadi:
+            </p>
+            <p className="text-base sm:text-lg text-[#161616] leading-relaxed">
               {activeTension.prompt}
             </p>
           </div>
 
-          {/* Clean 3-Button Choice Row (Strictly 2 Colors) */}
-          <div
-            className="grid grid-cols-1 md:grid-cols-3 gap-3"
-            role="group"
-            aria-label="Pilih sikap"
-          >
-            {(
-              [
-                { key: 'left' as const, label: activeTension.leftPole },
-                { key: 'balanced' as const, label: 'Cari Titik Tengah' },
-                { key: 'right' as const, label: activeTension.rightPole },
-              ] as const
-            ).map((opt) => {
-              const active = stance === opt.key;
-              return (
-                <button
-                  key={opt.key}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setStance(opt.key)}
-                  className={`rounded-xl px-5 py-4 text-left text-sm sm:text-base font-bold transition-colors ${
-                    active
-                      ? 'bg-[#E5C17B] text-[#141414]'
-                      : 'border border-[#F9F8F5]/20 text-[#F9F8F5]/85 hover:border-[#E5C17B]/60'
+          {/* Interactive Balance Scale Diagram (Light Theme) */}
+          <div className="rounded-2xl bg-white border border-[#161616]/12 px-4 sm:px-8 pt-6 pb-8 space-y-6">
+            <svg
+              viewBox="0 0 600 175"
+              className="w-full h-auto overflow-visible select-none"
+              role="img"
+              aria-label={`Neraca antara ${activeTension.leftPole} dan ${activeTension.rightPole}`}
+            >
+              {/* Base */}
+              <line x1="205" y1="160" x2="395" y2="160" stroke="#161616" strokeOpacity="0.2" strokeWidth="2.5" strokeLinecap="round" />
+              {/* Fulcrum stand */}
+              <path
+                d="M284 160 L300 108 L316 160 Z"
+                fill={stance === 'balanced' ? '#8F6B24' : '#161616'}
+                fillOpacity={stance === 'balanced' ? '0.92' : '0.18'}
+                style={{ transition: 'fill 300ms ease, fill-opacity 300ms ease' }}
+              />
+              {/* Tilting Beam */}
+              <g
+                transform={`rotate(${beamAngle} 300 104)`}
+                style={{ transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+              >
+                <line
+                  x1="98"
+                  y1="104"
+                  x2="502"
+                  y2="104"
+                  stroke={stance === 'balanced' ? '#8F6B24' : '#B91C1C'}
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  style={{ transition: 'stroke 300ms ease' }}
+                />
+
+                {/* Left pan */}
+                <g
+                  transform={`rotate(${-beamAngle} 98 104)`}
+                  onClick={() => setStance('left')}
+                  className="cursor-pointer"
+                  style={{ transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+                >
+                  <line x1="98" y1="104" x2="98" y2="78" stroke="#161616" strokeOpacity="0.3" strokeWidth="1.5" />
+                  <rect
+                    x="10"
+                    y="16"
+                    width="176"
+                    height="62"
+                    rx="14"
+                    fill={stance === 'left' ? '#B91C1C' : '#F9F8F5'}
+                    stroke={stance === 'left' ? '#B91C1C' : '#161616'}
+                    strokeOpacity={stance === 'left' ? '1' : '0.2'}
+                    strokeWidth="1.8"
+                  />
+                  <foreignObject x="18" y="20" width="160" height="54">
+                    <div
+                      className={`w-full h-full flex flex-col items-center justify-center text-center px-1 ${
+                        stance === 'left' ? 'text-white' : 'text-[#161616]'
+                      }`}
+                    >
+                      <span className={`text-[10px] font-semibold mb-0.5 ${stance === 'left' ? 'text-white/80' : 'text-[#8F6B24]'}`}>
+                        {activeTension.leftSila}
+                      </span>
+                      <span className="text-xs sm:text-sm font-bold leading-tight">
+                        {activeTension.leftPole}
+                      </span>
+                    </div>
+                  </foreignObject>
+                </g>
+
+                {/* Right pan */}
+                <g
+                  transform={`rotate(${-beamAngle} 502 104)`}
+                  onClick={() => setStance('right')}
+                  className="cursor-pointer"
+                  style={{ transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+                >
+                  <line x1="502" y1="104" x2="502" y2="78" stroke="#161616" strokeOpacity="0.3" strokeWidth="1.5" />
+                  <rect
+                    x="414"
+                    y="16"
+                    width="176"
+                    height="62"
+                    rx="14"
+                    fill={stance === 'right' ? '#B91C1C' : '#F9F8F5'}
+                    stroke={stance === 'right' ? '#B91C1C' : '#161616'}
+                    strokeOpacity={stance === 'right' ? '1' : '0.2'}
+                    strokeWidth="1.8"
+                  />
+                  <foreignObject x="422" y="20" width="160" height="54">
+                    <div
+                      className={`w-full h-full flex flex-col items-center justify-center text-center px-1 ${
+                        stance === 'right' ? 'text-white' : 'text-[#161616]'
+                      }`}
+                    >
+                      <span className={`text-[10px] font-semibold mb-0.5 ${stance === 'right' ? 'text-white/80' : 'text-[#8F6B24]'}`}>
+                        {activeTension.rightSila}
+                      </span>
+                      <span className="text-xs sm:text-sm font-bold leading-tight">
+                        {activeTension.rightPole}
+                      </span>
+                    </div>
+                  </foreignObject>
+                </g>
+              </g>
+
+              {/* Pivot circle */}
+              <g onClick={() => setStance('balanced')} className="cursor-pointer">
+                <circle
+                  cx="300"
+                  cy="104"
+                  r="10"
+                  fill={stance === 'balanced' ? '#8F6B24' : '#FFFFFF'}
+                  stroke={stance === 'balanced' ? '#8F6B24' : '#B91C1C'}
+                  strokeWidth="2.5"
+                />
+              </g>
+            </svg>
+
+            {/* Clear 3-Choice Controls */}
+            <div className="grid grid-cols-3 gap-2 max-w-md mx-auto p-1.5 rounded-full bg-[#F2EFE9]">
+              {(
+                [
+                  { key: 'left', label: 'Condong Kiri' },
+                  { key: 'balanced', label: 'Seimbang' },
+                  { key: 'right', label: 'Condong Kanan' },
+                ] as const
+              ).map((opt) => {
+                const active = stance === opt.key;
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setStance(opt.key)}
+                    className={`py-2.5 px-2.5 rounded-full text-xs sm:text-sm font-bold transition-colors ${
+                      active
+                        ? opt.key === 'balanced'
+                          ? 'bg-[#8F6B24] text-white'
+                          : 'bg-[#B91C1C] text-white'
+                        : 'text-[#57534E] hover:text-[#161616]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Detailed Plain-Language Outcome */}
+            <div className="border-t border-[#161616]/10 pt-6 space-y-5" aria-live="polite">
+              <div className="space-y-1.5">
+                <p
+                  className={`font-display text-xl sm:text-2xl font-extrabold leading-snug ${
+                    stance === 'balanced' ? 'text-[#8F6B24]' : 'text-[#B91C1C]'
                   }`}
                 >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
+                  {activeOutcome.headline}
+                </p>
+                <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
+                  {stance === 'balanced'
+                    ? activeTension.synthesis
+                    : 'Kalau hanya mengutamakan satu sisi saja, nilai baik di sisi lainnya ikut terkorbankan.'}
+                </p>
+              </div>
 
-          {/* Result */}
-          <div className="space-y-3 pt-2" aria-live="polite">
-            <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#E5C17B] leading-snug">
-              {activeOutcome.headline}
-            </p>
-            <p className="text-base text-[#F9F8F5]/80 leading-relaxed max-w-2xl">
-              {stance === 'balanced' ? activeTension.synthesis : activeOutcome.riskText}
-            </p>
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() =>
-                  navigateTo(activeTension.targetSection, activeTension.targetItemId)
-                }
-                className="group inline-flex items-center gap-2 pb-1 border-b border-[#E5C17B] text-sm sm:text-base font-bold text-[#E5C17B] hover:text-[#F9F8F5] hover:border-[#F9F8F5] transition-colors"
-              >
-                <span>{activeTension.ctaLabel}</span>
-                <ArrowRight
-                  className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </button>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="rounded-xl bg-[#F9F8F5] border border-[#161616]/10 p-4 space-y-1.5">
+                  <p className="text-xs font-bold text-[#8F6B24]">
+                    Yang tetap terjaga
+                  </p>
+                  <p className="text-sm text-[#161616] leading-relaxed">
+                    {activeOutcome.protectedText}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-[#F9F8F5] border border-[#B91C1C]/20 p-4 space-y-1.5">
+                  <p className="text-xs font-bold text-[#B91C1C]">
+                    Dampak & risikonya
+                  </p>
+                  <p className="text-sm text-[#161616] leading-relaxed">
+                    {activeOutcome.riskText}
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigateTo(activeTension.targetSection, activeTension.targetItemId)
+                  }
+                  className="group inline-flex items-center gap-2 pb-1 border-b-2 border-[#B91C1C] text-sm sm:text-base font-bold text-[#B91C1C] hover:text-[#161616] hover:border-[#161616] transition-colors"
+                >
+                  <span>{activeTension.ctaLabel}</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
             </div>
           </div>
         </div>
