@@ -323,7 +323,7 @@ export function PlatformNavbar() {
                         <p className="text-xs font-medium text-[#161616]">
                           Gerakan Halus
                         </p>
-                        <p className="text-[11px] text-[#57534E]">
+                        <p className="text-xs text-[#57534E]">
                           {reducedMotion ? 'Nonaktif (Mode Ringan)' : 'Aktif'}
                         </p>
                       </div>

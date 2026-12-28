@@ -13,10 +13,21 @@ import { api } from '../../convex/_generated/api';
 import { BADGE_DEFINITIONS } from '../data/archiveDocuments';
 import { PlatformSection, SilaProfile } from '../types/platform';
 
-const CONVEX_URL = (import.meta.env.VITE_CONVEX_URL as string | undefined) ?? '';
+const RAW_CONVEX_URL = ((import.meta.env.VITE_CONVEX_URL as string | undefined) ?? '')
+  .trim()
+  .replace(/^['"]|['"]$/g, '');
+const CONVEX_URL = /^https?:\/\//.test(RAW_CONVEX_URL) ? RAW_CONVEX_URL : '';
 const LOCAL_STORAGE_KEY = 'pancasila_humanity_test_v1';
 
-const convexClient = CONVEX_URL ? new ConvexReactClient(CONVEX_URL) : null;
+let convexClient: ConvexReactClient | null = null;
+if (CONVEX_URL) {
+  try {
+    convexClient = new ConvexReactClient(CONVEX_URL);
+  } catch (err) {
+    console.warn('VITE_CONVEX_URL tidak valid, beralih ke mode lokal:', err);
+    convexClient = null;
+  }
+}
 
 export interface ModuleProgressRecord {
   moduleId: string;

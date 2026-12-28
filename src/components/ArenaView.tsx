@@ -536,7 +536,7 @@ export function ArenaView() {
               {!mythFinished ? (
                 <>
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#57534E] font-medium tabular-nums">
+                    <div className="flex items-center justify-between text-xs tracking-normal text-[#57534E] font-medium tabular-nums">
                       <span>
                         Kartu {mythIdx + 1} / {mythDeck.length} · Benar {mythScore}
                       </span>
@@ -575,7 +575,7 @@ export function ArenaView() {
                           }`}
                         >
                           <p
-                            className={`text-[10px] uppercase tracking-[0.18em] font-medium ${
+                            className={`text-xs tracking-normal font-medium ${
                               mythReveal.correct ? 'text-[#166534]' : 'text-[#B91C1C]'
                             }`}
                           >
@@ -585,7 +585,7 @@ export function ArenaView() {
                           <p className="text-sm text-[#161616] leading-relaxed text-pretty">
                             {mythReveal.card.proof}
                           </p>
-                          <p className="text-[11px] text-[#57534E]">
+                          <p className="text-xs text-[#57534E]">
                             Sumber: {mythReveal.card.source}
                           </p>
                         </motion.div>
@@ -598,7 +598,7 @@ export function ArenaView() {
                       <button
                         type="button"
                         onClick={() => void handleMythChoice(false)}
-                        className={`py-3.5 px-5 rounded-lg border border-[#161616]/18 bg-white hover:bg-[#B91C1C] hover:text-white hover:border-[#B91C1C] transition-[border-color,background-color,color] flex items-center justify-center gap-2 text-xs uppercase tracking-[0.16em] font-medium ${FOCUS_RING}`}
+                        className={`py-3.5 px-5 rounded-lg border border-[#161616]/18 bg-white hover:bg-[#B91C1C] hover:text-white hover:border-[#B91C1C] transition-[border-color,background-color,color] flex items-center justify-center gap-2 text-xs tracking-normal font-medium ${FOCUS_RING}`}
                       >
                         <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                         <span>Mitos</span>
@@ -606,7 +606,7 @@ export function ArenaView() {
                       <button
                         type="button"
                         onClick={() => void handleMythChoice(true)}
-                        className={`py-3.5 px-5 rounded-lg border border-[#161616]/18 bg-white hover:bg-[#166534] hover:text-white hover:border-[#166534] transition-[border-color,background-color,color] flex items-center justify-center gap-2 text-xs uppercase tracking-[0.16em] font-medium ${FOCUS_RING}`}
+                        className={`py-3.5 px-5 rounded-lg border border-[#161616]/18 bg-white hover:bg-[#166534] hover:text-white hover:border-[#166534] transition-[border-color,background-color,color] flex items-center justify-center gap-2 text-xs tracking-normal font-medium ${FOCUS_RING}`}
                       >
                         <span>Fakta</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -617,7 +617,7 @@ export function ArenaView() {
                       <button
                         type="button"
                         onClick={nextMythCard}
-                        className={`inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#161616] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#B91C1C] transition-colors ${FOCUS_RING}`}
+                        className={`inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#161616] text-white text-xs tracking-normal font-medium hover:bg-[#B91C1C] transition-colors ${FOCUS_RING}`}
                       >
                         <span>
                           {mythIdx + 1 >= mythDeck.length
@@ -629,7 +629,7 @@ export function ArenaView() {
                     </div>
                   )}
 
-                  <p className="hidden sm:block text-center text-[11px] text-[#57534E]">
+                  <p className="hidden sm:block text-center text-xs text-[#57534E]">
                     Tip: gunakan tombol panah kiri (← Mitos) atau kanan (→ Fakta).
                   </p>
                 </>
@@ -639,7 +639,7 @@ export function ArenaView() {
                   className="bg-white rounded-xl border border-[#161616]/12 p-7 sm:p-9 space-y-6"
                 >
                   <div className="text-center space-y-2">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#B91C1C] font-medium">
+                    <p className="text-xs tracking-normal text-[#B91C1C] font-medium">
                       Dek Selesai {mythXpEarned !== null ? `· +${mythXpEarned} XP` : ''}
                     </p>
                     <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#161616] tabular-nums">
@@ -657,7 +657,7 @@ export function ArenaView() {
                       const ok = ans?.isCorrect;
                       return (
                         <div key={card.id} className="py-3 space-y-1 text-left">
-                          <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.15em]">
+                          <div className="flex items-center justify-between gap-2 text-xs tracking-normal">
                             <span
                               className={`font-semibold ${
                                 ok ? 'text-[#166534]' : 'text-[#B91C1C]'
@@ -680,7 +680,7 @@ export function ArenaView() {
                     <button
                       type="button"
                       onClick={resetMyth}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#161616]/18 hover:border-[#161616] text-xs uppercase tracking-[0.14em] font-medium transition-colors ${FOCUS_RING}`}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#161616]/18 hover:border-[#161616] text-xs tracking-normal font-medium transition-colors ${FOCUS_RING}`}
                     >
                       <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Main Lagi</span>
@@ -688,7 +688,7 @@ export function ArenaView() {
                     <button
                       type="button"
                       onClick={() => setMode('rangkai')}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#B91C1C] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#991B1B] transition-colors ${FOCUS_RING}`}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#B91C1C] text-white text-xs tracking-normal font-medium hover:bg-[#991B1B] transition-colors ${FOCUS_RING}`}
                     >
                       <span>Lanjut Rangkai Pasal</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -710,7 +710,7 @@ export function ArenaView() {
             >
               <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#161616]/12 pb-3.5">
                 <div className="space-y-1">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#8F6B24] font-medium">
+                  <p className="text-xs tracking-normal text-[#8F6B24] font-medium">
                     Tautan Konstitusi
                   </p>
                   <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#161616] text-balance">
@@ -726,7 +726,7 @@ export function ArenaView() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2.5" role="group" aria-label="Pilih prinsip sila">
-                      <p className="text-[10px] uppercase tracking-[0.18em] text-[#57534E] font-medium">
+                      <p className="text-xs tracking-normal text-[#57534E] font-medium">
                         1. Pilih Prinsip Sila
                       </p>
                       {CONSTITUTION_PAIRS.map((pair) => {
@@ -754,7 +754,7 @@ export function ArenaView() {
                     </div>
 
                     <div className="space-y-2.5" role="group" aria-label="Ketuk pasal penopang">
-                      <p className="text-[10px] uppercase tracking-[0.18em] text-[#57534E] font-medium">
+                      <p className="text-xs tracking-normal text-[#57534E] font-medium">
                         2. Ketuk Pasal Penopang
                       </p>
                       {orderedRightPairs.map((pair) => {
@@ -810,7 +810,7 @@ export function ArenaView() {
                     <Check className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div className="space-y-1.5">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#166534] font-medium tabular-nums">
+                    <p className="text-xs tracking-normal text-[#166534] font-medium tabular-nums">
                       Akurasi {rangkaiFinalScore}/{CONSTITUTION_PAIRS.length} ·{' '}
                       {rangkaiMistakes} salah coba
                       {rangkaiXpEarned !== null ? ` · +${rangkaiXpEarned} XP` : ''}
@@ -831,7 +831,7 @@ export function ArenaView() {
                     <button
                       type="button"
                       onClick={resetRangkai}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#161616]/18 hover:border-[#161616] text-xs uppercase tracking-[0.14em] font-medium transition-colors ${FOCUS_RING}`}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#161616]/18 hover:border-[#161616] text-xs tracking-normal font-medium transition-colors ${FOCUS_RING}`}
                     >
                       <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Acak Ulang</span>
@@ -839,7 +839,7 @@ export function ArenaView() {
                     <button
                       type="button"
                       onClick={() => setMode('spektrum')}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#B91C1C] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#991B1B] transition-colors ${FOCUS_RING}`}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#B91C1C] text-white text-xs tracking-normal font-medium hover:bg-[#991B1B] transition-colors ${FOCUS_RING}`}
                     >
                       <span>Lanjut Spektrum Nilai</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -861,7 +861,7 @@ export function ArenaView() {
             >
               {!specFinished ? (
                 <div className="bg-white rounded-xl border border-[#161616]/12 p-6 sm:p-9 space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em] text-[#57534E] font-medium border-b border-[#161616]/10 pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs tracking-normal text-[#57534E] font-medium border-b border-[#161616]/10 pb-3">
                     <span className="tabular-nums">
                       Studi {specIdx + 1} / {SPECTRUM_PROMPTS.length}
                     </span>
@@ -875,7 +875,7 @@ export function ArenaView() {
                   <div className="space-y-3 py-2">
                     <label
                       htmlFor="spectrum-range"
-                      className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[#57534E]"
+                      className="flex items-center justify-between text-xs tracking-normal text-[#57534E]"
                     >
                       <span>Geser Posisi Kebijakan</span>
                       <output
@@ -896,7 +896,7 @@ export function ArenaView() {
                           }}
                           aria-hidden="true"
                         >
-                          <span className="text-[9px] uppercase tracking-[0.12em] text-[#166534] font-semibold whitespace-nowrap -mt-4 tabular-nums">
+                          <span className="text-[9px] tracking-normal text-[#166534] font-semibold whitespace-nowrap -mt-4 tabular-nums">
                             Zona Ideal ({currentSpec.idealRange[0]} sampai {currentSpec.idealRange[1]})
                           </span>
                         </div>
@@ -913,7 +913,7 @@ export function ArenaView() {
                         onChange={(e) => setSpecValue(Number(e.target.value))}
                         className="w-full accent-[#B91C1C] cursor-pointer disabled:cursor-default h-2 bg-[#F2EFE9] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B91C1C]"
                       />
-                      <div className="flex justify-between mt-2 px-0.5 text-[11px] font-medium text-[#57534E] tabular-nums">
+                      <div className="flex justify-between mt-2 px-0.5 text-xs font-medium text-[#57534E] tabular-nums">
                         {[1, 2, 3, 4, 5].map((n) => (
                           <button
                             key={n}
@@ -949,7 +949,7 @@ export function ArenaView() {
                         className="p-4 sm:p-5 rounded-lg border border-[#161616]/12 bg-[#F2EFE9] space-y-2"
                       >
                         <p
-                          className={`text-[10px] uppercase tracking-[0.18em] font-medium tabular-nums ${
+                          className={`text-xs tracking-normal font-medium tabular-nums ${
                             specInZone ? 'text-[#166534]' : 'text-[#B91C1C]'
                           }`}
                         >
@@ -969,7 +969,7 @@ export function ArenaView() {
                       <button
                         type="button"
                         onClick={() => void lockSpectrum()}
-                        className={`px-6 py-3 rounded-lg bg-[#161616] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#B91C1C] transition-colors ${FOCUS_RING}`}
+                        className={`px-6 py-3 rounded-lg bg-[#161616] text-white text-xs tracking-normal font-medium hover:bg-[#B91C1C] transition-colors ${FOCUS_RING}`}
                       >
                         Kunci Posisi & Uji Konstitusi
                       </button>
@@ -977,7 +977,7 @@ export function ArenaView() {
                       <button
                         type="button"
                         onClick={nextSpectrum}
-                        className={`inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#B91C1C] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#991B1B] transition-colors ${FOCUS_RING}`}
+                        className={`inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#B91C1C] text-white text-xs tracking-normal font-medium hover:bg-[#991B1B] transition-colors ${FOCUS_RING}`}
                       >
                         <span>
                           {specIdx + 1 >= SPECTRUM_PROMPTS.length
@@ -995,7 +995,7 @@ export function ArenaView() {
                   className="bg-white rounded-xl border border-[#161616]/12 p-7 sm:p-9 space-y-6"
                 >
                   <div className="text-center space-y-2">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#B91C1C] font-medium tabular-nums">
+                    <p className="text-xs tracking-normal text-[#B91C1C] font-medium tabular-nums">
                       Spektrum Selesai{specXpEarned !== null ? ` · +${specXpEarned} XP` : ''}
                     </p>
                     <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#161616] tabular-nums">
@@ -1013,7 +1013,7 @@ export function ArenaView() {
                           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                             <strong className="font-medium text-[#161616]">{sp.title}</strong>
                             <span
-                              className={`text-[10px] uppercase tracking-[0.14em] font-semibold tabular-nums ${
+                              className={`text-xs tracking-normal font-semibold tabular-nums ${
                                 ok ? 'text-[#166534]' : 'text-[#B91C1C]'
                               }`}
                             >
@@ -1033,7 +1033,7 @@ export function ArenaView() {
                     <button
                       type="button"
                       onClick={resetSpektrum}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#161616]/18 hover:border-[#161616] text-xs uppercase tracking-[0.14em] font-medium transition-colors ${FOCUS_RING}`}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#161616]/18 hover:border-[#161616] text-xs tracking-normal font-medium transition-colors ${FOCUS_RING}`}
                     >
                       <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Kalibrasi Ulang</span>
@@ -1041,7 +1041,7 @@ export function ArenaView() {
                     <button
                       type="button"
                       onClick={() => setMode('mitos')}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#B91C1C] transition-colors ${FOCUS_RING}`}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-xs tracking-normal font-medium hover:bg-[#B91C1C] transition-colors ${FOCUS_RING}`}
                     >
                       <span>Kembali ke Mitos vs Fakta</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />

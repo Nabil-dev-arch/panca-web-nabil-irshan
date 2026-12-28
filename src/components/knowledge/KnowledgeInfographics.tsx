@@ -15,7 +15,7 @@ export function EtymologyDiagram() {
       {/* PAÑCA + ŚĪLA Formula */}
       <div className="grid grid-cols-1 sm:grid-cols-11 gap-4 items-center border-y border-[#161616]/[0.12] py-8">
         <div className="sm:col-span-4 space-y-2 text-center sm:text-left">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-[#8F6B24] font-semibold">
+          <p className="text-xs tracking-normal text-[#8F6B24] font-semibold">
             Sanskerta · Akar 01
           </p>
           <p className="font-serif text-4xl sm:text-5xl font-normal tracking-tight leading-tight pt-1 text-[#161616]">
@@ -29,7 +29,7 @@ export function EtymologyDiagram() {
         </div>
 
         <div className="sm:col-span-3 space-y-2 text-center sm:text-left">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-[#8F6B24] font-semibold">
+          <p className="text-xs tracking-normal text-[#8F6B24] font-semibold">
             Sanskerta · Akar 02
           </p>
           <p className="font-serif text-4xl sm:text-5xl font-normal tracking-tight leading-tight pt-1 text-[#161616]">
@@ -43,7 +43,7 @@ export function EtymologyDiagram() {
         </div>
 
         <div className="sm:col-span-2 text-center sm:text-right space-y-2">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-[#B91C1C] font-semibold">
+          <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
             Makna Utuh
           </p>
           <p className="font-serif italic text-2xl sm:text-3xl text-[#B91C1C] leading-tight pt-1">
@@ -62,7 +62,7 @@ export function EtymologyDiagram() {
               }`}
               aria-hidden="true"
             />
-            <span className="text-[11px] uppercase tracking-[0.14em] text-[#8F6B24] font-medium tabular-nums">
+            <span className="text-xs tracking-normal text-[#8F6B24] font-medium tabular-nums">
               {m.year}
             </span>
             <p className="text-sm font-medium text-[#161616] text-pretty">
@@ -107,10 +107,10 @@ export function ValuePyramidSvg() {
   return (
     <div className="space-y-4">
       <div className="flex items-baseline justify-between gap-4">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-[#57534E] font-medium">
+        <p className="text-xs tracking-normal text-[#57534E] font-medium">
           Infografis · Tiga Lapisan Nilai
         </p>
-        <span className="text-[11px] text-[#8F6B24] hidden sm:inline whitespace-nowrap">
+        <span className="text-xs text-[#8F6B24] hidden sm:inline whitespace-nowrap">
           Tetap & hidup
         </span>
       </div>
@@ -121,7 +121,7 @@ export function ValuePyramidSvg() {
             key={tier.level}
             className={`${tier.widthClass} rounded-lg px-5 py-4 text-center space-y-1 ${tier.accent}`}
           >
-            <p className={`text-[10px] uppercase tracking-[0.18em] font-semibold tabular-nums ${tier.metaColor}`}>
+            <p className={`text-xs tracking-normal font-semibold tabular-nums ${tier.metaColor}`}>
               {tier.level}
             </p>
             <p className="font-display text-lg sm:text-xl font-bold leading-snug">
@@ -158,13 +158,13 @@ export function IdeologyContrastTable() {
 
   return (
     <div className="space-y-4">
-      <p className="text-[11px] uppercase tracking-[0.2em] text-[#57534E] font-medium">
+      <p className="text-xs tracking-normal text-[#57534E] font-medium">
         Perbandingan · Mengapa Pancasila Bersifat Terbuka?
       </p>
 
       <div className="border-y border-[#161616]/[0.12] divide-y divide-[#161616]/[0.1]">
         {/* Header row */}
-        <div className="hidden sm:grid sm:grid-cols-12 gap-4 py-3 text-[10px] uppercase tracking-[0.18em] text-[#57534E] font-semibold">
+        <div className="hidden sm:grid sm:grid-cols-12 gap-4 py-3 text-xs tracking-normal text-[#57534E] font-semibold">
           <div className="col-span-3">Aspek</div>
           <div className="col-span-5 text-[#166534]">Ideologi Terbuka (Pancasila)</div>
           <div className="col-span-4 text-[#B91C1C]">Risiko Ideologi Tertutup</div>
@@ -178,7 +178,7 @@ export function IdeologyContrastTable() {
             <div className="sm:col-span-5 flex items-start gap-2 text-[#161616] text-pretty">
               <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#166534] shrink-0" aria-hidden="true" />
               <span>
-                <span className="sm:hidden text-[10px] uppercase tracking-[0.14em] text-[#166534] font-semibold block">
+                <span className="sm:hidden text-xs tracking-normal text-[#166534] font-semibold block">
                   Ideologi Terbuka
                 </span>
                 {row.open}
@@ -187,7 +187,7 @@ export function IdeologyContrastTable() {
             <div className="sm:col-span-4 flex items-start gap-2 text-[#57534E] text-pretty">
               <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#B91C1C]/70 shrink-0" aria-hidden="true" />
               <span>
-                <span className="sm:hidden text-[10px] uppercase tracking-[0.14em] text-[#B91C1C] font-semibold block">
+                <span className="sm:hidden text-xs tracking-normal text-[#B91C1C] font-semibold block">
                   Ideologi Tertutup
                 </span>
                 {row.closed}
@@ -212,7 +212,7 @@ export function HistoryArcBar({ activeIndex }: { activeIndex: number }) {
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#57534E]">
+      <div className="flex items-center justify-between text-xs tracking-normal text-[#57534E]">
         <span>Busur 81 Hari Perumusan</span>
         <span className="tabular-nums text-[#8F6B24] font-medium">
           {activeStop.day} · {activeStop.date} 1945
@@ -292,10 +292,10 @@ export function PanitiaSembilanDiagram() {
       {/* Left: 9-seat composition */}
       <div className="lg:col-span-6 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#57534E] font-medium">
+          <p className="text-xs tracking-normal text-[#57534E] font-medium">
             Komposisi Panitia Sembilan (1945)
           </p>
-          <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
+          <div className="flex items-center gap-3 text-xs tracking-normal text-[#57534E]">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#B91C1C]" aria-hidden="true" />
               5 Kebangsaan
@@ -315,7 +315,7 @@ export function PanitiaSembilanDiagram() {
                 key={member.name}
                 className="p-3 rounded-lg bg-[#FFFFFF] border border-[#161616]/10 space-y-1"
               >
-                <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
+                <span className="inline-flex items-center gap-1.5 text-xs tracking-normal text-[#57534E]">
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${isNat ? 'bg-[#B91C1C]' : 'bg-[#8F6B24]'}`}
                     aria-hidden="true"
@@ -333,13 +333,13 @@ export function PanitiaSembilanDiagram() {
 
       {/* Right: Visual Diff 22 Juni vs 18 Agustus */}
       <div className="lg:col-span-6 space-y-4">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-[#57534E] font-medium">
+        <p className="text-xs tracking-normal text-[#57534E] font-medium">
           Momen Kompromi Sila Pertama
         </p>
 
         <div className="space-y-3">
           <div className="p-4 rounded-lg border border-[#161616]/10 bg-[#FFFFFF] space-y-1">
-            <span className="text-[10px] uppercase tracking-[0.16em] text-[#57534E] tabular-nums">
+            <span className="text-xs tracking-normal text-[#57534E] tabular-nums">
               Piagam Jakarta · 22 Juni 1945
             </span>
             <p className="font-serif text-base text-[#161616] leading-relaxed">
@@ -352,7 +352,7 @@ export function PanitiaSembilanDiagram() {
           </div>
 
           <div className="p-4 rounded-lg border-y border-r border-[#161616]/10 border-l-2 border-l-[#166534] bg-[#FFFFFF] space-y-1">
-            <span className="text-[10px] uppercase tracking-[0.16em] text-[#166534] font-semibold tabular-nums">
+            <span className="text-xs tracking-normal text-[#166534] font-semibold tabular-nums">
               Disahkan PPKI · 18 Agustus 1945
             </span>
             <p className="font-serif text-lg font-medium text-[#161616] leading-relaxed">
@@ -380,7 +380,7 @@ export function SilaHierarchyFlow() {
   return (
     <div className="space-y-4 border-t border-[#161616]/[0.12] pt-10">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-[#57534E] font-medium">
+        <p className="text-xs tracking-normal text-[#57534E] font-medium">
           Infografis · Pancasila Sebagai Satu Sistem Utuh
         </p>
         <p className="text-xs text-[#57534E]">
@@ -443,7 +443,7 @@ const DOMAIN_MATRIX = [
 export function LifeDomainMatrix() {
   return (
     <div className="space-y-4">
-      <p className="text-[11px] uppercase tracking-[0.2em] text-[#57534E] font-medium">
+      <p className="text-xs tracking-normal text-[#57534E] font-medium">
         Peta Praktik · Lakukan vs. Hindari
       </p>
 
@@ -457,7 +457,7 @@ export function LifeDomainMatrix() {
               <h3 className="font-display text-lg font-bold text-[#161616]">
                 {item.domain}
               </h3>
-              <span className="text-[10px] uppercase tracking-[0.14em] text-[#8F6B24] font-semibold">
+              <span className="text-xs tracking-normal text-[#8F6B24] font-semibold">
                 {item.sila}
               </span>
             </div>
@@ -554,7 +554,7 @@ export function ModuleConceptGraphic({ moduleId }: { moduleId: string }) {
 
   return (
     <div className="p-4 sm:p-5 rounded-lg bg-[#FFFFFF] border border-[#161616]/12 space-y-3">
-      <p className="text-[10px] uppercase tracking-[0.2em] text-[#8F6B24] font-semibold">
+      <p className="text-xs tracking-normal text-[#8F6B24] font-semibold">
         Peta Konsep · {config.label}
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-stretch">
@@ -568,7 +568,7 @@ export function ModuleConceptGraphic({ moduleId }: { moduleId: string }) {
             }`}
           >
             <span
-              className={`text-[10px] uppercase tracking-[0.14em] font-semibold ${
+              className={`text-xs tracking-normal font-semibold ${
                 node.highlight ? 'text-[#B91C1C]' : 'text-[#57534E]'
               }`}
             >

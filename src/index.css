@@ -76,3 +76,49 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Minimalist Typography Override: Plus Jakarta Sans (warm, readable, slightly bold) */
+@layer base {
+  html,
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .font-sans {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Enlarged Minimalist Display & Body Scale */
+@layer base {
+  html {
+    font-size: 16.5px;
+  }
+
+  body {
+    font-weight: 500;
+    line-height: 1.58;
+  }
+
+  h1 {
+    font-size: clamp(2.45rem, 6.2vw, 4.65rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4.6vw, 3.35rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+}

@@ -65,7 +65,7 @@ function MoralScaleSvg({
 
   return (
     <div className="flex flex-col items-center gap-1.5 select-none w-full pt-1" aria-hidden="true">
-      <div className="flex items-center justify-between w-56 text-[10px] uppercase tracking-[0.2em] text-[#57534E] font-medium">
+      <div className="flex items-center justify-between w-56 text-xs tracking-normal text-[#57534E] font-medium">
         <span>Nurani</span>
         <span className="text-[#B91C1C]">Neraca</span>
         <span>Aturan</span>
@@ -302,7 +302,7 @@ export function DilemmaSimulatorView() {
           <button
             type="button"
             onClick={() => setPickerOpen(true)}
-            className="shrink-0 text-[11px] uppercase tracking-[0.16em] font-medium text-[#161616] px-3 py-1.5 rounded-lg border border-[#161616]/15 bg-white hover:border-[#B91C1C] hover:text-[#B91C1C] transition-colors tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
+            className="shrink-0 text-xs tracking-normal font-medium text-[#161616] px-3 py-1.5 rounded-lg border border-[#161616]/15 bg-white hover:border-[#B91C1C] hover:text-[#B91C1C] transition-colors tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
           >
             Kasus {String(scenarioIndex + 1).padStart(2, '0')} /{' '}
             {String(DILEMMA_SCENARIOS.length).padStart(2, '0')} · Ganti
@@ -316,7 +316,7 @@ export function DilemmaSimulatorView() {
           <button
             type="button"
             onClick={() => setDossierOpen(true)}
-            className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.15em] text-[#57534E] hover:text-[#B91C1C] font-medium px-2 py-1 rounded-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
+            className="inline-flex items-center gap-1.5 text-xs tracking-normal text-[#57534E] hover:text-[#B91C1C] font-medium px-2 py-1 rounded-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
           >
             <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Dossier & Mentor</span>
@@ -382,7 +382,7 @@ export function DilemmaSimulatorView() {
               previewDelta={hoveredChoice ? hoveredChoice.silaDelta : null}
               reducedMotion={reducedMotion}
             />
-            <p className="text-[11px] text-[#57534E] text-center">{scaleStatus}</p>
+            <p className="text-xs text-[#57534E] text-center">{scaleStatus}</p>
           </div>
         </div>
 
@@ -398,7 +398,7 @@ export function DilemmaSimulatorView() {
                 transition={stepTransition}
                 className="bg-white rounded-xl border border-[#161616]/12 p-6 sm:p-9 space-y-6"
               >
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#B91C1C] font-medium">
+                <p className="text-xs tracking-normal text-[#B91C1C] font-medium">
                   Reaksi Seketika
                 </p>
 
@@ -414,7 +414,7 @@ export function DilemmaSimulatorView() {
                   <button
                     type="button"
                     onClick={advanceFromBeat}
-                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#B91C1C] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#991B1B] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
+                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#B91C1C] text-white text-xs tracking-normal font-medium hover:bg-[#991B1B] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
                   >
                     <span>Hadapi Babak Berikutnya</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -537,7 +537,7 @@ export function DilemmaSimulatorView() {
                   <button
                     type="button"
                     onClick={restartScenario}
-                    className="text-xs uppercase tracking-[0.14em] text-[#57534E] hover:text-[#161616] underline underline-offset-4 font-medium rounded-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
+                    className="text-xs tracking-normal text-[#57534E] hover:text-[#161616] underline underline-offset-4 font-medium rounded-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
                   >
                     Ulangi Pilihan
                   </button>
@@ -545,7 +545,7 @@ export function DilemmaSimulatorView() {
                   <button
                     type="button"
                     onClick={() => selectScenario(nextScenario)}
-                    className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#B91C1C] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
+                    className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-xs tracking-normal font-medium hover:bg-[#B91C1C] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
                   >
                     <span>Lanjut Kasus Berikutnya</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -562,7 +562,7 @@ export function DilemmaSimulatorView() {
                 className="space-y-5"
               >
                 <div className="border-b border-[#161616]/12 pb-5 space-y-3">
-                  <span className="block text-[11px] uppercase tracking-[0.2em] text-[#B91C1C] font-medium">
+                  <span className="block text-xs tracking-normal text-[#B91C1C] font-medium">
                     {currentNode.stageLabel}
                   </span>
                   <h2 className="font-serif text-xl sm:text-2xl leading-[1.4] font-medium text-[#161616] text-pretty">
@@ -589,7 +589,7 @@ export function DilemmaSimulatorView() {
                     >
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-baseline gap-3">
-                          <span className="text-[11px] font-medium tracking-[0.12em] text-[#B91C1C] tabular-nums shrink-0">
+                          <span className="text-xs font-medium tracking-[0.12em] text-[#B91C1C] tabular-nums shrink-0">
                             {String(idx + 1).padStart(2, '0')}
                           </span>
                           <span className="text-sm font-medium text-[#161616] leading-snug text-pretty">
@@ -614,7 +614,7 @@ export function DilemmaSimulatorView() {
       </div>
 
       {/* Bottom hairline status bar */}
-      <div className="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#57534E] pt-3.5 border-t border-[#161616]/12">
+      <div className="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E] pt-3.5 border-t border-[#161616]/12">
         <span className="tabular-nums">
           Selesai: {completedIds.size} / {DILEMMA_SCENARIOS.length} kasus
         </span>
@@ -646,7 +646,7 @@ export function DilemmaSimulatorView() {
                 }`}
               >
                 <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[#57534E]">
+                  <div className="flex items-center gap-2 text-xs tracking-normal text-[#57534E]">
                     <span className="text-[#B91C1C] font-medium tabular-nums">{item.code}</span>
                     <span aria-hidden="true">·</span>
                     <span>{item.domain}</span>
@@ -659,7 +659,7 @@ export function DilemmaSimulatorView() {
                   </p>
                 </div>
                 {done && (
-                  <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.14em] text-[#166534] font-medium shrink-0 mt-1">
+                  <span className="inline-flex items-center gap-1 text-xs tracking-normal text-[#166534] font-medium shrink-0 mt-1">
                     <Check className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Selesai</span>
                   </span>
@@ -680,7 +680,7 @@ export function DilemmaSimulatorView() {
       >
         <div className="space-y-8">
           <section className="space-y-2">
-            <h3 className="text-[11px] uppercase tracking-[0.18em] text-[#B91C1C] font-medium">
+            <h3 className="text-xs tracking-normal text-[#B91C1C] font-medium">
               Konteks Situasi
             </h3>
             <p className="text-sm text-[#161616] leading-relaxed text-pretty">
@@ -689,7 +689,7 @@ export function DilemmaSimulatorView() {
           </section>
 
           <section className="space-y-3">
-            <h3 className="text-[11px] uppercase tracking-[0.18em] text-[#B91C1C] font-medium">
+            <h3 className="text-xs tracking-normal text-[#B91C1C] font-medium">
               Pihak Terlibat
             </h3>
             <div className="divide-y divide-[#161616]/10 border-y border-[#161616]/12">
@@ -709,7 +709,7 @@ export function DilemmaSimulatorView() {
 
           {currentNode.ending && (
             <section className="space-y-2.5 border-t border-[#161616]/12 pt-5">
-              <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-[#B91C1C] font-medium">
+              <div className="flex items-center gap-2 text-xs tracking-normal text-[#B91C1C] font-medium">
                 <Compass className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Analisis Filosofis</span>
               </div>

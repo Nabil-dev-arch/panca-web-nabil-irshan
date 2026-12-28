@@ -75,7 +75,7 @@ export function ReadingDrawer({
             <header className="px-6 sm:px-10 py-6 border-b border-[#161616]/10 bg-white flex items-start justify-between gap-6 shrink-0">
               <div className="space-y-1.5 min-w-0">
                 {eyebrow && (
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#B91C1C] font-medium">
+                  <p className="text-xs tracking-normal text-[#B91C1C] font-medium">
                     {eyebrow}
                   </p>
                 )}

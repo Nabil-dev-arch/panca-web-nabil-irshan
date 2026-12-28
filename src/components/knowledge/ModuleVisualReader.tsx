@@ -125,13 +125,13 @@ export function ModuleVisualReader({
         <button
           type="button"
           onClick={onBackToIndex}
-          className={`inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-[#57534E] hover:text-[#B91C1C] font-medium transition-colors rounded ${FOCUS_RING}`}
+          className={`inline-flex items-center gap-1.5 text-xs tracking-normal text-[#57534E] hover:text-[#B91C1C] font-medium transition-colors rounded ${FOCUS_RING}`}
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Semua 7 Modul</span>
         </button>
 
-        <div className="flex items-center gap-3 text-[11px] text-[#57534E] tabular-nums">
+        <div className="flex items-center gap-3 text-xs text-[#57534E] tabular-nums">
           <span className="inline-flex items-center gap-1">
             <Clock className="w-3.5 h-3.5 text-[#8F6B24]" aria-hidden="true" />
             {activeModule.durationMinutes} mnt baca
@@ -154,7 +154,7 @@ export function ModuleVisualReader({
 
       {/* 2. Scannable 3-Card Intisari */}
       <section className="space-y-3">
-        <p className="text-[10px] uppercase tracking-[0.2em] text-[#B91C1C] font-semibold">
+        <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
           Intisari dalam 30 Detik
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -163,7 +163,7 @@ export function ModuleVisualReader({
               key={point}
               className="p-4 rounded-lg bg-[#F2EFE9]/75 border border-[#161616]/[0.08] space-y-2"
             >
-              <span className="text-[11px] font-semibold text-[#8F6B24] tabular-nums block">
+              <span className="text-xs font-semibold text-[#8F6B24] tabular-nums block">
                 0{idx + 1}
               </span>
               <p className="text-xs text-[#161616] leading-relaxed text-pretty">
@@ -187,7 +187,7 @@ export function ModuleVisualReader({
                   role="tab"
                   aria-selected={isCurrent}
                   onClick={() => setActiveSectionIdx(idx)}
-                  className={`px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.14em] border transition-colors ${FOCUS_RING} ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs tracking-normal border transition-colors ${FOCUS_RING} ${
                     isCurrent
                       ? 'bg-[#161616] border-[#161616] text-[#FFFFFF] font-medium'
                       : 'bg-[#FFFFFF] border-[#161616]/15 text-[#57534E] hover:border-[#161616] hover:text-[#161616]'
@@ -198,7 +198,7 @@ export function ModuleVisualReader({
               );
             })}
           </div>
-          <span className="text-[10px] uppercase tracking-[0.16em] text-[#8F6B24] font-semibold">
+          <span className="text-xs tracking-normal text-[#8F6B24] font-semibold">
             {activeSection.epistemicLabel}
           </span>
         </div>
@@ -217,7 +217,7 @@ export function ModuleVisualReader({
           {/* Visual Comparison Pillars (if available) */}
           {activeSection.visualComparison && (
             <div className="space-y-3 p-4 sm:p-5 rounded-lg bg-[#FFFFFF] border border-[#161616]/12">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-[#57534E] font-semibold">
+              <p className="text-xs tracking-normal text-[#57534E] font-semibold">
                 {activeSection.visualComparison.title}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -234,7 +234,7 @@ export function ModuleVisualReader({
                         {p.description}
                       </p>
                     </div>
-                    <p className="text-[10px] uppercase tracking-[0.12em] text-[#8F6B24] font-semibold pt-2 border-t border-[#161616]/[0.08]">
+                    <p className="text-xs tracking-normal text-[#8F6B24] font-semibold pt-2 border-t border-[#161616]/[0.08]">
                       {p.highlight}
                     </p>
                   </div>
@@ -260,7 +260,7 @@ export function ModuleVisualReader({
                   <div className="space-y-3.5 pl-4 border-l border-[#161616]/15 pt-1">
                     {activeSection.deepAnalysis.slice(1).map((para, idx) => (
                       <div key={idx} className="space-y-1">
-                        <span className="text-[10px] uppercase tracking-[0.16em] text-[#8F6B24] font-semibold tabular-nums">
+                        <span className="text-xs tracking-normal text-[#8F6B24] font-semibold tabular-nums">
                           Poin 0{idx + 2}
                         </span>
                         <p className="text-sm text-[#161616] leading-relaxed text-pretty">
@@ -296,7 +296,7 @@ export function ModuleVisualReader({
           {/* Real-World Examples Callout Tiles */}
           {activeSection.realExamples.length > 0 && (
             <div className="space-y-3 pt-1">
-              <p className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-[#166534] font-semibold">
+              <p className="inline-flex items-center gap-1.5 text-xs tracking-normal text-[#166534] font-semibold">
                 <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Contoh Nyata di Lapangan</span>
               </p>
@@ -321,7 +321,7 @@ export function ModuleVisualReader({
           {/* Dual-Column Visual Debate */}
           <div className="p-5 rounded-lg bg-[#F2EFE9]/75 border border-[#161616]/10 space-y-4">
             <div className="space-y-1">
-              <p className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-[#8F6B24] font-semibold">
+              <p className="inline-flex items-center gap-1.5 text-xs tracking-normal text-[#8F6B24] font-semibold">
                 <Scale className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Sudut Pandang Kritis</span>
               </p>
@@ -332,7 +332,7 @@ export function ModuleVisualReader({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[#161616]/10">
               <div className="space-y-1">
-                <span className="text-[10px] uppercase tracking-[0.16em] text-[#166534] font-semibold block">
+                <span className="text-xs tracking-normal text-[#166534] font-semibold block">
                   A · {activeSection.criticalDebate.perspectiveA.label}
                 </span>
                 <p className="text-xs text-[#161616] leading-relaxed text-pretty">
@@ -340,7 +340,7 @@ export function ModuleVisualReader({
                 </p>
               </div>
               <div className="space-y-1 sm:border-l sm:border-[#161616]/10 sm:pl-4">
-                <span className="text-[10px] uppercase tracking-[0.16em] text-[#B91C1C] font-semibold block">
+                <span className="text-xs tracking-normal text-[#B91C1C] font-semibold block">
                   B · {activeSection.criticalDebate.perspectiveB.label}
                 </span>
                 <p className="text-xs text-[#161616] leading-relaxed text-pretty">
@@ -355,7 +355,7 @@ export function ModuleVisualReader({
       {/* 4. Quick Reflection Cards */}
       {activeModule.reflectionPrompts.length > 0 && (
         <section className="space-y-3 border-t border-[#161616]/[0.12] pt-6">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-[#57534E] font-semibold">
+          <p className="text-xs tracking-normal text-[#57534E] font-semibold">
             Pertanyaan untuk Direnungkan
           </p>
           <div className="space-y-2.5">
@@ -373,7 +373,7 @@ export function ModuleVisualReader({
 
       {/* 5. Mini-Check Quiz */}
       <section className="border-t border-[#161616]/[0.12] pt-6 space-y-4">
-        <p className="text-[10px] uppercase tracking-[0.2em] text-[#B91C1C] font-semibold">
+        <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
           Uji Pemahaman Singkat (+XP)
         </p>
         <p className="text-sm font-medium text-[#161616] text-pretty">
@@ -433,7 +433,7 @@ export function ModuleVisualReader({
       {/* 5b. Extended History Summary (only for History module) */}
       {activeModule.id === 'mod-2-history' && (
         <section className="rounded-xl border border-[#8F6B24]/30 bg-[#F9F8F5] p-5 space-y-3">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-[#8F6B24] font-semibold">
+          <p className="text-xs tracking-normal text-[#8F6B24] font-semibold">
             Ringkasan Linimasa Lengkap (1945 sampai 2016)
           </p>
           <p className="text-xs text-[#57534E] leading-relaxed">
@@ -453,7 +453,7 @@ export function ModuleVisualReader({
       {/* 5c. Verified External Reading Links */}
       {MODULE_READING_LINKS[activeModule.id] && (
         <section className="rounded-xl border border-[#161616]/12 bg-white p-5 space-y-3">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-[#B91C1C] font-semibold">
+          <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
             Baca Penjelasan Lengkap
           </p>
           <p className="text-xs text-[#57534E]">
@@ -469,7 +469,7 @@ export function ModuleVisualReader({
                 className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg border border-[#161616]/12 hover:border-[#B91C1C] bg-[#F9F8F5] text-xs transition-colors"
               >
                 <span className="font-medium text-[#161616]">{link.label}</span>
-                <span className="text-[10px] text-[#8F6B24] shrink-0">{link.source} →</span>
+                <span className="text-xs text-[#8F6B24] shrink-0">{link.source} →</span>
               </a>
             ))}
           </div>
@@ -485,7 +485,7 @@ export function ModuleVisualReader({
             onClick={() => setShowRefs((s) => !s)}
             className={`w-full flex items-center justify-between text-xs font-medium text-[#57534E] hover:text-[#161616] py-1 rounded ${FOCUS_RING}`}
           >
-            <span className="inline-flex items-center gap-2 uppercase tracking-[0.16em] text-[10px] font-semibold">
+            <span className="inline-flex items-center gap-2 tracking-normal text-xs font-semibold">
               <BookMarked className="w-3.5 h-3.5" aria-hidden="true" />
               Sumber & Referensi ({activeModule.references.length})
             </span>
@@ -505,7 +505,7 @@ export function ModuleVisualReader({
                     <span className="font-medium text-[#161616]">
                       {ref.title}
                     </span>
-                    <span className="text-[10px] text-[#8F6B24] tabular-nums shrink-0">
+                    <span className="text-xs text-[#8F6B24] tabular-nums shrink-0">
                       {ref.yearOrArticle}
                     </span>
                   </div>

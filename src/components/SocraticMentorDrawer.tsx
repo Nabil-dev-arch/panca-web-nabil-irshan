@@ -179,7 +179,7 @@ export function SocraticMentorDrawer({
                     : 'bg-white border border-[#161616]/12 text-[#161616] mr-6'
                 }`}
               >
-                <div className="flex items-center justify-between text-[11px] font-medium text-[#57534E] mb-1.5">
+                <div className="flex items-center justify-between text-xs font-medium text-[#57534E] mb-1.5">
                   <span className="flex items-center gap-1.5">
                     {msg.role === 'mentor' && (
                       <BookOpen

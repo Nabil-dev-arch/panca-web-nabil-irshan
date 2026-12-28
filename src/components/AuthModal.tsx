@@ -95,7 +95,7 @@ export function AuthModal() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#B91C1C] font-medium">
+                <p className="text-xs tracking-normal text-[#B91C1C] font-medium">
                   Akun &amp; Sinkronisasi
                 </p>
                 <h2

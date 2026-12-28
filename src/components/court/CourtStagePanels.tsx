@@ -17,7 +17,7 @@ export function JudicialScaleVisual({
   const angle = leaning === 'pemohon' ? -13 : leaning === 'termohon' ? 13 : 0;
   return (
     <div className="flex flex-col items-center gap-1 select-none" aria-hidden="true">
-      <div className="flex justify-between w-52 text-[10px] uppercase tracking-[0.2em] text-[#57534E] font-medium">
+      <div className="flex justify-between w-52 text-xs tracking-normal text-[#57534E] font-medium">
         <span>Pemohon</span>
         <span>Termohon</span>
       </div>
@@ -66,8 +66,8 @@ export function WaxSealStamp({ reducedMotion }: { reducedMotion: boolean }) {
       aria-hidden="true"
     >
       <Gavel className="w-4 h-4 mb-0.5" aria-hidden="true" />
-      <span className="text-[9px] font-medium uppercase tracking-[0.2em]">Putusan</span>
-      <span className="text-[8px] uppercase tracking-[0.2em] text-white/85">Sah</span>
+      <span className="text-[9px] font-medium tracking-normal">Putusan</span>
+      <span className="text-[8px] tracking-normal text-white/85">Sah</span>
     </motion.div>
   );
 }
@@ -102,7 +102,7 @@ export function CourtDecreePanel({
         <div className="flex-1 space-y-2 min-w-0">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
             <span
-              className={`px-2.5 py-0.5 rounded-md border text-[10px] uppercase tracking-[0.14em] font-semibold ${gradeTone}`}
+              className={`px-2.5 py-0.5 rounded-md border text-xs tracking-normal font-semibold ${gradeTone}`}
             >
               {result.grade}
             </span>
@@ -176,7 +176,7 @@ export function CourtDecreePanel({
         <button
           type="button"
           onClick={onRetry}
-          className={`inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#57534E] hover:text-[#161616] font-medium rounded-sm transition-colors ${FOCUS_RING}`}
+          className={`inline-flex items-center gap-1.5 text-xs tracking-normal text-[#57534E] hover:text-[#161616] font-medium rounded-sm transition-colors ${FOCUS_RING}`}
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Sidangkan Ulang</span>
@@ -184,7 +184,7 @@ export function CourtDecreePanel({
         <button
           type="button"
           onClick={onNextCase}
-          className={`inline-flex items-center gap-2.5 px-6 py-2.5 rounded-lg bg-[#161616] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#B91C1C] transition-colors ${FOCUS_RING}`}
+          className={`inline-flex items-center gap-2.5 px-6 py-2.5 rounded-lg bg-[#161616] text-white text-xs tracking-normal font-medium hover:bg-[#B91C1C] transition-colors ${FOCUS_RING}`}
         >
           <span>Perkara Berikutnya</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />

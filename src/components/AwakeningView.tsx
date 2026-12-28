@@ -450,7 +450,7 @@ export function AwakeningView({
               fallbackImagePath="/images/garuda-emblem.webp"
               fallbackImageAlt="Lambang Negara Garuda Pancasila"
             />
-            <p className="text-[11px] sm:text-xs text-[#57534E] font-serif italic">
+            <p className="text-xs sm:text-xs text-[#57534E] font-serif italic">
               Garuda Pancasila · Bhinneka Tunggal Ika
             </p>
           </motion.div>
@@ -499,30 +499,22 @@ export function AwakeningView({
       </section>
 
       {/* ================================================================= */}
-      {/* BAND 2 · TIMBANGAN NILAI INTERAKTIF (High-contrast Charcoal Studio) */}
+      {/* BAND 2 · TIMBANGAN NILAI MINIMALIS (Diagram + 1 Kalimat Utama) */}
       {/* ================================================================= */}
       <section
         id="world-tension"
-        className="scroll-mt-20 bg-[#161616] text-[#F9F8F5] py-20 sm:py-28 px-6 sm:px-10 lg:px-14 border-t border-[#161616]"
+        className="scroll-mt-20 bg-[#141414] text-[#F9F8F5] py-20 sm:py-28 px-6 sm:px-10 lg:px-14"
       >
-        <div className="max-w-[1280px] mx-auto space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#F9F8F5]/15 pb-8">
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] max-w-xl text-balance">
-              Dua hal baik,{' '}
-              <span className="font-serif italic font-normal text-[#E5C17B]">satu keputusan sulit.</span>
+        <div className="max-w-[960px] mx-auto space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <h2 className="font-display font-extrabold tracking-[-0.035em] leading-[1.06]">
+              Dua hal baik.
+              <br />
+              <span className="text-[#E5C17B]">Satu pilihan.</span>
             </h2>
-            <p className="text-sm text-[#F9F8F5]/70 max-w-sm leading-relaxed text-pretty">
-              Pilih kasus di kiri, lalu miringkan timbangan di kanan untuk melihat akibat jika kita terlalu berat ke satu sisi.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left: Case selector */}
-            <div
-              role="tablist"
-              aria-label="Pilih skenario benturan nilai"
-              className="lg:col-span-4 divide-y divide-[#F9F8F5]/15 border-y border-[#F9F8F5]/15"
-            >
+            {/* Minimal case switcher pills */}
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Pilih kasus">
               {TENSION_CASES.map((item, idx) => {
                 const selected = idx === activeTensionIdx;
                 return (
@@ -535,262 +527,176 @@ export function AwakeningView({
                       setActiveTensionIdx(idx);
                       setStance('balanced');
                     }}
-                    className={`w-full text-left py-5 px-3 transition-colors flex items-start gap-4 border-l-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#E5C17B] ${
+                    className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors ${
                       selected
-                        ? 'border-l-[#E5C17B] bg-[#F9F8F5]/[0.05]'
-                        : 'border-l-transparent hover:bg-[#F9F8F5]/[0.03]'
+                        ? 'bg-[#F9F8F5] text-[#141414]'
+                        : 'bg-[#F9F8F5]/10 text-[#F9F8F5]/70 hover:text-[#F9F8F5]'
                     }`}
                   >
-                    <span
-                      className={`text-xs font-medium tabular-nums pt-1 ${
-                        selected ? 'text-[#E5C17B]' : 'text-[#F9F8F5]/45'
-                      }`}
-                    >
-                      {item.num}
-                    </span>
-                    <div className="space-y-1 min-w-0">
-                      <p
-                        className={`font-display text-lg font-bold leading-snug tracking-[-0.015em] ${
-                          selected ? 'text-[#F9F8F5]' : 'text-[#F9F8F5]/75'
-                        }`}
-                      >
-                        {item.title}
-                      </p>
-                      <p className="text-xs text-[#F9F8F5]/55">{item.pairLabel}</p>
-                    </div>
+                    {item.num}
                   </button>
                 );
               })}
             </div>
+          </div>
 
-            {/* Right: Interactive Balance Beam Diagram + Clear Outcomes */}
-            <div className="lg:col-span-8 space-y-7" aria-live="polite">
-              <div className="space-y-2">
-                <p className="text-xs font-medium text-[#E5C17B]">{activeTension.pairLabel}</p>
-                <p className="font-serif italic text-xl sm:text-2xl leading-[1.35] text-[#F9F8F5] text-pretty">
-                  “{activeTension.prompt}”
-                </p>
-              </div>
+          <p className="text-lg sm:text-2xl font-semibold text-[#F9F8F5]/80 max-w-2xl leading-snug">
+            {activeTension.title}
+          </p>
 
-              {/* Interactive SVG Timbangan Nilai */}
-              <div className="rounded-xl border border-[#F9F8F5]/12 bg-[#F9F8F5]/[0.03] px-4 sm:px-6 pt-5 pb-5 space-y-4">
-                <div className="flex items-center justify-between text-[11px] sm:text-xs font-medium text-[#F9F8F5]/60">
-                  <span className={stance === 'left' ? 'text-[#F87171]' : ''}>
-                    {activeTension.leftSila}
-                  </span>
-                  <span
-                    className={`px-2.5 py-0.5 rounded-full text-[11px] transition-colors ${
-                      stance === 'balanced'
-                        ? 'bg-[#E5C17B]/20 text-[#E5C17B]'
-                        : 'bg-[#B91C1C]/25 text-[#FCA5A5]'
+          {/* Clean Minimal Tilting SVG Balance Scale Diagram */}
+          <div className="rounded-2xl border border-[#F9F8F5]/12 bg-[#F9F8F5]/[0.03] px-4 sm:px-8 pt-6 pb-7 space-y-6">
+            <svg
+              viewBox="0 0 600 165"
+              className="w-full h-auto overflow-visible select-none"
+              role="img"
+              aria-label={`Timbangan antara ${activeTension.leftPole} dan ${activeTension.rightPole}`}
+            >
+              <line x1="210" y1="150" x2="390" y2="150" stroke="#F9F8F5" strokeOpacity="0.22" strokeWidth="2" />
+              <path
+                d="M286 150 L300 106 L314 150 Z"
+                fill={stance === 'balanced' ? '#E5C17B' : '#F9F8F5'}
+                fillOpacity={stance === 'balanced' ? '0.95' : '0.3'}
+                style={{ transition: 'fill 300ms ease, fill-opacity 300ms ease' }}
+              />
+              <g
+                transform={`rotate(${beamAngle} 300 102)`}
+                style={{ transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+              >
+                <line
+                  x1="100"
+                  y1="102"
+                  x2="500"
+                  y2="102"
+                  stroke={stance === 'balanced' ? '#E5C17B' : '#F87171'}
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  style={{ transition: 'stroke 300ms ease' }}
+                />
+
+                {/* Left pan */}
+                <g
+                  transform={`rotate(${-beamAngle} 100 102)`}
+                  onClick={() => setStance('left')}
+                  className="cursor-pointer"
+                  style={{ transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+                >
+                  <line x1="100" y1="102" x2="100" y2="76" stroke="#F9F8F5" strokeOpacity="0.4" strokeWidth="1.5" />
+                  <rect
+                    x="14"
+                    y="24"
+                    width="172"
+                    height="52"
+                    rx="14"
+                    fill={stance === 'left' ? '#B91C1C' : '#232326'}
+                    stroke={stance === 'left' ? '#F87171' : '#E5C17B'}
+                    strokeOpacity={stance === 'left' ? '1' : '0.35'}
+                    strokeWidth="2"
+                  />
+                  <foreignObject x="22" y="28" width="156" height="44">
+                    <div className="w-full h-full flex items-center justify-center text-center text-xs sm:text-sm font-bold leading-tight text-[#F9F8F5]">
+                      {activeTension.leftPole}
+                    </div>
+                  </foreignObject>
+                </g>
+
+                {/* Right pan */}
+                <g
+                  transform={`rotate(${-beamAngle} 500 102)`}
+                  onClick={() => setStance('right')}
+                  className="cursor-pointer"
+                  style={{ transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+                >
+                  <line x1="500" y1="102" x2="500" y2="76" stroke="#F9F8F5" strokeOpacity="0.4" strokeWidth="1.5" />
+                  <rect
+                    x="414"
+                    y="24"
+                    width="172"
+                    height="52"
+                    rx="14"
+                    fill={stance === 'right' ? '#B91C1C' : '#232326'}
+                    stroke={stance === 'right' ? '#F87171' : '#E5C17B'}
+                    strokeOpacity={stance === 'right' ? '1' : '0.35'}
+                    strokeWidth="2"
+                  />
+                  <foreignObject x="422" y="28" width="156" height="44">
+                    <div className="w-full h-full flex items-center justify-center text-center text-xs sm:text-sm font-bold leading-tight text-[#F9F8F5]">
+                      {activeTension.rightPole}
+                    </div>
+                  </foreignObject>
+                </g>
+              </g>
+
+              <g onClick={() => setStance('balanced')} className="cursor-pointer">
+                <circle
+                  cx="300"
+                  cy="102"
+                  r="10"
+                  fill={stance === 'balanced' ? '#E5C17B' : '#141414'}
+                  stroke="#E5C17B"
+                  strokeWidth="2.5"
+                />
+              </g>
+            </svg>
+
+            {/* Minimal 3-pill toggle */}
+            <div className="grid grid-cols-3 gap-2 max-w-md mx-auto p-1.5 rounded-full bg-[#F9F8F5]/[0.07]">
+              {(
+                [
+                  { key: 'left', label: 'Kiri' },
+                  { key: 'balanced', label: 'Seimbang' },
+                  { key: 'right', label: 'Kanan' },
+                ] as const
+              ).map((opt) => {
+                const active = stance === opt.key;
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setStance(opt.key)}
+                    className={`py-2.5 px-3 rounded-full text-sm font-extrabold transition-colors ${
+                      active
+                        ? opt.key === 'balanced'
+                          ? 'bg-[#E5C17B] text-[#141414]'
+                          : 'bg-[#B91C1C] text-white'
+                        : 'text-[#F9F8F5]/65 hover:text-[#F9F8F5]'
                     }`}
                   >
-                    {stance === 'balanced' ? 'Seimbang' : 'Timbangan Miring'}
-                  </span>
-                  <span className={stance === 'right' ? 'text-[#F87171]' : ''}>
-                    {activeTension.rightSila}
-                  </span>
-                </div>
-
-                <svg
-                  viewBox="0 0 600 185"
-                  className="w-full h-auto overflow-visible select-none"
-                  role="img"
-                  aria-label={`Diagram timbangan antara ${activeTension.leftPole} dan ${activeTension.rightPole}`}
-                >
-                  {/* Base line */}
-                  <line x1="210" y1="168" x2="390" y2="168" stroke="#F9F8F5" strokeOpacity="0.25" strokeWidth="2" />
-                  {/* Fulcrum column */}
-                  <path
-                    d="M286 168 L300 120 L314 168 Z"
-                    fill={stance === 'balanced' ? '#E5C17B' : '#F9F8F5'}
-                    fillOpacity={stance === 'balanced' ? '0.95' : '0.35'}
-                    style={{ transition: 'fill 350ms ease, fill-opacity 350ms ease' }}
-                  />
-                  {/* Tilting beam group */}
-                  <g
-                    transform={`rotate(${beamAngle} 300 116)`}
-                    style={{ transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)' }}
-                  >
-                    <line
-                      x1="96"
-                      y1="116"
-                      x2="504"
-                      y2="116"
-                      stroke={stance === 'balanced' ? '#E5C17B' : '#F87171'}
-                      strokeWidth="4"
-                      strokeLinecap="round"
-                      style={{ transition: 'stroke 350ms ease' }}
-                    />
-                    <circle
-                      cx="96"
-                      cy="116"
-                      r="6"
-                      fill={stance === 'left' ? '#B91C1C' : '#E5C17B'}
-                      style={{ transition: 'fill 350ms ease' }}
-                    />
-                    <circle
-                      cx="504"
-                      cy="116"
-                      r="6"
-                      fill={stance === 'right' ? '#B91C1C' : '#E5C17B'}
-                      style={{ transition: 'fill 350ms ease' }}
-                    />
-
-                    {/* Left Pan (clickable) */}
-                    <g
-                      transform={`rotate(${-beamAngle} 96 116)`}
-                      onClick={() => setStance('left')}
-                      className="cursor-pointer"
-                      style={{ transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)' }}
-                    >
-                      <line x1="96" y1="116" x2="96" y2="86" stroke="#F9F8F5" strokeOpacity="0.4" strokeWidth="1.5" />
-                      <rect
-                        x="16"
-                        y="32"
-                        width="160"
-                        height="54"
-                        rx="10"
-                        fill={stance === 'left' ? '#B91C1C' : '#232326'}
-                        stroke={stance === 'left' ? '#F87171' : '#F9F8F5'}
-                        strokeOpacity={stance === 'left' ? '1' : '0.25'}
-                        strokeWidth={stance === 'left' ? '2' : '1'}
-                        style={{ transition: 'fill 300ms ease, stroke 300ms ease' }}
-                      />
-                      <foreignObject x="24" y="36" width="144" height="46">
-                        <div className="w-full h-full flex items-center justify-center text-center text-[11px] font-semibold leading-tight text-[#F9F8F5]">
-                          {activeTension.leftPole}
-                        </div>
-                      </foreignObject>
-                    </g>
-
-                    {/* Right Pan (clickable) */}
-                    <g
-                      transform={`rotate(${-beamAngle} 504 116)`}
-                      onClick={() => setStance('right')}
-                      className="cursor-pointer"
-                      style={{ transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)' }}
-                    >
-                      <line x1="504" y1="116" x2="504" y2="86" stroke="#F9F8F5" strokeOpacity="0.4" strokeWidth="1.5" />
-                      <rect
-                        x="424"
-                        y="32"
-                        width="160"
-                        height="54"
-                        rx="10"
-                        fill={stance === 'right' ? '#B91C1C' : '#232326'}
-                        stroke={stance === 'right' ? '#F87171' : '#F9F8F5'}
-                        strokeOpacity={stance === 'right' ? '1' : '0.25'}
-                        strokeWidth={stance === 'right' ? '2' : '1'}
-                        style={{ transition: 'fill 300ms ease, stroke 300ms ease' }}
-                      />
-                      <foreignObject x="432" y="36" width="144" height="46">
-                        <div className="w-full h-full flex items-center justify-center text-center text-[11px] font-semibold leading-tight text-[#F9F8F5]">
-                          {activeTension.rightPole}
-                        </div>
-                      </foreignObject>
-                    </g>
-                  </g>
-
-                  {/* Center Pivot Node (clickable) */}
-                  <g onClick={() => setStance('balanced')} className="cursor-pointer">
-                    <circle
-                      cx="300"
-                      cy="116"
-                      r="10"
-                      fill={stance === 'balanced' ? '#E5C17B' : '#161616'}
-                      stroke="#E5C17B"
-                      strokeWidth="2.5"
-                      style={{ transition: 'fill 300ms ease' }}
-                    />
-                  </g>
-                </svg>
-
-                {/* 3-position clear control */}
-                <div
-                  role="group"
-                  aria-label="Geser posisi timbangan nilai"
-                  className="grid grid-cols-3 gap-2 pt-1"
-                >
-                  {(
-                    [
-                      { key: 'left', label: 'Berat ke Kiri' },
-                      { key: 'balanced', label: 'Titik Tengah' },
-                      { key: 'right', label: 'Berat ke Kanan' },
-                    ] as const
-                  ).map((opt) => {
-                    const active = stance === opt.key;
-                    return (
-                      <button
-                        key={opt.key}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => setStance(opt.key)}
-                        className={`py-2 px-2 rounded-lg text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C17B] ${
-                          active
-                            ? opt.key === 'balanced'
-                              ? 'bg-[#E5C17B] text-[#161616]'
-                              : 'bg-[#B91C1C] text-white'
-                            : 'bg-[#F9F8F5]/[0.06] text-[#F9F8F5]/75 hover:text-[#F9F8F5] hover:bg-[#F9F8F5]/[0.1]'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Outcome Breakdown */}
-              <div className="space-y-4">
-                <p
-                  className={`font-display text-lg font-bold ${
-                    stance === 'balanced' ? 'text-[#E5C17B]' : 'text-[#FCA5A5]'
-                  }`}
-                >
-                  {activeOutcome.headline}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-[#F9F8F5]/15">
-                  <div className="space-y-1.5">
-                    <p className="text-xs font-semibold text-[#E5C17B]">Yang terjaga</p>
-                    <p className="text-sm text-[#F9F8F5]/90 leading-relaxed text-pretty">
-                      {activeOutcome.protectedText}
-                    </p>
-                  </div>
-                  <div className="space-y-1.5 sm:border-l sm:border-[#F9F8F5]/15 sm:pl-6">
-                    <p className="text-xs font-semibold text-[#F87171]">Risiko yang muncul</p>
-                    <p className="text-sm text-[#F9F8F5]/85 leading-relaxed text-pretty">
-                      {activeOutcome.riskText}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-[#F9F8F5]/15 space-y-1.5">
-                  <p className="text-xs font-semibold text-[#F9F8F5]/60">Jalan tengah Pancasila</p>
-                  <p className="text-sm text-[#F9F8F5] leading-relaxed text-pretty">
-                    {activeTension.synthesis}
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigateTo(activeTension.targetSection, activeTension.targetItemId)
-                  }
-                  className="group inline-flex items-center gap-2.5 pb-1 border-b border-[#E5C17B]/60 hover:border-[#E5C17B] text-sm font-medium text-[#E5C17B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5C17B] rounded-sm"
-                >
-                  <span>{activeTension.ctaLabel}</span>
-                  <ArrowRight
-                    className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
+                    {opt.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
+
+          {/* One big punchy verdict + 1 short subline */}
+          <div className="space-y-3" aria-live="polite">
+            <p
+              className={`font-display text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.12] ${
+                stance === 'balanced' ? 'text-[#E5C17B]' : 'text-[#FCA5A5]'
+              }`}
+            >
+              {activeOutcome.headline}
+            </p>
+            <p className="text-base sm:text-xl text-[#F9F8F5]/80 max-w-2xl leading-relaxed">
+              {stance === 'balanced' ? activeTension.synthesis : activeOutcome.riskText}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() =>
+              navigateTo(activeTension.targetSection, activeTension.targetItemId)
+            }
+            className="group inline-flex items-center gap-2.5 pb-1 border-b-2 border-[#E5C17B]/70 hover:border-[#E5C17B] text-base font-bold text-[#E5C17B] transition-colors"
+          >
+            <span>{activeTension.ctaLabel}</span>
+            <ArrowRight
+              className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </button>
         </div>
       </section>
 
@@ -968,7 +874,7 @@ export function AwakeningView({
                           <p className="text-xs text-[#57534E] leading-relaxed text-pretty">
                             {space.summary}
                           </p>
-                          <span className="block pt-1 text-[11px] font-mono text-[#8F6B24]">
+                          <span className="block pt-1 text-xs font-mono text-[#8F6B24]">
                             {space.meta}
                           </span>
                         </div>
@@ -1063,9 +969,6 @@ export function AwakeningView({
         <div className="max-w-[1280px] mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
-              <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#B91C1C]">
-                Tim Pengembang
-              </p>
               <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[#161616]">
                 Di balik layar platform ini
               </h2>
@@ -1132,7 +1035,7 @@ export function AwakeningView({
                         {dev.name}
                       </h3>
                       <span
-                        className={`text-[10px] uppercase tracking-[0.14em] font-semibold px-2.5 py-0.5 rounded-full ${
+                        className={`text-xs tracking-normal font-semibold px-2.5 py-0.5 rounded-full ${
                           dev.isLead
                             ? 'bg-[#8F6B24]/15 text-[#8F6B24]'
                             : 'bg-[#161616]/8 text-[#57534E]'

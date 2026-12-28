@@ -354,7 +354,7 @@ export function KnowledgeView() {
                   type="button"
                   onClick={() => scrollToChapter(chap.id)}
                   aria-current={active ? 'location' : undefined}
-                  className={`whitespace-nowrap py-3.5 text-[11px] uppercase tracking-[0.15em] border-b-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B91C1C] ${
+                  className={`whitespace-nowrap py-3.5 text-xs tracking-normal border-b-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B91C1C] ${
                     active
                       ? 'border-[#B91C1C] text-[#161616] font-semibold'
                       : 'border-transparent text-[#57534E] hover:text-[#161616] font-medium'
@@ -375,7 +375,7 @@ export function KnowledgeView() {
               setDrawerTab('index');
               setDrawerOpen(true);
             }}
-            className={`my-2 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#161616]/15 bg-[#FFFFFF] hover:border-[#B91C1C] text-[11px] uppercase tracking-[0.14em] font-medium text-[#161616] transition-colors shrink-0 ${FOCUS_RING}`}
+            className={`my-2 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#161616]/15 bg-[#FFFFFF] hover:border-[#B91C1C] text-xs tracking-normal font-medium text-[#161616] transition-colors shrink-0 ${FOCUS_RING}`}
           >
             <BookOpen className="w-3.5 h-3.5 text-[#B91C1C]" aria-hidden="true" />
             <span className="hidden sm:inline">7 Modul</span>
@@ -431,7 +431,7 @@ export function KnowledgeView() {
                 className="border-t border-[#161616]/15 pt-5 flex flex-col justify-between gap-6"
               >
                 <div className="space-y-2.5">
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#8F6B24] font-medium tabular-nums">
+                  <span className="block font-mono text-xs tracking-normal text-[#8F6B24] font-medium tabular-nums">
                     {item.tag}
                   </span>
                   <h2 className="font-display text-2xl font-bold tracking-tight text-[#161616]">
@@ -466,7 +466,7 @@ export function KnowledgeView() {
             <button
               type="button"
               onClick={() => scrollToChapter('sejarah')}
-              className={`inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-medium text-[#161616] hover:text-[#B91C1C] py-2 transition-colors rounded ${FOCUS_RING}`}
+              className={`inline-flex items-center gap-2 text-xs tracking-normal font-medium text-[#161616] hover:text-[#B91C1C] py-2 transition-colors rounded ${FOCUS_RING}`}
             >
               <span>Bab 02 · Sejarah 1945</span>
               <ArrowDown className="w-4 h-4" aria-hidden="true" />
@@ -488,7 +488,7 @@ export function KnowledgeView() {
       >
         <div className="max-w-5xl mx-auto space-y-16">
           <div className="max-w-3xl space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#B91C1C] font-semibold">
+            <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
               Bab 02 · Sejarah Perumusan 1945
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.1] text-[#161616] text-balance">
@@ -534,7 +534,7 @@ export function KnowledgeView() {
                             : 'border-transparent text-[#57534E] hover:text-[#161616]'
                         }`}
                       >
-                        <span className="font-mono text-[11px] uppercase tracking-[0.1em] tabular-nums block">
+                        <span className="font-mono text-xs tracking-normal tabular-nums block">
                           {ev.date}
                         </span>
                       </button>
@@ -543,7 +543,7 @@ export function KnowledgeView() {
                 </div>
 
                 <div className="space-y-3" aria-live="polite">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8F6B24] font-medium tabular-nums">
+                  <p className="font-mono text-xs tracking-normal text-[#8F6B24] font-medium tabular-nums">
                     {currentEvent.date} · {currentEvent.figure}
                   </p>
                   <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-[1.15] text-[#161616] text-balance">
@@ -596,7 +596,7 @@ export function KnowledgeView() {
                         KNOWLEDGE_MODULES[1];
                       openModule(mod);
                     }}
-                    className={`mt-3 text-xs uppercase tracking-[0.16em] text-[#B91C1C] hover:text-[#991B1B] font-medium underline underline-offset-4 transition-colors rounded ${FOCUS_RING}`}
+                    className={`mt-3 text-xs tracking-normal text-[#B91C1C] hover:text-[#991B1B] font-medium underline underline-offset-4 transition-colors rounded ${FOCUS_RING}`}
                   >
                     Buka Modul 02 Lengkap
                   </button>
@@ -616,7 +616,7 @@ export function KnowledgeView() {
             <button
               type="button"
               onClick={() => scrollToChapter('sila')}
-              className={`inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-medium text-[#161616] hover:text-[#B91C1C] py-2 transition-colors rounded ${FOCUS_RING}`}
+              className={`inline-flex items-center gap-2 text-xs tracking-normal font-medium text-[#161616] hover:text-[#B91C1C] py-2 transition-colors rounded ${FOCUS_RING}`}
             >
               <span>Bab 03 · Lima Sila</span>
               <ArrowDown className="w-4 h-4" aria-hidden="true" />
@@ -638,7 +638,7 @@ export function KnowledgeView() {
       >
         <div className="max-w-5xl mx-auto space-y-14">
           <div className="max-w-3xl space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#B91C1C] font-semibold">
+            <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
               Bab 03 · Anatomi Lima Sila
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.1] text-[#161616] text-balance">
@@ -728,7 +728,7 @@ export function KnowledgeView() {
             {/* Dynamic Sila Spotlight Panel */}
             <div className="md:col-span-7 space-y-6 min-w-0" aria-live="polite">
               <div className="space-y-3">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#B91C1C] font-semibold">
+                <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
                   Sila {currentSila.num} dari V · Ketuk simpul untuk berpindah
                 </p>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-[1.15] text-[#161616] text-balance">
@@ -741,7 +741,7 @@ export function KnowledgeView() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-lg bg-[#FFFFFF] border border-[#161616]/10 space-y-1.5">
-                  <span className="text-[10px] uppercase tracking-[0.16em] text-[#166534] font-semibold block">
+                  <span className="text-xs tracking-normal text-[#166534] font-semibold block">
                     Contoh Penerapan
                   </span>
                   <p className="text-xs text-[#161616] leading-relaxed">
@@ -749,7 +749,7 @@ export function KnowledgeView() {
                   </p>
                 </div>
                 <div className="p-4 rounded-lg bg-[#FFFFFF] border border-[#161616]/10 space-y-1.5">
-                  <span className="text-[10px] uppercase tracking-[0.16em] text-[#B91C1C] font-semibold block">
+                  <span className="text-xs tracking-normal text-[#B91C1C] font-semibold block">
                     Hindari Salah Tafsir
                   </span>
                   <p className="text-xs text-[#57534E] leading-relaxed">
@@ -773,7 +773,7 @@ export function KnowledgeView() {
                       KNOWLEDGE_MODULES[2];
                     openModule(mod);
                   }}
-                  className={`text-xs uppercase tracking-[0.16em] text-[#B91C1C] hover:text-[#991B1B] font-medium underline underline-offset-4 rounded ${FOCUS_RING}`}
+                  className={`text-xs tracking-normal text-[#B91C1C] hover:text-[#991B1B] font-medium underline underline-offset-4 rounded ${FOCUS_RING}`}
                 >
                   Baca Modul Terkait
                 </button>
@@ -791,7 +791,7 @@ export function KnowledgeView() {
             <button
               type="button"
               onClick={() => scrollToChapter('implementasi')}
-              className={`inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-medium text-[#161616] hover:text-[#B91C1C] py-2 transition-colors rounded ${FOCUS_RING}`}
+              className={`inline-flex items-center gap-2 text-xs tracking-normal font-medium text-[#161616] hover:text-[#B91C1C] py-2 transition-colors rounded ${FOCUS_RING}`}
             >
               <span>Bab 04 · Implementasi</span>
               <ArrowDown className="w-4 h-4" aria-hidden="true" />
@@ -813,7 +813,7 @@ export function KnowledgeView() {
       >
         <div className="max-w-5xl mx-auto space-y-16">
           <div className="max-w-3xl space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#166534] font-semibold">
+            <p className="text-xs tracking-normal text-[#166534] font-semibold">
               Bab 04 · Dari Teori ke Aksi Nyata
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.1] text-[#161616] text-balance">
@@ -826,7 +826,7 @@ export function KnowledgeView() {
 
           {/* 3 Action Bridges directly into the platform's simulations */}
           <div className="space-y-4 pt-2">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#57534E] font-medium">
+            <p className="text-xs tracking-normal text-[#57534E] font-medium">
               Uji Pemahamanmu di Dunia Nyata
             </p>
             <div className="divide-y divide-[#161616]/[0.12] border-y border-[#161616]/[0.12]">
@@ -839,7 +839,7 @@ export function KnowledgeView() {
                     <span className="text-xs text-[#8F6B24] font-medium tabular-nums shrink-0">
                       {item.index}
                     </span>
-                    <span className="text-[11px] uppercase tracking-[0.14em] text-[#57534E] font-medium">
+                    <span className="text-xs tracking-normal text-[#57534E] font-medium">
                       {item.tag}
                     </span>
                   </div>
@@ -874,7 +874,7 @@ export function KnowledgeView() {
           {/* Closing Visual Module Callout */}
           <div className="p-7 sm:p-10 rounded-lg bg-[#FFFFFF] border border-[#161616]/12 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#B91C1C] font-semibold">
+              <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
                 Ingin Menggali Lebih Jauh?
               </p>
               <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#161616]">
@@ -890,7 +890,7 @@ export function KnowledgeView() {
                 setDrawerTab('index');
                 setDrawerOpen(true);
               }}
-              className={`inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-[#161616] text-[#FFFFFF] hover:bg-[#B91C1C] text-xs uppercase tracking-[0.16em] font-medium transition-colors shrink-0 ${FOCUS_RING}`}
+              className={`inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-[#161616] text-[#FFFFFF] hover:bg-[#B91C1C] text-xs tracking-normal font-medium transition-colors shrink-0 ${FOCUS_RING}`}
             >
               <BookOpen className="w-4 h-4" aria-hidden="true" />
               <span>Buka 7 Modul ({completedSet.size}/7)</span>
@@ -900,7 +900,7 @@ export function KnowledgeView() {
       </section>
 
       {/* Footer metadata line */}
-      <footer className="max-w-5xl w-full mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#57534E]">
+      <footer className="max-w-5xl w-full mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E]">
         <span className="tabular-nums">Modul selesai: {completedSet.size} / 7</span>
         <span>Sumber primer: Risalah BPUPKI–PPKI & UUD NRI 1945</span>
       </footer>
@@ -954,7 +954,7 @@ export function KnowledgeView() {
                     }`}
                   >
                     <div className="space-y-2 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2.5 text-[10px] uppercase tracking-[0.16em] text-[#57534E]">
+                      <div className="flex flex-wrap items-center gap-2.5 text-xs tracking-normal text-[#57534E]">
                         <span className="text-[#B91C1C] font-semibold tabular-nums">
                           {mod.number}
                         </span>
@@ -980,7 +980,7 @@ export function KnowledgeView() {
 
                     <div className="shrink-0 mt-1">
                       {done ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.14em] text-[#166534] font-semibold">
+                        <span className="inline-flex items-center gap-1 text-xs tracking-normal text-[#166534] font-semibold">
                           <Check className="w-3.5 h-3.5" aria-hidden="true" />
                           Tuntas
                         </span>

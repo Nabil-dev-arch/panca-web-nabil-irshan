@@ -243,7 +243,7 @@ export function PeoplesCourtView() {
         <button
           type="button"
           onClick={() => setPickerOpen(true)}
-          className={`text-[11px] uppercase tracking-[0.16em] font-medium text-[#161616] px-3 py-1.5 rounded-lg border border-[#161616]/15 bg-white hover:border-[#B91C1C] hover:text-[#B91C1C] transition-colors tabular-nums shrink-0 ${FOCUS_RING}`}
+          className={`text-xs tracking-normal font-medium text-[#161616] px-3 py-1.5 rounded-lg border border-[#161616]/15 bg-white hover:border-[#B91C1C] hover:text-[#B91C1C] transition-colors tabular-nums shrink-0 ${FOCUS_RING}`}
         >
           Perkara {String(caseIndex + 1).padStart(2, '0')} /{' '}
           {String(COURT_CASES.length).padStart(2, '0')} · Ganti
@@ -252,7 +252,7 @@ export function PeoplesCourtView() {
         {stage !== 'decree' && (
           <nav
             aria-label="Tahapan persidangan"
-            className="flex flex-wrap items-center gap-1 sm:gap-2 text-[11px] uppercase tracking-[0.14em] tabular-nums"
+            className="flex flex-wrap items-center gap-1 sm:gap-2 text-xs tracking-normal tabular-nums"
           >
             {STAGE_LABELS.map((item, idx) => {
               const isCurrent = item.id === stage;
@@ -290,7 +290,7 @@ export function PeoplesCourtView() {
           <button
             type="button"
             onClick={() => setDossierOpen(true)}
-            className={`inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.15em] text-[#57534E] hover:text-[#B91C1C] font-medium px-2 py-1 rounded-md transition-colors ${FOCUS_RING}`}
+            className={`inline-flex items-center gap-1.5 text-xs tracking-normal text-[#57534E] hover:text-[#B91C1C] font-medium px-2 py-1 rounded-md transition-colors ${FOCUS_RING}`}
           >
             <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Berkas & Mentor</span>
@@ -322,7 +322,7 @@ export function PeoplesCourtView() {
             />
             <figcaption className="p-5 space-y-3 bg-white border-t border-[#161616]/10">
               <div className="space-y-1">
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#B91C1C] font-medium tabular-nums">
+                <p className="font-mono text-xs tracking-normal text-[#B91C1C] font-medium tabular-nums">
                   {activeCase.docketNumber}
                 </p>
                 <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#161616] leading-snug text-balance">
@@ -333,9 +333,9 @@ export function PeoplesCourtView() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#161616]/10 text-[11px]">
+              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#161616]/10 text-xs">
                 <div className="space-y-0.5 min-w-0">
-                  <span className="text-[10px] uppercase tracking-[0.15em] text-[#B91C1C] font-semibold block">
+                  <span className="text-xs tracking-normal text-[#B91C1C] font-semibold block">
                     Pemohon
                   </span>
                   <p className="text-[#161616] leading-snug text-pretty">
@@ -343,7 +343,7 @@ export function PeoplesCourtView() {
                   </p>
                 </div>
                 <div className="space-y-0.5 min-w-0">
-                  <span className="text-[10px] uppercase tracking-[0.15em] text-[#57534E] font-semibold block">
+                  <span className="text-xs tracking-normal text-[#57534E] font-semibold block">
                     Termohon
                   </span>
                   <p className="text-[#161616] leading-snug text-pretty">
@@ -387,7 +387,7 @@ export function PeoplesCourtView() {
                   </figure>
 
                   <div className="bg-white rounded-xl border border-[#161616]/12 p-6 sm:p-7 space-y-4">
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#B91C1C] font-semibold">
+                    <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
                       Pengantar Cerita Perkara
                     </p>
                     <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#161616] leading-snug">
@@ -398,7 +398,7 @@ export function PeoplesCourtView() {
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[#161616]/10 text-xs">
                       <div className="p-3.5 rounded-lg bg-[#F9F8F5] border border-[#161616]/8 space-y-1">
-                        <span className="text-[10px] uppercase tracking-[0.15em] font-semibold text-[#B91C1C]">
+                        <span className="text-xs tracking-normal font-semibold text-[#B91C1C]">
                           Pihak Pemohon
                         </span>
                         <p className="text-[#161616] leading-relaxed">
@@ -406,7 +406,7 @@ export function PeoplesCourtView() {
                         </p>
                       </div>
                       <div className="p-3.5 rounded-lg bg-[#F9F8F5] border border-[#161616]/8 space-y-1">
-                        <span className="text-[10px] uppercase tracking-[0.15em] font-semibold text-[#8F6B24]">
+                        <span className="text-xs tracking-normal font-semibold text-[#8F6B24]">
                           Pihak Termohon
                         </span>
                         <p className="text-[#161616] leading-relaxed">
@@ -431,7 +431,7 @@ export function PeoplesCourtView() {
                       <button
                         type="button"
                         onClick={() => goToStage('evidence')}
-                        className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] text-white text-xs uppercase tracking-[0.14em] font-medium transition-colors ${FOCUS_RING}`}
+                        className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] text-white text-xs tracking-normal font-medium transition-colors ${FOCUS_RING}`}
                       >
                         <span>Mulai Sidang (Periksa Bukti)</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -452,7 +452,7 @@ export function PeoplesCourtView() {
                 className="space-y-5"
               >
                 <div className="border-b border-[#161616]/12 pb-3 space-y-1">
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#B91C1C] font-semibold">
+                  <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
                     Babak 01 · Tetapkan 1 Bukti Kunci
                   </p>
                   <p className="text-xs text-[#57534E] leading-relaxed">
@@ -478,7 +478,7 @@ export function PeoplesCourtView() {
                       >
                         <div className="flex items-start justify-between gap-4">
                           <div className="space-y-1 min-w-0">
-                            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em]">
+                            <div className="flex flex-wrap items-center gap-2 font-mono text-xs tracking-normal">
                               <span className="font-medium text-[#B91C1C] tabular-nums">
                                 {ev.code}
                               </span>
@@ -492,7 +492,7 @@ export function PeoplesCourtView() {
                             </p>
                           </div>
                           <span
-                            className={`px-2.5 py-1 rounded-md text-[10px] uppercase tracking-[0.14em] border shrink-0 mt-0.5 font-medium transition-colors ${
+                            className={`px-2.5 py-1 rounded-md text-xs tracking-normal border shrink-0 mt-0.5 font-medium transition-colors ${
                               picked
                                 ? 'bg-[#B91C1C] text-white border-[#B91C1C]'
                                 : 'text-[#57534E] border-[#161616]/15 bg-[#F9F8F5]'
@@ -504,7 +504,7 @@ export function PeoplesCourtView() {
 
                         {picked && (
                           <div className="rounded-lg bg-[#F2EFE9]/80 border border-[#161616]/10 px-3.5 py-2.5 space-y-0.5">
-                            <span className="text-[10px] uppercase tracking-[0.16em] text-[#8F6B24] font-semibold block">
+                            <span className="text-xs tracking-normal text-[#8F6B24] font-semibold block">
                               Temuan Ruang Sidang
                             </span>
                             <p className="text-xs text-[#161616] leading-relaxed text-pretty">
@@ -527,7 +527,7 @@ export function PeoplesCourtView() {
                     type="button"
                     disabled={!selectedEvidence}
                     onClick={() => goToStage('witness')}
-                    className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#B91C1C] disabled:opacity-40 disabled:hover:bg-[#161616] disabled:cursor-not-allowed transition-colors shrink-0 ${FOCUS_RING}`}
+                    className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-xs tracking-normal font-medium hover:bg-[#B91C1C] disabled:opacity-40 disabled:hover:bg-[#161616] disabled:cursor-not-allowed transition-colors shrink-0 ${FOCUS_RING}`}
                   >
                     <span>Panggil Saksi</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -546,7 +546,7 @@ export function PeoplesCourtView() {
                 className="bg-white rounded-xl border border-[#161616]/12 p-6 sm:p-8 space-y-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#161616]/10 pb-3">
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-[#B91C1C] font-semibold tabular-nums">
+                  <span className="text-xs tracking-normal text-[#B91C1C] font-semibold tabular-nums">
                     Babak 02 · Uji Saksi ({witnessIdx + 1}/{activeCase.witnesses.length})
                   </span>
                   <span className="text-xs text-[#57534E]">{currentWitness.side}</span>
@@ -573,7 +573,7 @@ export function PeoplesCourtView() {
 
                 {!currentWitnessAnswer ? (
                   <div className="space-y-3">
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#8F6B24] font-semibold">
+                    <p className="text-xs tracking-normal text-[#8F6B24] font-semibold">
                       Pilih Arah Pertanyaan Hakim untuk Saksi Ini
                     </p>
                     <div className="space-y-2.5">
@@ -612,7 +612,7 @@ export function PeoplesCourtView() {
                       Hakim: “{currentWitnessAnswer.question}”
                     </div>
                     <div className="rounded-lg bg-[#F2EFE9] p-4 border border-[#161616]/10 space-y-1.5">
-                      <p className="text-[10px] uppercase tracking-[0.18em] text-[#166534] font-semibold">
+                      <p className="text-xs tracking-normal text-[#166534] font-semibold">
                         Jawaban di Bawah Sumpah
                       </p>
                       <p className="text-sm text-[#161616] leading-relaxed text-pretty">
@@ -620,7 +620,7 @@ export function PeoplesCourtView() {
                       </p>
                     </div>
                     <div className="rounded-lg bg-white p-3.5 border-y border-r border-[#161616]/10 border-l-2 border-l-[#8F6B24] space-y-0.5">
-                      <p className="text-[10px] uppercase tracking-[0.16em] text-[#8F6B24] font-semibold">
+                      <p className="text-xs tracking-normal text-[#8F6B24] font-semibold">
                         Catatan Sidang
                       </p>
                       <p className="text-xs text-[#161616] leading-relaxed text-pretty">
@@ -635,7 +635,7 @@ export function PeoplesCourtView() {
                     <button
                       type="button"
                       onClick={() => setWitnessIdx((i) => i - 1)}
-                      className={`text-xs uppercase tracking-[0.14em] text-[#57534E] hover:text-[#161616] font-medium rounded-sm transition-colors ${FOCUS_RING}`}
+                      className={`text-xs tracking-normal text-[#57534E] hover:text-[#161616] font-medium rounded-sm transition-colors ${FOCUS_RING}`}
                     >
                       ← Saksi Sebelumnya
                     </button>
@@ -643,7 +643,7 @@ export function PeoplesCourtView() {
                     <button
                       type="button"
                       onClick={() => goToStage('evidence')}
-                      className={`text-xs uppercase tracking-[0.14em] text-[#57534E] hover:text-[#161616] font-medium rounded-sm transition-colors ${FOCUS_RING}`}
+                      className={`text-xs tracking-normal text-[#57534E] hover:text-[#161616] font-medium rounded-sm transition-colors ${FOCUS_RING}`}
                     >
                       ← Ubah Bukti
                     </button>
@@ -654,7 +654,7 @@ export function PeoplesCourtView() {
                       type="button"
                       disabled={!currentWitnessAnswer}
                       onClick={() => setWitnessIdx((i) => i + 1)}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#B91C1C] disabled:opacity-40 disabled:hover:bg-[#161616] disabled:cursor-not-allowed transition-colors ${FOCUS_RING}`}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-xs tracking-normal font-medium hover:bg-[#B91C1C] disabled:opacity-40 disabled:hover:bg-[#161616] disabled:cursor-not-allowed transition-colors ${FOCUS_RING}`}
                     >
                       <span>Saksi Berikutnya</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -664,7 +664,7 @@ export function PeoplesCourtView() {
                       type="button"
                       disabled={!currentWitnessAnswer}
                       onClick={() => goToStage('weigh')}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#B91C1C] disabled:opacity-40 disabled:hover:bg-[#161616] disabled:cursor-not-allowed transition-colors ${FOCUS_RING}`}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-xs tracking-normal font-medium hover:bg-[#B91C1C] disabled:opacity-40 disabled:hover:bg-[#161616] disabled:cursor-not-allowed transition-colors ${FOCUS_RING}`}
                     >
                       <span>Tetapkan Dasar Konstitusi</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -684,7 +684,7 @@ export function PeoplesCourtView() {
                 className="space-y-5"
               >
                 <div className="bg-white rounded-xl border border-[#161616]/12 p-5 sm:p-6 flex flex-col items-center gap-3">
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#B91C1C] font-semibold text-center">
+                  <p className="text-xs tracking-normal text-[#B91C1C] font-semibold text-center">
                     Babak 03 · Neraca Temuan & Pasal UUD 1945
                   </p>
                   <JudicialScaleVisual leaning={computedTilt} reducedMotion={reducedMotion} />
@@ -723,7 +723,7 @@ export function PeoplesCourtView() {
                             </p>
                           </div>
                           <span
-                            className={`px-2.5 py-1 rounded-md text-[10px] uppercase tracking-[0.14em] border shrink-0 mt-0.5 font-medium transition-colors ${
+                            className={`px-2.5 py-1 rounded-md text-xs tracking-normal border shrink-0 mt-0.5 font-medium transition-colors ${
                               active
                                 ? 'bg-[#B91C1C] text-white border-[#B91C1C]'
                                 : 'text-[#57534E] border-[#161616]/15 bg-[#F9F8F5]'
@@ -747,7 +747,7 @@ export function PeoplesCourtView() {
                   <button
                     type="button"
                     onClick={() => goToStage('witness')}
-                    className={`text-xs uppercase tracking-[0.14em] text-[#57534E] hover:text-[#161616] font-medium rounded-sm transition-colors ${FOCUS_RING}`}
+                    className={`text-xs tracking-normal text-[#57534E] hover:text-[#161616] font-medium rounded-sm transition-colors ${FOCUS_RING}`}
                   >
                     ← Kembali ke Saksi
                   </button>
@@ -755,7 +755,7 @@ export function PeoplesCourtView() {
                     type="button"
                     disabled={!selectedLegal}
                     onClick={() => goToStage('verdict')}
-                    className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#B91C1C] disabled:opacity-40 disabled:hover:bg-[#161616] disabled:cursor-not-allowed transition-colors ${FOCUS_RING}`}
+                    className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#161616] text-white text-xs tracking-normal font-medium hover:bg-[#B91C1C] disabled:opacity-40 disabled:hover:bg-[#161616] disabled:cursor-not-allowed transition-colors ${FOCUS_RING}`}
                   >
                     <span>Masuk Ruang Vonis</span>
                     <Scale className="w-4 h-4" aria-hidden="true" />
@@ -774,7 +774,7 @@ export function PeoplesCourtView() {
                 className="space-y-5"
               >
                 <div className="border-b border-[#161616]/12 pb-3 space-y-1">
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#B91C1C] font-semibold">
+                  <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
                     Babak 04 · Ketuk Palu Majelis
                   </p>
                   <p className="text-xs text-[#57534E]">
@@ -813,7 +813,7 @@ export function PeoplesCourtView() {
                 <div className="space-y-2 pt-1">
                   <label
                     htmlFor="court-reasoning"
-                    className="block text-[11px] uppercase tracking-[0.16em] text-[#57534E] font-medium"
+                    className="block text-xs tracking-normal text-[#57534E] font-medium"
                   >
                     Catatan Nurani Hakim (Opsional)
                   </label>
@@ -832,7 +832,7 @@ export function PeoplesCourtView() {
                   <button
                     type="button"
                     onClick={() => goToStage('weigh')}
-                    className={`text-xs uppercase tracking-[0.14em] text-[#57534E] hover:text-[#161616] font-medium rounded-sm transition-colors ${FOCUS_RING}`}
+                    className={`text-xs tracking-normal text-[#57534E] hover:text-[#161616] font-medium rounded-sm transition-colors ${FOCUS_RING}`}
                   >
                     ← Ubah Pijakan Konstitusi
                   </button>
@@ -840,7 +840,7 @@ export function PeoplesCourtView() {
                     type="button"
                     disabled={!chosenVerdict}
                     onClick={finalizeVerdict}
-                    className={`inline-flex items-center gap-2.5 px-6 py-2.5 rounded-lg bg-[#B91C1C] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#991B1B] disabled:opacity-40 disabled:hover:bg-[#B91C1C] disabled:cursor-not-allowed transition-colors ${FOCUS_RING}`}
+                    className={`inline-flex items-center gap-2.5 px-6 py-2.5 rounded-lg bg-[#B91C1C] text-white text-xs tracking-normal font-medium hover:bg-[#991B1B] disabled:opacity-40 disabled:hover:bg-[#B91C1C] disabled:cursor-not-allowed transition-colors ${FOCUS_RING}`}
                   >
                     <Gavel className="w-4 h-4" aria-hidden="true" />
                     <span>Ketuk Palu & Sahkan</span>
@@ -870,7 +870,7 @@ export function PeoplesCourtView() {
       </div>
 
       {/* Bottom hairline status bar */}
-      <div className="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#57534E] pt-3.5 border-t border-[#161616]/12">
+      <div className="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E] pt-3.5 border-t border-[#161616]/12">
         <span className="tabular-nums">
           Vonis terbit: {latestVerdictByCase.size} / {COURT_CASES.length} perkara
         </span>
@@ -902,7 +902,7 @@ export function PeoplesCourtView() {
                 }`}
               >
                 <div className="space-y-1 min-w-0">
-                  <span className="text-[10px] uppercase tracking-[0.18em] text-[#B91C1C] font-medium tabular-nums">
+                  <span className="text-xs tracking-normal text-[#B91C1C] font-medium tabular-nums">
                     {item.docketNumber}
                   </span>
                   <p className="font-serif font-medium text-lg text-[#161616] leading-snug">
@@ -913,7 +913,7 @@ export function PeoplesCourtView() {
                   </p>
                 </div>
                 {saved && (
-                  <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.14em] text-[#166534] font-semibold shrink-0 mt-1 tabular-nums">
+                  <span className="inline-flex items-center gap-1 text-xs tracking-normal text-[#166534] font-semibold shrink-0 mt-1 tabular-nums">
                     <Check className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{saved.evaluationScore}/100</span>
                   </span>
@@ -934,7 +934,7 @@ export function PeoplesCourtView() {
       >
         <div className="space-y-8">
           <section className="space-y-2">
-            <h3 className="text-[11px] uppercase tracking-[0.18em] text-[#B91C1C] font-semibold">
+            <h3 className="text-xs tracking-normal text-[#B91C1C] font-semibold">
               Duduk Perkara
             </h3>
             <p className="text-sm text-[#161616] leading-relaxed text-pretty">
@@ -943,7 +943,7 @@ export function PeoplesCourtView() {
           </section>
 
           <section className="space-y-3">
-            <h3 className="text-[11px] uppercase tracking-[0.18em] text-[#B91C1C] font-semibold">
+            <h3 className="text-xs tracking-normal text-[#B91C1C] font-semibold">
               Kronologi Kejadian
             </h3>
             <div className="space-y-3.5 border-l border-[#B91C1C]/40 pl-4">

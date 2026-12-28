@@ -182,7 +182,7 @@ export function JourneyView() {
       className="min-h-screen bg-[#F9F8F5] text-[#161616] pt-20 pb-10 px-6 flex flex-col justify-between font-sans"
     >
       <div className="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-4 border-b border-[#161616]/[0.12] pb-3.5 print:hidden">
-        <span className="text-[11px] uppercase tracking-[0.2em] text-[#B91C1C] font-semibold">
+        <span className="text-xs tracking-normal text-[#B91C1C] font-semibold">
           Cermin Nilai Pribadi
         </span>
 
@@ -190,7 +190,7 @@ export function JourneyView() {
           <button
             type="button"
             onClick={() => setDrawerTab('badges')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#161616]/15 bg-[#FFFFFF] hover:border-[#B91C1C] text-[11px] uppercase tracking-[0.14em] font-medium text-[#161616] transition-colors ${FOCUS_RING}`}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#161616]/15 bg-[#FFFFFF] hover:border-[#B91C1C] text-xs tracking-normal font-medium text-[#161616] transition-colors ${FOCUS_RING}`}
           >
             <Award className="w-3.5 h-3.5 text-[#B91C1C]" aria-hidden="true" />
             <span className="tabular-nums">
@@ -204,7 +204,7 @@ export function JourneyView() {
               setRoleInput(user.role);
               setDrawerTab('community');
             }}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#161616]/15 bg-[#FFFFFF] hover:border-[#161616] text-[11px] uppercase tracking-[0.14em] font-medium text-[#161616] transition-colors ${FOCUS_RING}`}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#161616]/15 bg-[#FFFFFF] hover:border-[#161616] text-xs tracking-normal font-medium text-[#161616] transition-colors ${FOCUS_RING}`}
           >
             <Users className="w-3.5 h-3.5 text-[#57534E]" aria-hidden="true" />
             <span>Profil & Peringkat</span>
@@ -240,7 +240,7 @@ export function JourneyView() {
 
         <div className="md:col-span-6 space-y-8 min-w-0">
           <div className="space-y-2.5">
-            <div className="flex flex-wrap items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] font-medium tabular-nums">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs tracking-normal font-medium tabular-nums">
               <span className="text-[#B91C1C] font-semibold">Lv. {user.level}</span>
               <span className="text-[#57534E]" aria-hidden="true">
                 ·
@@ -265,7 +265,7 @@ export function JourneyView() {
 
           <dl className="grid grid-cols-2 sm:grid-cols-4 gap-6 border-y border-[#161616]/[0.12] py-5">
             <div>
-              <dt className="text-[11px] uppercase tracking-[0.14em] text-[#57534E] font-medium">
+              <dt className="text-xs tracking-normal text-[#57534E] font-medium">
                 Dilema
               </dt>
               <dd className="font-display text-3xl font-bold text-[#161616] tabular-nums mt-1">
@@ -274,7 +274,7 @@ export function JourneyView() {
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] uppercase tracking-[0.14em] text-[#57534E] font-medium">
+              <dt className="text-xs tracking-normal text-[#57534E] font-medium">
                 Vonis
               </dt>
               <dd className="font-display text-3xl font-bold text-[#161616] tabular-nums mt-1">
@@ -283,7 +283,7 @@ export function JourneyView() {
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] uppercase tracking-[0.14em] text-[#57534E] font-medium">
+              <dt className="text-xs tracking-normal text-[#57534E] font-medium">
                 Arena
               </dt>
               <dd className="font-display text-3xl font-bold text-[#161616] tabular-nums mt-1">
@@ -292,7 +292,7 @@ export function JourneyView() {
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] uppercase tracking-[0.14em] text-[#57534E] font-medium">
+              <dt className="text-xs tracking-normal text-[#57534E] font-medium">
                 Modul
               </dt>
               <dd className="font-display text-3xl font-bold text-[#161616] tabular-nums mt-1">
@@ -306,7 +306,7 @@ export function JourneyView() {
             <button
               type="button"
               onClick={() => navigateTo('simulator')}
-              className={`px-5 py-2.5 rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] text-[#FFFFFF] text-xs uppercase tracking-[0.16em] font-medium transition-colors ${FOCUS_RING}`}
+              className={`px-5 py-2.5 rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] text-[#FFFFFF] text-xs tracking-normal font-medium transition-colors ${FOCUS_RING}`}
             >
               Lanjut Uji Nilai
             </button>
@@ -338,7 +338,7 @@ export function JourneyView() {
                 <button
                   type="button"
                   onClick={() => setConfirmingReset(true)}
-                  className={`inline-flex items-center gap-1.5 px-2 py-2 rounded-md text-xs uppercase tracking-[0.14em] text-[#57534E] hover:text-[#B91C1C] font-medium transition-colors ${FOCUS_RING}`}
+                  className={`inline-flex items-center gap-1.5 px-2 py-2 rounded-md text-xs tracking-normal text-[#57534E] hover:text-[#B91C1C] font-medium transition-colors ${FOCUS_RING}`}
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Reset Tamu</span>
@@ -348,7 +348,7 @@ export function JourneyView() {
         </div>
       </div>
 
-      <div className="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#57534E] pt-4 border-t border-[#161616]/[0.12] print:hidden">
+      <div className="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E] pt-4 border-t border-[#161616]/[0.12] print:hidden">
         <span>Afinitas terhitung otomatis dari keputusanmu</span>
         <span className="tabular-nums">
           {achievements.length} / {BADGE_DEFINITIONS.length} lencana terbuka
@@ -376,7 +376,7 @@ export function JourneyView() {
                       {badge.title}
                     </p>
                     <span
-                      className={`text-[10px] uppercase tracking-[0.16em] font-semibold shrink-0 tabular-nums ${
+                      className={`text-xs tracking-normal font-semibold shrink-0 tabular-nums ${
                         unlocked ? 'text-[#166534]' : 'text-[#8F6B24]'
                       }`}
                     >
@@ -404,14 +404,14 @@ export function JourneyView() {
       >
         <div className="space-y-8 font-sans">
           <form onSubmit={saveProfile} className="space-y-4">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#B91C1C] font-semibold">
+            <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
               Ubah Nama & Peran
             </p>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="journey-display-name"
-                className="block text-[11px] uppercase tracking-[0.14em] text-[#57534E] font-medium"
+                className="block text-xs tracking-normal text-[#57534E] font-medium"
               >
                 Nama Tampilan
               </label>
@@ -429,7 +429,7 @@ export function JourneyView() {
             <div className="space-y-1.5">
               <label
                 htmlFor="journey-role"
-                className="block text-[11px] uppercase tracking-[0.14em] text-[#57534E] font-medium"
+                className="block text-xs tracking-normal text-[#57534E] font-medium"
               >
                 Peran
               </label>
@@ -447,7 +447,7 @@ export function JourneyView() {
             <div className="flex items-center gap-4 pt-1">
               <button
                 type="submit"
-                className={`px-5 py-2.5 rounded-lg bg-[#161616] hover:bg-[#B91C1C] text-[#FFFFFF] text-xs uppercase tracking-[0.16em] font-medium transition-colors ${FOCUS_RING}`}
+                className={`px-5 py-2.5 rounded-lg bg-[#161616] hover:bg-[#B91C1C] text-[#FFFFFF] text-xs tracking-normal font-medium transition-colors ${FOCUS_RING}`}
               >
                 Simpan Profil
               </button>
@@ -461,7 +461,7 @@ export function JourneyView() {
           </form>
 
           <section className="space-y-3 border-t border-[#161616]/[0.12] pt-6">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#8F6B24] font-semibold">
+            <p className="text-xs tracking-normal text-[#8F6B24] font-semibold">
               Peringkat Pembelajar
             </p>
             <ol className="divide-y divide-[#161616]/[0.12] border-y border-[#161616]/[0.12]">
@@ -478,7 +478,7 @@ export function JourneyView() {
                       <span className="font-medium text-[#161616] truncate block">
                         {entry.displayName}
                       </span>
-                      <span className="text-[#57534E] text-[11px] truncate block">
+                      <span className="text-[#57534E] text-xs truncate block">
                         {entry.role}
                       </span>
                     </div>

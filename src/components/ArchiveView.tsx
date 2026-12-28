@@ -66,9 +66,6 @@ export function ArchiveView() {
       <div className="max-w-3xl mx-auto space-y-6">
         <header className="space-y-6">
           <div className="space-y-2.5">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#B91C1C] font-semibold">
-              Repositori Primer Terverifikasi
-            </p>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.12] text-[#161616] text-balance">
               Arsip Konstitusi & Sejarah
             </h1>
@@ -114,7 +111,7 @@ export function ArchiveView() {
                     aria-selected={active}
                     tabIndex={active ? 0 : -1}
                     onClick={() => setCategory(cat)}
-                    className={`whitespace-nowrap py-1 text-[11px] uppercase tracking-[0.12em] border-b-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B91C1C] ${
+                    className={`whitespace-nowrap py-1 text-xs sm:text-sm tracking-normal border-b-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B91C1C] ${
                       active
                         ? 'border-[#161616] text-[#161616] font-semibold'
                         : 'border-transparent text-[#57534E] hover:text-[#161616] font-medium'
@@ -130,7 +127,7 @@ export function ArchiveView() {
 
         <div
           aria-live="polite"
-          className="flex items-center justify-between gap-4 text-[11px] text-[#57534E]"
+          className="flex items-center justify-between gap-4 text-xs text-[#57534E]"
         >
           <span className="tabular-nums">
             Menampilkan {filteredDocs.length} dari {ARCHIVE_DOCUMENTS.length} naskah
@@ -175,13 +172,9 @@ export function ArchiveView() {
                 className="w-full text-left py-5 px-2 sm:px-3 group flex items-center justify-between gap-6 hover:bg-[#F2EFE9]/60 rounded-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B91C1C]"
               >
                 <div className="space-y-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#57534E]">
-                    <span className="text-[#B91C1C] font-medium">
-                      {doc.epistemicLabel}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">{doc.year}</span>
-                  </div>
+                  <span className="text-xs font-semibold text-[#8F6B24] tabular-nums">
+                    {doc.year}
+                  </span>
                   <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#161616] group-hover:text-[#B91C1C] transition-colors text-pretty">
                     {doc.title}
                   </h2>
@@ -215,7 +208,7 @@ export function ArchiveView() {
         {selectedDoc && (
           <div className="space-y-7 font-sans">
             <section className="space-y-2">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#B91C1C] font-semibold">
+              <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
                 Ringkasan Naskah
               </p>
               <p className="text-sm text-[#161616] leading-relaxed text-pretty">
@@ -224,7 +217,7 @@ export function ArchiveView() {
             </section>
 
             <section className="space-y-3">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#8F6B24] font-semibold">
+              <p className="text-xs tracking-normal text-[#8F6B24] font-semibold">
                 Kutipan Kunci Sumber Primer
               </p>
               {selectedDoc.keyExcerpts.map((excerpt, i) => (
@@ -238,7 +231,7 @@ export function ArchiveView() {
             </section>
 
             <section className="space-y-2">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#57534E] font-semibold">
+              <p className="text-xs tracking-normal text-[#57534E] font-semibold">
                 Konteks Kritis
               </p>
               <p className="text-sm text-[#57534E] leading-relaxed text-pretty">
