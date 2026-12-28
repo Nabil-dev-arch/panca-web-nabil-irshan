@@ -115,7 +115,7 @@ export function FloatingSocraticWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3">
+    <div className="fixed bottom-20 sm:bottom-16 right-5 z-[60] flex flex-col items-end gap-3">
       <AnimatePresence>
         {open && (
           <motion.section

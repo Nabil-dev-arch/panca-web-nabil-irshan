@@ -5,128 +5,133 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     id: 'mod-1-understanding',
     number: 'MODUL 01',
     title: 'Memahami Pancasila Secara Utuh',
-    englishSubtitle: 'Understanding Pancasila Beyond Memorization',
-    durationMinutes: 14,
+    englishSubtitle: 'Dari Asal Kata Sampai Peran Nyata Sehari-hari',
+    durationMinutes: 12,
     difficulty: 'Fondasi',
     epistemicTags: ['Fakta Sejarah', 'Ketentuan Konstitusi', 'Argumen Filosofis'],
     intro:
-      'Bagi jutaan warga Indonesia, Pancasila sering berhenti pada lima kalimat yang dihafal di bangku sekolah. Namun secara etimologis, yuridis, dan filosofis, Pancasila adalah arsitektur kesepakatan hidup bersama dari sebuah bangsa yang sangat majemuk.',
+      'Selama ini Pancasila sering terasa seperti lima kalimat yang cuma dihafal buat ujian. Padahal sebenarnya ia adalah kesepakatan dasar agar masyarakat Indonesia yang berbeda agama, suku, dan bahasa bisa hidup rukun bersama. Di modul ini kita bahas pelan-pelan dari asal katanya, tiga perannya, sampai kenapa disebut ideologi terbuka.',
     keyTakeaways: [
-      'Secara etimologis dari bahasa Sanskerta, pañca berarti lima dan śīla berarti batu sendi, alas, atau dasar tingkah laku yang baik dan penting.',
-      'Secara konstitusional, Pancasila tercantum dalam Pembukaan UUD NRI Tahun 1945 Alinea ke-4 dan ditegaskan sebagai sumber segala sumber hukum negara dalam Pasal 2 UU No. 12 Tahun 2011.',
-      'Pancasila berperan ganda: sebagai Dasar Negara (norma fundamental hukum & pemerintahan), Pandangan Hidup Bangsa (orientasi etis sehari-hari), dan Ideologi Terbuka (dialogis terhadap perkembangan zaman).',
+      'Asal kata Pancasila dari bahasa Sanskerta: "panca" artinya lima, dan "sila" artinya dasar atau prinsip hidup.',
+      'Pancasila punya tiga peran sekaligus: aturan tertinggi negara (Dasar Negara), pedoman sikap warga (Pandangan Hidup), dan gagasan yang bisa mengikuti zaman (Ideologi Terbuka).',
+      'Nilai dasarnya tetap di Pembukaan UUD 1945, tetapi cara menerapkannya boleh didiskusikan dan disesuaikan dengan masalah hari ini.',
     ],
     sections: [
       {
         id: 'm1-s1',
         level: 'Dasar',
-        heading: 'Asal Kata, Makna Dasar, dan Fungsi Triadik',
+        heading: 'Langkah 1: Dari Asal Kata Sampai Tiga Peran Utama',
         epistemicLabel: 'Fakta Sejarah',
         summary:
-          'Membedah arti kata Pancasila serta membedakan fungsi Pancasila sebagai Dasar Negara, Pandangan Hidup, dan Ideologi Nasional.',
+          'Mulai dari arti sederhana kata Pancasila, lalu lihat tiga perannya dalam negara dan hidup kita.',
         deepAnalysis: [
-          'Istilah Pancasila dikenal dalam khazanah kepustakaan Nusantara jauh sebelum 1945, antara lain dalam kitab Negarakertagama karya Empu Prapanca (abad ke-14) dan kitab Sutasoma karya Empu Tantular yang juga memuat ungkapan Bhinneka Tunggal Ika. Dalam tradisi tersebut, Pancasila merujuk pada lima pantangan atau prinsip moral utama.',
-          'Pada pidato 1 Juni 1945 di hadapan BPUPKI, Ir. Soekarno, atas saran ahli bahasa Muhammad Yamin, memilih nama Pancasila untuk menyebut lima dasar filosofis Indonesia merdeka (*philosophische grondslag*).',
-          'Dalam tata bernegara modern, ketiga fungsi Pancasila saling melengkapi: (1) Sebagai Dasar Negara, ia mengikat seluruh pembentukan undang-undang dan kebijakan publik; (2) Sebagai Pandangan Hidup (*Weltanschauung*), ia menjadi kompas moral warga dalam relasi sosial; (3) Sebagai Ideologi Nasional, ia menyatukan cita-cita kolektif tanpa meniadakan keragaman identitas lokal.',
+          'Tahap awal: kata Pancasila berasal dari bahasa Sanskerta. "Panca" berarti lima, dan "sila" berarti dasar atau batu pijakan. Istilah ini sudah dipakai ratusan tahun sebelum 1945 dalam kitab lama Nusantara (seperti Negarakertagama dan Sutasoma) untuk menyebut lima prinsip moral.',
+          'Tahap berikutnya: pada 1 Juni 1945, Ir. Soekarno memakai nama Pancasila untuk menyebut lima dasar negara Indonesia merdeka. Lalu pada 18 Agustus 1945, rumusan resminya ditulis di Pembukaan UUD 1945 Alinea ke-4.',
+          'Kesimpulannya, Pancasila bekerja lewat tiga peran yang saling melengkapi: (1) Sebagai Dasar Negara, semua undang-undang tidak boleh melawannya; (2) Sebagai Pandangan Hidup, ia jadi panduan kita bersikap jujur, adil, dan toleran sehari-hari; (3) Sebagai Ideologi Terbuka, nilai intinya tetap tapi penerapannya terus mengikuti perkembangan zaman.',
         ],
         realExamples: [
           {
-            title: 'Uji Konstitusional Undang-Undang',
+            title: 'Dasar Negara: Menguji Undang-Undang',
             detail:
-              'Mahkamah Konstitusi menjadikan nilai-nilai dalam Pembukaan UUD 1945, yang memuat Pancasila, sebagai batu uji filosofis saat memeriksa apakah sebuah undang-undang merugikan martabat manusia atau keadilan sosial.',
+              'Mahkamah Konstitusi memakai nilai Pancasila di Pembukaan UUD 1945 untuk membatalkan aturan yang merugikan hak warga.',
           },
           {
-            title: 'Gotong Royong di Ruang Warga',
+            title: 'Pandangan Hidup: Gotong Royong Saat Bencana',
             detail:
-              'Ketika warga dari beragam latar belakang agama dan suku membentuk lumbung pangan darurat saat bencana, mereka mempraktikkan Pancasila sebagai pandangan hidup, bahkan tanpa menyebut istilah ideologi.',
+              'Saat warga beda agama dan suku patungan membantu korban banjir, mereka sedang menjalankan Pancasila tanpa perlu menyebut istilah teori.',
+          },
+          {
+            title: 'Ideologi Terbuka: Menjawab Masalah Digital',
+            detail:
+              'Walau dirumuskan tahun 1945, nilai keadilan Pancasila hari ini dipakai untuk menilai etika media sosial dan kecerdasan buatan (AI).',
           },
         ],
         visualComparison: {
-          title: 'Tiga Dimensi Kedudukan Pancasila',
+          title: 'Tiga Peran Pancasila',
           pillars: [
             {
               label: 'Dasar Negara',
-              description: 'Norma tertinggi pembentuk sistem hukum dan lembaga negara.',
-              highlight: 'Mengikat Aparatur & Regulasi',
+              description: 'Fondasi tertinggi bagi semua aturan dan undang-undang Indonesia.',
+              highlight: 'Sisi Hukum',
             },
             {
               label: 'Pandangan Hidup',
-              description: 'Kristalisasi nilai budaya luhur Nusantara untuk kehidupan harian.',
-              highlight: 'Kompas Etika Warga',
+              description: 'Pedoman bersikap adil, jujur, dan saling menghormati antarwarga.',
+              highlight: 'Sisi Moral',
             },
             {
               label: 'Ideologi Terbuka',
-              description: 'Nilai dasar tetap, namun wujud praksisnya responsif terhadap zaman.',
-              highlight: 'Anti-Dogmatisme',
+              description: 'Nilai dasarnya tetap, tetapi penerapannya bisa menyesuaikan zaman.',
+              highlight: 'Sisi Zaman',
             },
           ],
         },
         criticalDebate: {
           question:
-            'Mengapa reduksi Pancasila menjadi sekadar hafalan simbolik justru berbahaya bagi masa depan demokrasi Indonesia?',
+            'Kenapa berbahaya kalau Pancasila cuma diajarkan sebagai hafalan?',
           perspectiveA: {
-            label: 'Argumen Kritis Pendidikan',
+            label: 'Sisi Pendidikan',
             argument:
-              'Ketika Pancasila diperlakukan sebagai dogma hafalan, generasi muda mudah menganggapnya sebagai alat indoktrinasi kekuasaan, bukan pisau analisis untuk menilai ketidakadilan nyata.',
+              'Kalau cuma dihafal, anak muda menganggapnya tugas sekolah belaka, bukan alat berpikir untuk menilai mana yang adil dan mana yang tidak adil.',
           },
           perspectiveB: {
-            label: 'Argumen Stabilitas Simbolik',
+            label: 'Sisi Simbol Bersama',
             argument:
-              'Simbol bersama tetap diperlukan sebagai bahasa pemersatu nasional, asalkan simbol tersebut diikuti pembuktian nyata dalam penegakan hukum dan pemerataan kesejahteraan.',
+              'Teks resmi tetap penting sebagai bahasa persatuan, asalkan disertai contoh nyata dalam penegakan hukum dan keadilan sehari-hari.',
           },
         },
       },
       {
         id: 'm1-s2',
         level: 'Kritis',
-        heading: 'Ideologi Terbuka vs Instrumen Legitimasi Kekuasaan',
+        heading: 'Langkah 2: Mengapa Pancasila Disebut Ideologi Terbuka?',
         epistemicLabel: 'Argumen Filosofis',
         summary:
-          'Menelaah sejarah pemaknaan Pancasila sebagai ideologi terbuka sekaligus mengkritisi risiko politisasi ideologi.',
+          'Memahami beda ideologi terbuka vs tertutup agar Pancasila tidak disalahgunakan penguasa.',
         deepAnalysis: [
-          'Pemikir politik Indonesia seperti Alfian dan Moerdiono merumuskan tiga dimensi ideologi terbuka: dimensi realitas (berakar pada nilai nyata masyarakat), dimensi idealitas (memberi harapan masa depan yang adil), dan dimensi fleksibilitas (terbuka terhadap tafsir baru yang rasional).',
-          'Namun sejarah Indonesia juga mencatat bahaya penafsiran tunggal oleh kekuasaan. Ketetapan MPR No. XVIII/MPR/1998 secara resmi mencabut TAP MPR No. II/MPR/1978 (P4) karena pengalaman masa lalu menunjukkan bahaya pemaksaan satu tafsir monolitik atas nama Pancasila.',
-          'Karena itu, memahami Pancasila secara utuh menuntut keberanian ganda: setia pada nilai dasarnya sekaligus waspada apabila kata "Pancasila" dipakai untuk membungkam kritik warga yang sah.',
+          'Ideologi terbuka artinya nilai-nilainya lahir dari budaya dan kehidupan rakyat sendiri, bukan dipaksakan oleh satu kelompok. Karena itu, warga boleh membahas, menguji, dan mengkritisi cara penerapannya.',
+          'Sebaliknya, ideologi tertutup memaksa semua orang mengikuti satu tafsir resmi saja. Sejarah Indonesia pernah merasakan risikonya, sehingga pada tahun 1998 lahir TAP MPR No. XVIII/MPR/1998 yang mencabut pedoman tafsir tunggal P4 era Orde Baru.',
+          'Kesimpulan Modul 01: memahami Pancasila secara utuh berarti setia pada lima nilai dasarnya (kemanusiaan, persatuan, musyawarah, keadilan, ketuhanan), sekaligus berani menolak kalau kata "Pancasila" dipakai untuk membungkam kritik jujur.',
         ],
         realExamples: [
           {
-            title: 'TAP MPR No. XVIII/MPR/1998',
+            title: 'TAP MPR XVIII/MPR/1998',
             detail:
-              'Tonggak reformasi yang menegaskan Pancasila tetap sebagai dasar negara namun menolak penataran tunggal yang mengekang kebebasan berpikir akademik.',
+              'Ketetapan MPR tahun 1998 yang menegaskan Pancasila tetap jadi dasar negara, sekaligus menghapus paksaan satu tafsir tunggal supaya warga bebas berpikir.',
           },
         ],
         criticalDebate: {
           question:
-            'Jika Pancasila adalah ideologi terbuka, siapa yang berhak menentukan batas tafsir yang sah agar tidak melenceng?',
+            'Kalau tafsirnya terbuka, bagaimana cara tahu sebuah tafsir tidak melenceng?',
           perspectiveA: {
-            label: 'Otoritas Konstitusional',
+            label: 'Patokan UUD 1945',
             argument:
-              'Batas tafsir paling objektif adalah teks UUD 1945 dan putusan konstitusional yang menjamin HAM serta prinsip negara hukum.',
+              'Batas paling jelas adalah teks UUD 1945 yang melindungi hak asasi manusia dan kesetaraan semua warga.',
           },
           perspectiveB: {
-            label: 'Diskursus Publik Rasional',
+            label: 'Diskusi Terbuka Warga',
             argument:
-              'Tafsir yang hidup tidak hanya datang dari lembaga negara, tetapi juga dari musyawarah masyarakat sipil, akademisi, dan kesadaran moral warga.',
+              'Tafsir yang sehat lahir dari diskusi jujur masyarakat, kampus, dan suara hati nurani yang masuk akal.',
           },
         },
       },
     ],
     reflectionPrompts: [
-      'Pernahkah Anda menyaksikan istilah "Pancasila" digunakan dalam perdebatan publik? Apakah istilah itu dipakai untuk memperjuangkan keadilan atau justru menutup diskusi?',
-      'Jika Anda diminta menjelaskan makna Pancasila kepada teman luar negeri dalam 3 kalimat tanpa menghafal urutan sila, apa inti gagasan yang akan Anda sampaikan?',
+      'Pernahkah kamu melihat kata "Pancasila" dipakai dalam debat di medsos? Dipakai untuk mencari keadilan atau malah menutup diskusi?',
+      'Kalau diminta menjelaskan Pancasila ke teman luar negeri dalam 2 kalimat sederhana, apa yang akan kamu katakan?',
     ],
     miniCheck: {
       question:
-        'Apa alasan filosofis utama Pancasila disebut sebagai "Ideologi Terbuka" alih-alih ideologi tertutup?',
+        'Mengapa Pancasila disebut sebagai "Ideologi Terbuka"?',
       options: [
-        'Karena rumusan lima silanya dapat diubah setiap lima tahun melalui pemilihan umum.',
-        'Karena nilai dasarnya tetap, tetapi nilai instrumental dan praksisnya dapat berdialog dengan realitas serta tantangan zaman secara rasional.',
-        'Karena Pancasila membebaskan warga negara dari seluruh kewajiban konstitusional.',
-        'Karena setiap daerah diizinkan membuat dasar negara sendiri yang berbeda dengan Pembukaan UUD 1945.',
+        'Karena lima silanya boleh diganti setiap lima tahun sekali.',
+        'Karena nilai dasarnya tetap, tapi cara menerapkannya bisa dibahas dan disesuaikan dengan tantangan zaman.',
+        'Karena warga bebas melanggar aturan negara sesuka hati.',
+        'Karena setiap daerah boleh membuat dasar negara sendiri.',
       ],
       correctIndex: 1,
       explanation:
-        'Nilai dasar Pancasila bersifat tetap dalam Pembukaan UUD 1945, sedangkan penjabarannya dalam undang-undang (instrumental) dan praktik sosial (praksis) terus berkembang menjawab tantangan zaman tanpa mengubah jati diri kemanusiaan dan keadilan.',
+        'Nilai dasarnya tetap di Pembukaan UUD 1945, sedangkan penerapannya dalam aturan dan kehidupan sehari-hari terus berkembang mengikuti zaman.',
     },
     references: [
       {
@@ -141,7 +146,7 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
         label: 'Ketentuan Konstitusi',
         title: 'UU No. 12 Tahun 2011 Pasal 2 & TAP MPR No. XVIII/MPR/1998',
         reference:
-          'Pancasila sebagai sumber segala sumber hukum negara dan pencabutan penafsiran tunggal P4.',
+          'Pancasila sebagai sumber segala sumber hukum dan pencabutan tafsir tunggal P4.',
         yearOrArticle: '1998 / 2011',
       },
       {
@@ -156,118 +161,122 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
   {
     id: 'mod-2-history',
     number: 'MODUL 02',
-    title: 'Sejarah Perumusan: BPUPKI, Piagam Jakarta & PPKI',
-    englishSubtitle: 'Historical Formation & Constitutional Consensus',
-    durationMinutes: 18,
+    title: 'Sejarah Lahirnya Pancasila: Dari 1945 Sampai Sah',
+    englishSubtitle: 'Alur Bertahap 29 Mei Hingga 18 Agustus 1945',
+    durationMinutes: 15,
     difficulty: 'Analitis',
     epistemicTags: ['Fakta Sejarah', 'Ketentuan Konstitusi'],
     intro:
-      'Pancasila tidak lahir dari ruang hampa atau kehendak satu orang saja. Ia ditempa melalui perdebatan sengit mengenai relasi agama, kebangsaan, kedaulatan rakyat, dan keadilan sosial antara Mei hingga Agustus 1945.',
+      'Pancasila tidak muncul tiba-tiba dari satu orang saja. Ia lahir lewat proses panjang selama 81 hari perdebatan dan kompromi para pendiri bangsa, mulai Mei sampai Agustus 1945. Mari kita ikuti urutannya dari awal sampai disahkan.',
     keyTakeaways: [
-      'BPUPKI (Dokuritsu Junbi Cosakai) dibentuk 1 Maret 1945 dan mengadakan Sidang I pada 29 Mei – 1 Juni 1945 di bawah ketua dr. K.R.T. Radjiman Wedyodiningrat.',
-      'Pidato Ir. Soekarno pada 1 Juni 1945 melahirkan istilah "Pancasila" serta gagasan Trisila dan Ekasila (gotong royong); diperingati sebagai Hari Lahir Pancasila (Keppres No. 24 Tahun 2016).',
-      'Panitia Sembilan merumuskan Piagam Jakarta pada 22 Juni 1945, lalu pada Sidang PPKI 18 Agustus 1945 tujuh kata pada sila pertama disepakati menjadi "Ketuhanan Yang Maha Esa" demi menjaga persatuan bangsa.',
+      'Dimulai dari Sidang BPUPKI I (29 Mei - 1 Juni 1945) yang mencari jawaban: "Di atas dasar apa Indonesia merdeka akan berdiri?"',
+      'Pada 1 Juni 1945, Soekarno memperkenalkan nama "Pancasila" untuk lima dasar tersebut.',
+      'Pada 22 Juni 1945 lahirlah Piagam Jakarta, lalu pada 18 Agustus 1945 disahkan rumusan resmi Pancasila yang kita pakai sampai hari ini.',
     ],
     sections: [
       {
         id: 'm2-s1',
         level: 'Dasar',
-        heading: 'Sidang BPUPKI I: Dari Kebangsaan ke Gotong Royong',
+        heading: 'Tahap 1 (29 Mei - 1 Juni 1945): Mencari Dasar Negara di BPUPKI',
         epistemicLabel: 'Fakta Sejarah',
         summary:
-          'Menelusuri gagasan Muhammad Yamin (29 Mei), Soepomo (31 Mei), dan Soekarno (1 Juni 1945) menjawab pertanyaan tentang dasar Indonesia merdeka.',
+          'Dari pertanyaan pembuka ketua sidang, usulan para tokoh, sampai munculnya nama Pancasila.',
         deepAnalysis: [
-          'Ketika Ketua BPUPKI dr. Radjiman Wedyodiningrat membuka sidang dengan pertanyaan mendasar: "Apa dasar negara Indonesia yang akan kita bentuk?", para pendiri bangsa tidak langsung menjawab dengan teknis kekuasaan, melainkan pergulatan filosofis.',
-          'Pada 29 Mei 1945, Mr. Muhammad Yamin menyampaikan gagasan dasar kebangsaan, kemanusiaan, ketuhanan, kerakyatan, dan kesejahteraan rakyat. Sejarawan modern (termasuk kajian A.B. Kusuma) mencatat perlunya sikap kritis dalam membedakan transkrip pidato lisan 29 Mei dengan naskah lampiran tertulis yang diterbitkan kemudian.',
-          'Pada 31 Mei 1945, Prof. Dr. Mr. Soepomo menguraikan konsep negara integralistik, negara yang bersatu dengan seluruh rakyat melampaui pertentangan golongan, meskipun belakangan dikritik oleh Mohammad Hatta yang menuntut jaminan hak warga agar negara tidak tergelincir menjadi otoriter.',
-          'Pada 1 Juni 1945, Ir. Soekarno menyampaikan pidato tanpa teks yang memukau: mengajukan lima prinsip (Kebangsaan Indonesia, Internasionalisme/Peri Kemanusiaan, Mufakat/Demokrasi, Kesejahteraan Sosial, dan Ketuhanan yang Berkebudayaan) dengan nama "Pancasila".',
+          'Awal mula: Jepang membentuk BPUPKI untuk mempersiapkan kemerdekaan Indonesia. Saat sidang pertama dibuka pada 29 Mei 1945, ketuanya (dr. Radjiman Wedyodiningrat) langsung bertanya: "Apa dasar negara Indonesia merdeka yang akan kita bentuk?"',
+          'Usulan bertahap: pada 29 Mei, Muhammad Yamin menyampaikan gagasan tentang kebangsaan, kemanusiaan, ketuhanan, kerakyatan, dan kesejahteraan rakyat. Lalu pada 31 Mei, Soepomo membahas negara yang menyatu dengan rakyat (meski nanti dikoreksi Mohammad Hatta agar hak warga tetap dilindungi supaya negara tidak jadi otoriter).',
+          'Puncak sidang pertama (1 Juni 1945): Ir. Soekarno menyampaikan pidato tanpa teks. Ia mengusulkan lima dasar (Kebangsaan, Kemanusiaan, Demokrasi/Mufakat, Kesejahteraan Sosial, dan Ketuhanan) dan atas saran ahli bahasa memberi nama "Pancasila". Tanggal inilah yang diperingati sebagai Hari Lahir Pancasila.',
         ],
         realExamples: [
           {
-            title: 'Debat Hatta vs Soepomo Tentang Hak Warga',
+            title: '29 Mei 1945: Pertanyaan Filosofis Pertama',
             detail:
-              'Dalam sidang lanjutan BPUPKI II (Juli 1945), Mohammad Hatta memastikan hak berkumpul dan menyatakan pendapat masuk ke dalam Pasal 28 UUD 1945 sebagai pagar terhadap potensi kekuasaan negara yang absolut.',
+              'Pendiri bangsa memulai sidang bukan dengan berebut jabatan, melainkan menyepakati nilai dasar bersama untuk Indonesia.',
+          },
+          {
+            title: '1 Juni 1945: Hari Lahir Pancasila',
+            detail:
+              'Ditetapkan secara resmi oleh pemerintah melalui Keppres No. 24 Tahun 2016.',
           },
         ],
         criticalDebate: {
           question:
-            'Mengapa para sejarawan menekankan pentingnya membaca risalah asli BPUPKI alih-alih hanya menerima ringkasan buku teks?',
+            'Kenapa penting membaca jalannya sidang asli, bukan cuma menghafal tanggal?',
           perspectiveA: {
-            label: 'Integritas Historiografi',
+            label: 'Melihat Proses Diskusi',
             argument:
-              'Membaca risalah asli memperlihatkan adanya perbedaan pendapat yang sehat antara kubu kebangsaan dan kubu Islam, serta perdebatan tentang hak asasi, membuktikan demokrasi deliberatif sudah hidup sejak awal republik.',
+              'Kita jadi tahu para pendiri bangsa berbeda pendapat secara sehat dan jujur, tapi tetap satu tujuan untuk merdeka bersama.',
           },
           perspectiveB: {
-            label: 'Kebutuhan Narasi Kolektif',
+            label: 'Menghargai Semua Tokoh',
             argument:
-              'Narasi ringkas memudahkan pengajaran umum, tetapi tetap tidak boleh menyembunyikan kontribusi nyata seluruh anggota Panitia Sembilan dan PPKI.',
+              'Pancasila adalah karya kolektif banyak tokoh dari berbagai latar belakang, bukan kerja satu orang saja.',
           },
         },
       },
       {
         id: 'm2-s2',
         level: 'Menengah',
-        heading: 'Piagam Jakarta (22 Juni 1945) & Konsensus PPKI (18 Agustus 1945)',
+        heading: 'Tahap 2 (22 Juni - 18 Agustus 1945): Kompromi Besar Demi Persatuan',
         epistemicLabel: 'Fakta Sejarah',
         summary:
-          'Mengapa kompromi 18 Agustus 1945 menjadi contoh kenegarawanan tertinggi dalam sejarah konstitusi Indonesia.',
+          'Dari rancangan Piagam Jakarta sampai pengesahan resmi Pembukaan UUD 1945 oleh PPKI.',
         deepAnalysis: [
-          'Selama masa reses BPUPKI, Panitia Sembilan (Ir. Soekarno, Drs. Mohammad Hatta, Mr. A.A. Maramis, Abikoesno Tjokrosoejoso, Abdulkahar Muzakir, H. Agus Salim, Mr. Achmad Soebardjo, K.H. Wachid Hasjim, dan Mr. Muhammad Yamin) merumuskan kompromi luhur bernama Piagam Jakarta pada 22 Juni 1945.',
-          'Dalam Piagam Jakarta, sila pertama berbunyi: "Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya." Namun menjelang pengesahan UUD pada 18 Agustus 1945, sehari setelah Proklamasi Kemerdekaan, Mohammad Hatta menerima laporan keberatan dari perwakilan Indonesia bagian Timur yang mengkhawatirkan posisi warga non-Muslim.',
-          'Dalam hitungan jam sebelum sidang PPKI dibuka, Hatta mengajak tokoh-tokoh Islam utama seperti Ki Bagoes Hadikoesoemo, K.H. Wachid Hasjim, Kasman Singodimedjo, dan Teuku Mohammad Hasan bermusyawarah. Demi menyelamatkan persatuan Indonesia yang baru berusia satu hari, mereka berbesar hati menyepakati perubahan menjadi "Ketuhanan Yang Maha Esa".',
+          'Setelah sidang pertama, sembilan tokoh (Panitia Sembilan) yang mewakili kelompok kebangsaan dan kelompok Islam berunding. Pada 22 Juni 1945, mereka menghasilkan rancangan bernama Piagam Jakarta. Di sana sila pertama masih berbunyi: "Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya."',
+          'Momen penentu (18 Agustus 1945): sehari setelah Proklamasi Kemerdekaan, Mohammad Hatta menerima masukan dari perwakilan Indonesia Timur. Mereka khawatir kalimat itu membuat warga non-Muslim merasa tidak setara.',
+          'Kesimpulan sejarah: dalam waktu sangat singkat sebelum sidang PPKI dibuka, Hatta mengajak tokoh-tokoh Islam bermusyawarah. Demi menjaga keutuhan Indonesia yang baru merdeka sehari, mereka berbesar hati setuju mengubah tujuh kata itu menjadi "Ketuhanan Yang Maha Esa". Pada hari itulah Pancasila resmi disahkan di Pembukaan UUD 1945.',
         ],
         realExamples: [
           {
-            title: 'Rumusan Sah Konstitusional 18 Agustus 1945',
+            title: 'Pengesahan Resmi 18 Agustus 1945',
             detail:
-              'Melalui pengesahan Pembukaan UUD 1945 oleh PPKI, tata urutan Pancasila yang sah secara konstitusional hingga hari ini ditetapkan secara definitif.',
+              'Sidang PPKI menetapkan UUD 1945 beserta rumusan Pancasila yang sah secara hukum hingga hari ini.',
           },
         ],
         criticalDebate: {
           question:
-            'Pelajaran etika politik apa yang paling relevan dari kompromi 18 Agustus 1945 bagi generasi hari ini?',
+            'Apa pelajaran terbesar dari kompromi 18 Agustus 1945 untuk kita sekarang?',
           perspectiveA: {
-            label: 'Etika Negarawan',
+            label: 'Keutuhan di Atas Ego Kelompok',
             argument:
-              'Pemimpin besar bersedia menunda agenda kelompoknya sendiri demi menjaga keutuhan kontrak sosial yang melindungi seluruh warga negara tanpa diskriminasi.',
+              'Pemimpin yang hebat rela menahan keinginan kelompoknya sendiri demi menjaga persatuan semua warga negara.',
           },
           perspectiveB: {
-            label: 'Penghargaan Atas Sejarah',
+            label: 'Peran Semua Pihak Tetap Dihargai',
             argument:
-              'Perubahan itu tidak menghapus peran besar tokoh Islam dalam mendirikan republik; sebaliknya, Dekrit Presiden 5 Juli 1959 mengakui bahwa Piagam Jakarta menjiwai UUD 1945 sebagai rangkaian kesatuan sejarah.',
+              'Perubahan itu tidak menghapus jasa tokoh Islam; justru menunjukkan besarnya jiwa mereka demi Indonesia.',
           },
         },
       },
     ],
     reflectionPrompts: [
-      'Bayangkan Anda berada di ruang sidang PPKI tanggal 18 Agustus 1945 pagi. Mengapa keputusan mengubah 7 kata dalam waktu singkat itu dianggap membutuhkan keberanian moral luar biasa?',
-      'Bagaimana cara membedakan fakta risalah sejarah (apa yang tercatat diucapkan) dari interpretasi politik yang muncul puluhan tahun setelahnya?',
+      'Bayangkan kamu ada di sidang 18 Agustus 1945. Kenapa perubahan 7 kata dalam waktu singkat itu butuh keberanian besar?',
+      'Sikap kompromi apa dari para pendiri bangsa yang paling dibutuhkan saat masyarakat sekarang gampang terbelah?',
     ],
     miniCheck: {
       question:
-        'Kapan rumusan Pancasila yang sah secara hukum dan konstitusional disahkan dalam Pembukaan UUD 1945?',
+        'Kapan rumusan Pancasila yang sah secara hukum resmi disahkan dalam Pembukaan UUD 1945?',
       options: [
-        '29 Mei 1945 oleh Sidang BPUPKI I',
-        '1 Juni 1945 melalui pidato Ir. Soekarno',
-        '22 Juni 1945 melalui Piagam Jakarta Panitia Sembilan',
-        '18 Agustus 1945 oleh Sidang PPKI',
+        '29 Mei 1945 pada pembukaan sidang BPUPKI',
+        '1 Juni 1945 saat pidato Ir. Soekarno',
+        '22 Juni 1945 saat Piagam Jakarta ditulis',
+        '18 Agustus 1945 saat Sidang PPKI',
       ],
       correctIndex: 3,
       explanation:
-        'Tanggal 1 Juni 1945 adalah Hari Lahir Pancasila (kelahiran istilah dan gagasan oleh Ir. Soekarno), Piagam Jakarta dirumuskan 22 Juni 1945, sedangkan pengesahan resmi Pembukaan UUD 1945 yang memuat rumusan konstitusional Pancasila dilakukan oleh PPKI pada 18 Agustus 1945.',
+        '1 Juni adalah hari lahir istilah Pancasila, 22 Juni adalah Piagam Jakarta, dan 18 Agustus 1945 adalah pengesahan resminya di Pembukaan UUD 1945 oleh PPKI.',
     },
     references: [
       {
         id: 'ref-m2-1',
         label: 'Fakta Sejarah',
-        title: 'Risalah Sidang BPUPKI dan PPKI 28 Mei 1945 – 22 Agustus 1945',
-        reference: 'Sekretariat Negara Republik Indonesia (Edisi Revisi / Arsip Nasional).',
+        title: 'Risalah Sidang BPUPKI dan PPKI 28 Mei - 22 Agustus 1945',
+        reference: 'Arsip Nasional / Sekretariat Negara RI.',
         yearOrArticle: '1945 / 1995',
       },
       {
         id: 'ref-m2-2',
         label: 'Fakta Sejarah',
-        title: 'Keputusan Presiden Republik Indonesia Nomor 24 Tahun 2016',
+        title: 'Keppres Nomor 24 Tahun 2016',
         reference: 'Penetapan 1 Juni 1945 sebagai Hari Lahir Pancasila.',
         yearOrArticle: '2016',
       },
@@ -283,138 +292,188 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
   {
     id: 'mod-3-principles',
     number: 'MODUL 03',
-    title: 'Bedah Mendalam Lima Sila Pancasila',
-    englishSubtitle: 'The Five Principles in Tension & Harmony',
-    durationMinutes: 22,
+    title: 'Lima Sila & 3 Contoh Nyata Sehari-hari',
+    englishSubtitle: 'Arti Tiap Sila dan Penerapan Konkretnya',
+    durationMinutes: 18,
     difficulty: 'Analitis',
     epistemicTags: ['Ketentuan Konstitusi', 'Argumen Filosofis', 'Refleksi Editorial'],
     intro:
-      'Lima sila bukan lima kotak terpisah. Setiap sila membawa mandat etis yang menantang praktik kekuasaan, perilaku ekonomi, dan interaksi antarwarga di Indonesia masa kini.',
+      'Lima sila Pancasila bukan lima aturan yang berdiri sendiri-sendiri. Semuanya saling terhubung: keyakinan harus melahirkan kasih sayang, kasih sayang menjaga persatuan, persatuan butuh musyawarah yang adil, dan semua itu bermuara pada kesejahteraan bersama. Di modul ini, setiap sila diberi 3 contoh nyata sehari-hari.',
     keyTakeaways: [
-      'Sila ke-1 menolak teokrasi diskriminatif sekaligus menolak anti-ketuhanan; ia menjamin kebebasan beragama disertai etika Ketuhanan yang berkebudayaan (Pasal 29 UUD 1945).',
-      'Sila ke-2 menempatkan martabat kemanusiaan di atas status sosial, kekuasaan, dan sentimen ras/agama.',
-      'Sila ke-3, ke-4, dan ke-5 membentuk kesatuan antara persatuan nasional, demokrasi berbasis hikmat kebijaksanaan (bukan tirani angka mayoritas), dan keadilan ekonomi struktural.',
+      'Sila 1 & 2 memastikan agama dan moral selalu menghormati martabat manusia tanpa kekerasan.',
+      'Sila 3 & 4 memastikan persatuan tidak membungkam kritik, dan voting mayoritas tidak menindas hak kelompok kecil.',
+      'Sila 5 menjadi tujuan akhir: keadilan dan kesejahteraan bagi seluruh warga tanpa pandang bulu.',
     ],
     sections: [
       {
         id: 'm3-s1',
         level: 'Dasar',
-        heading: 'Sila 1 & Sila 2: Spiritualitas Etis dan Martabat Kemanusiaan',
+        heading: 'Sila 1 & Sila 2: Keyakinan dan Kemanusiaan (masing-masing 3 contoh)',
         epistemicLabel: 'Ketentuan Konstitusi',
         summary:
-          'Memahami bagaimana Ketuhanan Yang Maha Esa berpasangan dengan Kemanusiaan yang Adil dan Beradab sebagai pagar moral terhadap kekerasan.',
+          'Arti Sila 1 (Ketuhanan) dan Sila 2 (Kemanusiaan) beserta 3 penerapan langsungnya di kehidupan kita.',
         deepAnalysis: [
-          'Sila Pertama ("Ketuhanan Yang Maha Esa") secara konstitusional diatur dalam Pasal 29 Ayat (1) dan (2) serta Pasal 28E Ayat (1)-(2) UUD 1945. Artinya, negara berlandaskan nilai moral ketuhanan yang luhur namun menjamin kemerdekaan tiap penduduk beribadah menurut agama dan kepercayaannya, tanpa memaksa atau meminggirkan kelompok minoritas keyakinan.',
-          'Sila Kedua ("Kemanusiaan yang Adil dan Beradab") menuntut setiap manusia diperlakukan sebagai subjek bermartabat (*human dignity*), bukan alat ekonomi atau statistik politik. Dalam masyarakat beradab, kekerasan terhadap kelompok lemah tidak pernah bisa dibenarkan oleh sentimen mayoritas maupun atas nama efisiensi.',
-          'Contoh masalah kontemporer: persekusi terhadap rumah ibadah minoritas atau perundungan berbasis identitas agama merupakan pelanggaran ganda terhadap Sila ke-1 (menodai etika ketuhanan yang penuh kasih) sekaligus Sila ke-2 (merendahkan kemanusiaan).',
+          'Sila 1 (Ketuhanan Yang Maha Esa): negara menjamin setiap warga bebas beribadah sesuai agama dan kepercayaannya (Pasal 29 UUD 1945). Agama dipakai untuk membangun kejujuran dan kasih sayang, bukan untuk memaksa orang lain.',
+          'Sila 2 (Kemanusiaan yang Adil dan Beradab): setiap manusia punya harga diri yang sama, tidak peduli kaya atau miskin, suku apa, atau agamanya apa. Kekerasan dan perundungan tidak pernah bisa dibenarkan.',
+          'Kesimpulan: Sila 1 dan 2 bekerja berpasangan. Kalau ada tindakan mengatasnamakan agama tapi malah menyakiti sesama manusia, berarti itu sudah melenceng dari Pancasila.',
         ],
         realExamples: [
           {
-            title: 'Putusan MK tentang Kolom Agama Penghayat Kepercayaan',
-            detail:
-              'Putusan Mahkamah Konstitusi No. 97/PUU-XIV/2016 mengakui hak administratif penganut kepercayaan dalam KTP sebagai wujud perlindungan konstitusional atas Sila ke-1 dan Pasal 28I UUD 1945.',
+            title: 'Sila 1 · Contoh 1: Menghormati Waktu Ibadah',
+            detail: 'Menjaga ketenangan dan tidak mengganggu teman atau tetangga yang sedang beribadah.',
+          },
+          {
+            title: 'Sila 1 · Contoh 2: Tidak Memaksakan Keyakinan',
+            detail: 'Mau berteman dan bekerja sama dalam tim tanpa memilih-milih agama.',
+          },
+          {
+            title: 'Sila 1 · Contoh 3: Jujur Walau Tidak Diawasi',
+            detail: 'Tidak mencontek atau mengambil barang bukan hak kita sebagai bentuk tanggung jawab moral.',
+          },
+          {
+            title: 'Sila 2 · Contoh 1: Membela Korban Perundungan',
+            detail: 'Berani menegur atau melapor saat ada teman yang diejek atau dikucilkan.',
+          },
+          {
+            title: 'Sila 2 · Contoh 2: Sopan ke Semua Pekerja',
+            detail: 'Menghargai petugas kebersihan, kurir, dan pedagang sama sopannya seperti menghargai dosen atau atasan.',
+          },
+          {
+            title: 'Sila 2 · Contoh 3: Menolak Menyebar Hoaks & Kebencian',
+            detail: 'Mengecek kebenaran berita dulu sebelum membagikan agar tidak melukai nama baik orang lain.',
           },
         ],
         criticalDebate: {
           question:
-            'Kapan pembatasan ekspresi keagamaan atau keyakinan di ruang publik dianggap sah menurut konstitusi Indonesia?',
+            'Bolehkah kebebasan beragama seseorang dibatasi di ruang publik?',
           perspectiveA: {
-            label: 'Prinsip Ketertiban & Saling Menghormati (Pasal 28J)',
+            label: 'Prinsip Saling Menghormati',
             argument:
-              'Kebebasan beragama adalah hak yang tidak dapat dikurangi (*non-derogable*), namun manifestasinya di ruang publik dibatasi undang-undang bila langsung mengancam hak hidup atau kebebasan pihak lain.',
+              'Keyakinan pribadi tidak boleh dipaksa siapa pun. Namun kegiatan di ruang umum wajib menjaga keselamatan dan hak orang lain.',
           },
           perspectiveB: {
-            label: 'Pencegahan Kriminalisasi Keyakinan',
+            label: 'Waspada Tekanan Massa',
             argument:
-              'Istilah "ketertiban umum" tidak boleh ditafsirkan semena-mena oleh tekanan massa untuk membungkam keyakinan minoritas yang damai.',
+              'Alasan ketertiban tidak boleh dipakai kelompok besar untuk melarang ibadah damai kelompok kecil.',
           },
         },
       },
       {
         id: 'm3-s2',
         level: 'Menengah',
-        heading: 'Sila 3, 4 & 5: Persatuan, Hikmat Musyawarah, dan Keadilan Sosial',
+        heading: 'Sila 3, 4 & 5: Persatuan, Musyawarah, dan Keadilan (masing-masing 3 contoh)',
         epistemicLabel: 'Argumen Filosofis',
         summary:
-          'Menguji perbedaan antara persatuan yang menyeragamkan vs persatuan dalam kebinekaan, serta demokrasi suara terbanyak vs musyawarah berkeadaban.',
+          'Arti Sila 3, 4, dan 5 lengkap dengan masing-masing 3 contoh nyata sehari-hari.',
         deepAnalysis: [
-          'Sila Ketiga ("Persatuan Indonesia") bukan berarti penyeragaman budaya, bahasa, atau pendapat. Sejak awal, semboyan Bhinneka Tunggal Ika menegaskan bahwa persatuan hanya kokoh apabila keadilan dan pengakuan atas keragaman daerah terpenuhi.',
-          'Sila Keempat ("Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan") menolak dua ekstrem sekaligus: diktatorisme satu orang dan demokrasi transaksional yang hanya menghitung jumlah suara tanpa mempertimbangkan kebenaran moral dan hak minoritas.',
-          'Sila Kelima ("Keadilan Sosial bagi Seluruh Rakyat Indonesia") adalah muara seluruh sila. Konstitusi menegaskan lewat Pasal 33 dan Pasal 34 UUD 1945 bahwa sumber daya vital tidak boleh dimonopoli demi keuntungan segelintir pihak sementara kelompok rentan dibiarkan tersisih.',
+          'Sila 3 (Persatuan Indonesia): artinya bersatu dalam perbedaan (Bhinneka Tunggal Ika), bukan memaksa semua orang seragam atau membungkam kritik jujur.',
+          'Sila 4 (Kerakyatan / Musyawarah): artinya mengambil keputusan bersama dengan akal sehat dan bijaksana. Suara terbanyak dalam voting tetap tidak boleh dipakai untuk menghapus hak dasar kelompok kecil.',
+          'Sila 5 (Keadilan Sosial): artinya seluruh sumber daya dan aturan bekerja untuk kesejahteraan semua warga, bukan hanya menguntungkan orang kaya atau keluarga pejabat (Pasal 33 & 34 UUD 1945).',
         ],
         realExamples: [
           {
-            title: 'Ketegangan Pembangunan Infrastruktur vs Ruang Hidup Adat',
-            detail:
-              'Proyek strategis nasional dapat meningkatkan pertumbuhan ekonomi (klaim kesejahteraan), tetapi jika dilakukan dengan penggusuran tanpa musyawarah tulus dan ganti untung yang memulihkan martabat warga, ia melukai Sila ke-2, ke-4, dan ke-5.',
+            title: 'Sila 3 · Contoh 1: Tidak Membeda-bedakan Asal Daerah',
+            detail: 'Menyambut hangat mahasiswa atau rekan kerja baru dari berbagai daerah tanpa stereotip.',
+          },
+          {
+            title: 'Sila 3 · Contoh 2: Mendukung Produk Lokal',
+            detail: 'Membeli produk UMKM Indonesia saat punya pilihan kualitas yang sama.',
+          },
+          {
+            title: 'Sila 3 · Contoh 3: Berdebat Tanpa Memecah Belah',
+            detail: 'Menyampaikan kritik dengan sopan dan data tanpa menyerang suku atau golongan lawan bicara.',
+          },
+          {
+            title: 'Sila 4 · Contoh 1: Mendengarkan Sebelum Memutus',
+            detail: 'Dalam rapat kelompok atau kelas, beri waktu semua anggota bicara sebelum menentukan keputusan.',
+          },
+          {
+            title: 'Sila 4 · Contoh 2: Menerima Keputusan Bersama dengan Lapang',
+            detail: 'Saat usulan kita kalah secara adil dan tetap menghormati hak semua orang, kita tetap ikut membantu menjalankannya.',
+          },
+          {
+            title: 'Sila 4 · Contoh 3: Melindungi Hak Kelompok Kecil',
+            detail: 'Menolak voting yang isinya mencabut hak dasar teman yang jumlahnya sedikit.',
+          },
+          {
+            title: 'Sila 5 · Contoh 1: Antre dan Patuh Aturan Umum',
+            detail: 'Tidak menyerobot antrean atau memakai jalan pintas lewat "orang dalam".',
+          },
+          {
+            title: 'Sila 5 · Contoh 2: Membagi Tugas & Uang Secara Adil',
+            detail: 'Dalam kerja kelompok atau organisasi, tugas dibagi proporsional dan laporan uang dibuka transparan.',
+          },
+          {
+            title: 'Sila 5 · Contoh 3: Peduli pada yang Membutuhkan',
+            detail: 'Ikut membantu program sosial atau berbagi kesempatan bagi warga dan pelajar yang kurang mampu.',
           },
         ],
         visualComparison: {
-          title: 'Matriks Ujian Keseharian 5 Sila',
+          title: 'Ringkasan 5 Sila dalam 1 Kalimat',
           pillars: [
             {
               label: 'Sila 1 & 2',
-              description: 'Apakah keyakinanku menumbuhkan welas asih dan menghormati hak yang berbeda?',
-              highlight: 'Moralitas & Martabat',
+              description: 'Keyakinan melahirkan kasih sayang dan menghargai harga diri manusia.',
+              highlight: 'Moral & Martabat',
             },
             {
               label: 'Sila 3',
-              description: 'Apakah aku membela persatuan yang adil, bukan persatuan yang membungkam kritik?',
-              highlight: 'Kebinekaan Adil',
+              description: 'Kompak dalam perbedaan, tanpa membungkam kritik jujur.',
+              highlight: 'Persatuan Adil',
             },
             {
               label: 'Sila 4 & 5',
-              description: 'Apakah keputusan mayoritas memperhitungkan nasib kelompok yang paling rentan?',
-              highlight: 'Hikmat & Pemerataan',
+              description: 'Musyawarah bijak demi keadilan dan kesejahteraan bersama.',
+              highlight: 'Dialog & Keadilan',
             },
           ],
         },
         criticalDebate: {
           question:
-            'Mengapa korupsi oleh pejabat publik bukan sekadar pelanggaran Sila ke-5, melainkan penghancuran kelima sila sekaligus?',
+            'Kenapa korupsi dianggap melanggar kelima sila sekaligus?',
           perspectiveA: {
-            label: 'Analisis Struktural',
+            label: 'Dampak ke Semua Sila',
             argument:
-              'Korupsi mengkhianati amanah rakyat (Sila 4), merampas hak warga miskin atas layanan dasar (Sila 5), mengikis kepercayaan sosial (Sila 3), memperlakukan korban korupsi tanpa empati (Sila 2), dan mengabaikan tanggung jawab moral di hadapan Tuhan (Sila 1).',
+              'Korupsi mengkhianati amanah rakyat (Sila 4), merampas hak warga miskin (Sila 5), merusak kepercayaan bersama (Sila 3), menyakiti korban tanpa empati (Sila 2), dan melanggar kejujuran di hadapan Tuhan (Sila 1).',
           },
           perspectiveB: {
-            label: 'Fokus Kelembagaan Hukum',
+            label: 'Solusi Nyata',
             argument:
-              'Selain kesadaran moral, pemberantasan korupsi menuntut transparansi anggaran, penegakan hukum tanpa pandang bulu (Pasal 27 Ayat 1), dan perlindungan pelapor (*whistleblower*).',
+              'Selain kesadaran moral, butuh laporan keuangan terbuka, hukum yang tegas ke semua orang, dan perlindungan bagi pelapor kecurangan.',
           },
         },
       },
     ],
     reflectionPrompts: [
-      'Di antara lima sila, sila manakah yang paling sering diabaikan dalam lingkungan kampus atau ruang publik digital saat ini? Berikan contoh konkret.',
-      'Bagaimana cara menerapkan "hikmat kebijaksanaan" ketika forum pengambilan keputusan terbelah secara emosional?',
+      'Dari 15 contoh sehari-hari di atas, mana yang paling sering kamu lakukan, dan mana yang paling sulit dilakukan?',
+      'Di lingkungan kampus atau pertemananmu sekarang, sila mana yang paling butuh diperkuat?',
     ],
     miniCheck: {
       question:
-        'Dalam logika Sila Keempat Pancasila, mengapa "suara terbanyak (50%+1)" tidak selalu identik dengan kebenaran atau keadilan?',
+        'Menurut Sila ke-4, kenapa suara terbanyak dalam voting tidak selalu otomatis adil?',
       options: [
-        'Karena demokrasi Pancasila menuntut pertimbangan hikmat kebijaksanaan, akal sehat, dan penghormatan terhadap martabat minoritas serta konstitusi, bukan sekadar dominasi angka.',
-        'Karena Pancasila melarang sama sekali adanya mekanisme pemungutan suara dalam negara.',
-        'Karena keputusan negara cukup ditentukan oleh satu tokoh yang dianggap paling senior.',
-        'Karena suara mayoritas hanya berlaku untuk urusan ekonomi, bukan sosial.',
+        'Karena keputusan harus mempertimbangkan akal sehat, keadilan, dan tidak boleh mencabut hak dasar kelompok kecil.',
+        'Karena Pancasila melarang voting sama sekali.',
+        'Karena semua keputusan harus ditentukan satu orang senior saja.',
+        'Karena voting hanya boleh untuk urusan uang.',
       ],
       correctIndex: 0,
       explanation:
-        'Sila ke-4 memadukan kedaulatan rakyat dengan "hikmat kebijaksanaan". Jika mayoritas memilih untuk menindas hak dasar minoritas, keputusan tersebut sah secara aritmetika tetapi cacat secara moral dan konstitusional.',
+        'Sila ke-4 menggabungkan suara rakyat dengan kebijaksanaan. Voting yang menindas hak minoritas tetap tidak adil walau menang jumlah.',
     },
     references: [
       {
         id: 'ref-m3-1',
         label: 'Ketentuan Konstitusi',
         title: 'Pasal 28E, 28I, 28J, 29, 33, dan 34 UUD NRI Tahun 1945',
-        reference: 'Jaminan kebebasan beragama, HAM, pembatasan adil, dan keadilan ekonomi.',
-        yearOrArticle: 'Amandemen 1999–2002',
+        reference: 'Jaminan kebebasan beragama, HAM, batas adil, dan keadilan ekonomi.',
+        yearOrArticle: 'Amandemen 1999-2002',
       },
       {
         id: 'ref-m3-2',
         label: 'Fakta Sejarah',
-        title: 'Putusan Mahkamah Konstitusi RI Nomor 97/PUU-XIV/2016',
-        reference: 'Pengakuan administratif penganut kepercayaan dalam dokumen kependudukan.',
+        title: 'Putusan MK RI Nomor 97/PUU-XIV/2016',
+        reference: 'Pengakuan administratif penghayat kepercayaan pada dokumen KTP.',
         yearOrArticle: '2017',
       },
     ],
@@ -423,117 +482,122 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
     id: 'mod-4-philosophy',
     number: 'MODUL 04',
     title: 'Filsafat Pancasila: Ontologi, Epistemologi & Aksiologi',
-    englishSubtitle: 'Pancasila as a Coherent Philosophical System',
-    durationMinutes: 20,
+    englishSubtitle: 'Versi Mudah Dipahami: Siapa, Bagaimana, dan Untuk Apa',
+    durationMinutes: 15,
     difficulty: 'Filosofis Kritis',
     epistemicTags: ['Argumen Filosofis', 'Fakta Sejarah'],
     intro:
-      'Apakah Pancasila sekadar kompromi politik pragmatis, ataukah ia memiliki struktur filsafat yang utuh? Para pemikir seperti Prof. Notonagoro, Prof. Driyarkara, dan Prof. Kaelan mengkaji Pancasila melalui tiga cabang filsafat: ontologi, epistemologi, dan aksiologi.',
+      'Tiga kata ini sering terdengar bikin pusing: Ontologi, Epistemologi, dan Aksiologi. Padahal artinya sangat sederhana! Ontologi itu bertanya "siapa manusia yang menjalankan Pancasila?", Epistemologi bertanya "bagaimana ilmu dan teknologi dipakai?", dan Aksiologi bertanya "bagaimana nilai Pancasila turun menjadi aturan dan tindakan nyata?"',
     keyTakeaways: [
-      'Secara ontologis (hakikat keberadaan), Pancasila bertumpu pada konsep manusia "monopluralis" Notonagoro: satu hakikat manusia dengan susunan kodrat jasmani-rohani, sifat individu-sosial, dan kedudukan makhluk pribadi-makhluk Tuhan.',
-      'Secara epistemologis (sumber dan batas pengetahuan), Pancasila memadukan rasionalitas ilmiah, pengalaman historis Nusantara, dan orientasi moral, menolak pengetahuan yang bebas nilai secara buta.',
-      'Secara aksiologis (teori nilai), Pancasila mencakup nilai material, nilai vital, dan nilai kerohanian, yang operasionalisasinya tersusun dalam Nilai Dasar, Nilai Instrumental, dan Nilai Praksis.',
+      'Ontologi (Hakikat Manusia): Pancasila memandang manusia secara utuh. Punya kebutuhan pribadi, tapi juga butuh hidup bersama orang lain dan berpegang pada Tuhan.',
+      'Epistemologi (Cara Menggunakan Ilmu): Ilmu pengetahuan dan teknologi (termasuk AI) tidak boleh merugikan manusia, melainkan wajib membantu kesejahteraan bersama.',
+      'Aksiologi (Wujud Nilai): Nilai Pancasila turun lewat 3 tangga: Nilai Dasar (prinsip tetap), Nilai Instrumental (aturan hukum), dan Nilai Praksis (tindakan sehari-hari).',
     ],
     sections: [
       {
         id: 'm4-s1',
         level: 'Menengah',
-        heading: 'Ontologi Monopluralis & Susunan Hierarkis-Piramidal',
+        heading: 'Bagian 1: Ontologi & Epistemologi (Manusia Utuh dan Ilmu yang Berguna)',
         epistemicLabel: 'Argumen Filosofis',
         summary:
-          'Memahami teori Prof. Notonagoro tentang hakikat manusia sebagai subjek pendukung sila-sila Pancasila serta kesatuan organik antar-sila.',
+          'Memahami siapa yang menjalankan Pancasila dan untuk apa ilmu pengetahuan dikembangkan.',
         deepAnalysis: [
-          'Menurut Prof. Drs. Notonagoro, S.H. memahami Pancasila harus dimulai dari pertanyaan ontologis: siapakah subjek yang menjalankan Pancasila? Jawabannya adalah manusia Indonesia yang bersifat *monopluralis*, kesatuan utuh antara aspek jasmani dan rohani, antara otonomi individu dan kodrat sebagai makhluk sosial (*zoon politikon* / *homo homini socius* menurut Driyarkara), serta sebagai makhluk ciptaan Tuhan.',
-          'Karena hakikat manusia itu majemuk dalam kesatuan, maka kelima sila Pancasila pun tidak berdiri lepas. Notonagoro menggambarkannya sebagai susunan **hierarkis-piramidal**: Sila Pertama mendasari dan menjiwai keempat sila di bawahnya, Sila Kedua didasari Sila Pertama dan menjiwai Sila Ketiga–Kelima, hingga Sila Kelima menjadi tujuan bersama yang dijiwai oleh keempat sila sebelumnya.',
-          'Konsekuensinya: jika seseorang mengklaim menjalankan Sila Pertama (keagamaan) dengan cara yang merusak kemanusiaan (Sila Kedua) atau memecah belah bangsa (Sila Ketiga), maka secara filosofis ia telah gagal memahami kesatuan hierarkis Pancasila.',
+          'Ontologi (pertanyaan "siapa?"): Pancasila melihat manusia secara seimbang. Prof. Notonagoro menyebutnya "monopluralis" — artinya satu manusia punya banyak sisi sekaligus: punya jiwa dan raga, punya kebebasan pribadi sekaligus butuh orang lain (makhluk sosial), dan merupakan ciptaan Tuhan. Karena itu kita tidak boleh egois, tapi juga tidak boleh mematikan hak pribadi orang lain.',
+          'Karena sifatnya yang saling terhubung itu, kelima sila juga tidak boleh dipisahkan. Kalau orang mengaku taat beragama (Sila 1) tapi malah menyakiti sesama (Sila 2) atau memecah belah bangsa (Sila 3), berarti pemahamannya terputus.',
+          'Epistemologi (pertanyaan "bagaimana memakai ilmu?"): menurut Prof. Kaelan, ilmu pengetahuan dan teknologi tidak boleh dipakai semata-mata untuk cari untung besar. Riset, media sosial, sampai AI harus tetap diuji: apakah ini membantu manusia hidup lebih adil dan bermartabat?',
         ],
         realExamples: [
           {
-            title: 'Keseimbangan Individu dan Sosial dalam Hak Milik',
+            title: 'Hak Milik Pribadi Punya Fungsi Sosial',
             detail:
-              'Ontologi monopluralis mengakui hak milik pribadi (aspek individu), tetapi menegaskan bahwa hak milik memiliki fungsi sosial (aspek makhluk sosial) sehingga tidak boleh digunakan untuk memeras orang lain.',
+              'Kita berhak punya rumah atau usaha sendiri (sisi pribadi), tetapi tidak boleh membuang limbah ke sungai warga sekitar (sisi sosial).',
+          },
+          {
+            title: 'Teknologi untuk Kemanusiaan',
+            detail:
+              'Aplikasi pinjaman online atau AI seleksi kerja harus adil dan transparan, bukan menjebak warga kecil.',
           },
         ],
         criticalDebate: {
           question:
-            'Apakah model "hierarkis-piramidal" masih relevan atau berisiko menomorduakan keadilan sosial dibanding ekspresi keagamaan formal?',
+            'Sebaiknya kelima sila dibaca berurutan dari atas ke bawah, atau sejajar saling mengoreksi?',
           perspectiveA: {
-            label: 'Pembacaan Simetris (Saling Mengisi)',
+            label: 'Saling Mengoreksi (Sejajar)',
             argument:
-              'Setiap sila harus dibaca sejajar sebagai jaring nilai yang saling mengoreksi: ketuhanan diukur oleh kemanusiaan dan keadilan sosial, dan keadilan sosial diberi kedalaman moral oleh ketuhanan.',
+              'Ketaatan beragama diukur dari kasih sayang ke sesama, dan keadilan sosial diberi arah moral oleh keyakinan.',
           },
           perspectiveB: {
-            label: 'Pembacaan Piramidal Klasik',
+            label: 'Berjenjang (Sila 1 Menjiwai)',
             argument:
-              'Hierarki Notonagoro justru mencegah sekularisme ekstrem maupun ketidakadilan, karena meletakkan sila Ketuhanan yang luhur sebagai jiwa bagi kemanusiaan dan keadilan.',
+              'Sila 1 menjadi dasar moral yang mengarahkan kemanusiaan, persatuan, demokrasi, dan keadilan sosial.',
           },
         },
       },
       {
         id: 'm4-s2',
         level: 'Kritis',
-        heading: 'Epistemologi & Aksiologi: Nilai Dasar, Instrumental, dan Praksis',
+        heading: 'Bagian 2: Aksiologi (Tiga Tangga dari Nilai Sampai Tindakan Nyata)',
         epistemicLabel: 'Argumen Filosofis',
         summary:
-          'Menjelaskan bagaimana nilai filosofis yang abstrak diterjemahkan menjadi undang-undang dan keputusan moral sehari-hari.',
+          'Menjelaskan bagaimana cita-cita Pancasila berubah menjadi undang-undang dan kebiasaan kita.',
         deepAnalysis: [
-          'Dalam epistemologi Pancasila (sebagaimana dikaji Prof. Kaelan), ilmu pengetahuan dan teknologi tidak pernah netral sepenuhnya. Riset medis, kecerdasan buatan, atau ekonomi harus diuji apakah ia memuliakan martabat manusia atau sekadar melayani akumulasi modal.',
-          'Dalam aksiologi, Pancasila membagi lapis realisasi menjadi tiga tingkatan: (1) **Nilai Dasar**, prinsip universal dalam Pembukaan UUD 1945 yang bersifat tetap; (2) **Nilai Instrumental**, penjabaran konkret dalam pasal UUD, undang-undang, peraturan daerah, dan kebijakan publik; (3) **Nilai Praksis**, perwujudan nyata nilai tersebut dalam perilaku pejabat maupun warga biasa.',
-          'Krisis kepercayaan publik sering terjadi bukan karena Nilai Dasarnya rusak, melainkan karena **Nilai Instrumental** dibuat timpang (pasal karet atau aturan menguntungkan oligarki) atau **Nilai Praksis** mengkhianati hukum yang sudah tertulis baik.',
+          'Aksiologi (pertanyaan "bagaimana nilai itu diterapkan?"): Pancasila turun menjadi kenyataan lewat tiga tangga berurutan.',
+          'Tangga 1 adalah Nilai Dasar: lima prinsip utama di Pembukaan UUD 1945 yang tidak berubah. Tangga 2 adalah Nilai Instrumental: aturan tertulis seperti pasal UUD, undang-undang, dan peraturan daerah yang menerjemahkan nilai dasar sesuai zaman. Tangga 3 adalah Nilai Praksis: tindakan nyata pejabat dan warga setiap hari.',
+          'Kesimpulan Modul 04: masalah di Indonesia sering terjadi bukan karena Nilai Dasarnya jelek, melainkan karena aturannya (Instrumental) berat sebelah atau praktiknya di lapangan (Praksis) melenceng dari aturan yang sudah baik.',
         ],
         realExamples: [
           {
-            title: 'Jarak antara Nilai Instrumental dan Nilai Praksis',
+            title: 'Jarak Antara Aturan dan Kenyataan',
             detail:
-              'Pasal 27 Ayat (1) UUD 1945 secara tegas menjamin persamaan di depan hukum (Nilai Instrumental). Namun praktik "hukum tajam ke bawah, tumpul ke atas" menunjukkan kegagalan pada tingkat Nilai Praksis.',
+              'Pasal 27 UUD 1945 menjamin semua orang sama di depan hukum (Nilai Instrumental). Saat hukum terasa tajam ke orang kecil tapi tumpul ke orang kaya, artinya masalahnya ada di pelaksanaan (Nilai Praksis).',
           },
         ],
         criticalDebate: {
           question:
-            'Ketika sebuah undang-undang (Nilai Instrumental) bertentangan dengan rasa keadilan kemanusiaan (Nilai Dasar), apakah warga wajib taat buta atau mengujinya?',
+            'Apa yang harus dilakukan kalau sebuah undang-undang terasa bertentangan dengan rasa keadilan?',
           perspectiveA: {
-            label: 'Jalur Koreksi Konstitusional',
+            label: 'Uji Aturan Lewat Jalur Resmi',
             argument:
-              'Dalam negara hukum demokratis, warga menggunakan hak uji materi (*judicial review*) ke Mahkamah Konstitusi serta kritik publik damai untuk meluruskan Nilai Instrumental agar kembali tunduk pada Nilai Dasar.',
+              'Warga bisa menggugat undang-undang ke Mahkamah Konstitusi dan menyampaikan kritik damai agar aturan kembali sesuai nilai dasar.',
           },
           perspectiveB: {
-            label: 'Kepastian Hukum Formal',
+            label: 'Tetap Tertib Sampai Diubah',
             argument:
-              'Aturan yang masih berlaku tetap mengikat aparat sampai dicabut secara sah guna menghindari kekacauan hukum, namun hakim wajib menafsirkannya secara progresif demi keadilan substantif.',
+              'Selama belum resmi dicabut, aturan tetap dijalankan agar tidak kacau, tapi hakim perlu memutus perkara dengan hati nurani yang adil.',
           },
         },
       },
     ],
     reflectionPrompts: [
-      'Menurut Anda, di level manakah krisis Pancasila di Indonesia paling terasa saat ini: Nilai Dasar, Nilai Instrumental (regulasi), atau Nilai Praksis (perilaku)? Jelaskan alasan Anda.',
-      'Bagaimana pandangan manusia sebagai "monopluralis" mengkritik budaya individualisme ekstrem di media sosial?',
+      'Menurutmu, masalah Pancasila hari ini paling banyak terjadi di tangga mana: Nilai Dasar, Aturan (Instrumental), atau Tindakan Nyata (Praksis)?',
+      'Bagaimana caramu menyeimbangkan kebutuhan pribadi dan kepedulian kepada orang lain sehari-hari?',
     ],
     miniCheck: {
       question:
-        'Sebuah peraturan daerah dibuat melalui prosedur resmi, tetapi isinya menyulitkan warga miskin mengakses bantuan kesehatan. Dalam kerangka aksiologi Pancasila, masalah tersebut paling tepat disebut...',
+        'Sebuah peraturan daerah dibuat resmi, tapi isinya menyulitkan warga miskin mendapat layanan kesehatan. Dalam 3 tangga nilai Pancasila, masalah ini terjadi di bagian mana?',
       options: [
-        'Kegagalan Nilai Dasar karena Pembukaan UUD 1945 sudah kedaluwarsa.',
-        'Bukti bahwa Nilai Praksis tidak memerlukan payung hukum.',
-        'Ketimpangan Nilai Instrumental yang menyimpang dari Nilai Dasar Kemanusiaan dan Keadilan Sosial.',
-        'Konsekuensi wajar dari ontologi monopluralis.',
+        'Nilai Dasar sudah rusak dan perlu dihapus.',
+        'Nilai Praksis tidak butuh aturan hukum.',
+        'Nilai Instrumental (aturan daerah) melenceng dari Nilai Dasar kemanusiaan dan keadilan.',
+        'Hal wajar karena setiap manusia hanya mengurus diri sendiri.',
       ],
       correctIndex: 2,
       explanation:
-        'Peraturan daerah adalah bagian dari Nilai Instrumental. Jika sebuah aturan meminggirkan warga miskin, Nilai Instrumental tersebut menyimpang dari Nilai Dasar (Sila ke-2 dan Sila ke-5) dan perlu dikoreksi.',
+        'Peraturan daerah termasuk Nilai Instrumental. Kalau merugikan warga miskin, aturan itu menyimpang dari Nilai Dasar (Sila 2 dan 5) dan perlu diperbaiki.',
     },
     references: [
       {
         id: 'ref-m4-1',
         label: 'Argumen Filosofis',
         title: 'Pancasila Secara Ilmiah Populer',
-        reference: 'Prof. Drs. Notonagoro, S.H. (Pantjuran Tudjuh / Bumi Aksara).',
+        reference: 'Prof. Drs. Notonagoro, S.H.',
         yearOrArticle: '1975',
       },
       {
         id: 'ref-m4-2',
         label: 'Argumen Filosofis',
         title: 'Filsafat Pancasila: Pandangan Hidup Bangsa Indonesia',
-        reference: 'Prof. Dr. Kaelan, M.S. (Paradigma Yogyakarta).',
+        reference: 'Prof. Dr. Kaelan, M.S.',
         yearOrArticle: '2002 / 2013',
       },
     ],
@@ -541,84 +605,89 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
   {
     id: 'mod-5-moral',
     number: 'MODUL 05',
-    title: 'Pancasila dan Filsafat Moral',
-    englishSubtitle: 'Dignity, Freedom, Solidarity & Moral Responsibility',
-    durationMinutes: 17,
+    title: 'Pancasila dalam Pilihan Moral Sehari-hari',
+    englishSubtitle: 'Martabat Manusia, Kebebasan, dan Tanggung Jawab',
+    durationMinutes: 14,
     difficulty: 'Analitis',
     epistemicTags: ['Argumen Filosofis', 'Ketentuan Konstitusi'],
     intro:
-      'Bagaimana seharusnya seseorang bertindak ketika norma kesetiaan, kebebasan pribadi, dan kewajiban terhadap sesama saling bertabrakan? Modul ini menjembatani filsafat moral klasik dengan etika publik Pancasila.',
+      'Bagaimana kita harus bersikap saat kebebasan pribadi, kesetiaan pada teman, dan tanggung jawab kepada orang banyak saling bertabrakan? Modul ini membahas kompas moral Pancasila langkah demi langkah.',
     keyTakeaways: [
-      'Martabat manusia (dignity) bersifat melekat, tidak diperoleh karena status ekonomi, kekuasaan, atau ketaatan kelompok.',
-      'Kebebasan dalam Pancasila bukanlah kebebasan tanpa batas, melainkan kebebasan yang bertanggung jawab terhadap hak orang lain (Pasal 28J UUD 1945).',
-      'Solidaritas menurut pemikir Indonesia seperti Driyarkara lahir dari kesadaran "homo homini socius", manusia adalah sesama bagi manusia lain, bukan serigala.',
+      'Setiap manusia punya harga diri (martabat) yang sama sejak lahir, bukan karena kaya atau punya jabatan.',
+      'Kebebasan dalam Pancasila bukan bebas semena-mena: hak kita dibatasi oleh kewajiban menghormati hak orang lain (Pasal 28J UUD 1945).',
+      'Setia kawan yang sejati adalah membantu teman berhenti dari kesalahan, bukan ikut menutupi kecurangannya.',
     ],
     sections: [
       {
         id: 'm5-s1',
         level: 'Dasar',
-        heading: 'Kebebasan, Hak Asasi, dan Kewajiban Moral',
+        heading: 'Langkah 1: Kebebasan yang Bertanggung Jawab & Setia Kawan yang Sehat',
         epistemicLabel: 'Ketentuan Konstitusi',
         summary:
-          'Menelaah keseimbangan antara otonomi individu dan tanggung jawab kolektif dalam konstitusi Indonesia.',
+          'Dari memahami batas hak pribadi sampai membedakan solidaritas sejati dari ikut-ikutan salah.',
         deepAnalysis: [
-          'Filsafat moral modern membedakan *kebebasan negatif* (bebas dari paksaan) dan *kebebasan positif* (kemampuan mengendalikan diri demi tujuan bermakna). UUD 1945 mengakui keduanya dalam Bab XA tentang Hak Asasi Manusia (Pasal 28A–28J).',
-          'Pasal 28J Ayat (1) secara eksplisit menuliskan: "Setiap orang wajib menghormati hak asasi manusia orang lain dalam tertib kehidupan bermasyarakat, berbangsa, dan bernegara." Ayat ini menegaskan bahwa hak individu tidak hidup di ruang hampa; hak saya berakhir di titik di mana martabat sesama mulai dilanggar.',
-          'Di sisi lain, toleransi dalam perspektif moral Pancasila bukan sikap acuh tak acuh ("biar saja asal tidak mengganggu saya"), melainkan kesediaan aktif melindungi hak kelompok lain bahkan ketika kita tidak menyukai pandangan atau identitas mereka.',
+          'Titik awal: setiap warga Indonesia dijamin hak asasinya dalam UUD 1945 (Pasal 28A sampai 28J). Kita bebas berpendapat, berkumpul, dan memilih jalan hidup.',
+          'Batas yang adil: Pasal 28J Ayat (1) mengingatkan bahwa kita semua wajib menghormati hak asasi orang lain. Artinya, kebebasan kita berhenti tepat di titik di mana hak dan keselamatan orang lain mulai terganggu.',
+          'Kesimpulan moral: toleransi bukan berarti cuek ("yang penting nggak ganggu aku"), melainkan mau menjaga agar hak orang lain tetap aman. Begitu juga dalam pertemanan: menolong sahabat yang salah dengan menutup-nutupi bukti justru merusak semua orang.',
         ],
         realExamples: [
           {
-            title: 'Perlindungan Pelapor Kecurangan (Whistleblowing)',
+            title: 'Melaporkan Kecurangan Uang Bersama',
             detail:
-              'Dalam dilema moral organisasi, memilih diam demi menjaga kenyamanan tim sering keliru disebut "solidaritas". Padahal solidaritas sejati berpihak pada keselamatan publik yang dirugikan oleh kecurangan tersebut.',
+              'Diam saat teman memakai uang kas organisasi sering disangka "setia kawan", padahal solidaritas sejati adalah membela warga atau anggota yang dirugikan.',
+          },
+          {
+            title: 'Menghormati Hak Istirahat Tetangga',
+            detail:
+              'Kita bebas memutar musik di rumah, tapi volumenya tetap harus menghormati tetangga yang sedang sakit atau tidur.',
           },
         ],
         criticalDebate: {
           question:
-            'Bolehkah seseorang melanggar aturan kelompok atau loyalitas pertemanan demi memenuhi kewajiban moral yang lebih luas?',
+            'Kalau teman dekat melanggar aturan, mana yang lebih tepat: langsung lapor atau ajak bicara dulu?',
           perspectiveA: {
-            label: 'Etika Prinsip Universal (Sila ke-2)',
+            label: 'Utamakan Kejujuran Publik',
             argument:
-              'Loyalitas sejati bukan menutupi kejahatan teman. Membantu sahabat berhenti melakukan penyimpangan, meski terasa pahit, lebih bermartabat daripada bersekongkol dalam kebohongan.',
+              'Kalau menyangkut uang orang banyak atau keselamatan orang lain, kejujuran tidak boleh ditunda demi rasa sungkan.',
           },
           perspectiveB: {
-            label: 'Etika Perawatan Relasional',
+            label: 'Beri Ruang Bicara & Perbaikan',
             argument:
-              'Sebelum melapor ke otoritas eksternal yang berpotensi menghancurkan masa depan seseorang, langkah dialog persuasif dan pemulihan kerugian perlu diupayakan terlebih dahulu apabila memungkinkan dan aman.',
+              'Kalau masih aman dan waktunya cukup, mengajak teman mengaku sendiri dan memperbaiki kerugian bisa menyelamatkan hubungan sekaligus aturan.',
           },
         },
       },
     ],
     reflectionPrompts: [
-      'Di titik manakah "solidaritas" berubah menjadi "konformitas buta" atau perlindungan terhadap pelaku kesalahan?',
-      'Bagaimana Anda membedakan antara empati yang menyelamatkan dan belas kasihan yang mengabaikan rasa keadilan korban?',
+      'Di titik mana "setia kawan" berubah menjadi ikut menutupi kesalahan?',
+      'Bagaimana caramu bersikap tegas menolak hal salah tanpa merendahkan orangnya?',
     ],
     miniCheck: {
       question:
-        'Apa pesan moral utama dari pencantuman Pasal 28J di penghujung Bab Hak Asasi Manusia UUD 1945?',
+        'Apa pesan utama Pasal 28J UUD 1945 tentang hak asasi manusia?',
       options: [
-        'Menegaskan bahwa pelaksanaan hak dan kebebasan setiap orang terikat oleh kewajiban menghormati hak asasi orang lain secara adil dan proporsional.',
-        'Menghapus seluruh hak asasi warga negara apabila negara sedang melaksanakan proyek ekonomi.',
-        'Menyerahkan penentuan hak warga sepenuhnya kepada hasil jajak pendapat media sosial.',
-        'Membatasi kebebasan hanya untuk warga yang memiliki jabatan struktural.',
+        'Kebebasan setiap orang tetap wajib dibarengi kewajiban menghormati hak asasi orang lain.',
+        'Hak asasi warga otomatis hilang saat pemerintah membangun proyek.',
+        'Hak warga ditentukan oleh komentar terbanyak di media sosial.',
+        'Hanya pejabat yang berhak mendapat kebebasan berpendapat.',
       ],
       correctIndex: 0,
       explanation:
-        'Pasal 28J menyeimbangkan hak dan kewajiban asasi: kebebasan tetap dilindungi, namun dapat dibatasi oleh undang-undang secara adil dan proporsional semata-mata demi menghormati hak orang lain dan ketertiban masyarakat demokratis.',
+        'Pasal 28J menyeimbangkan hak dan kewajiban: kita bebas berekspresi, tetapi tetap wajib menghormati hak dan keselamatan sesama.',
     },
     references: [
       {
         id: 'ref-m5-1',
         label: 'Ketentuan Konstitusi',
-        title: 'Pasal 28A – 28J UUD NRI Tahun 1945',
+        title: 'Pasal 28A - 28J UUD NRI Tahun 1945',
         reference: 'Bab XA Hak Asasi Manusia.',
-        yearOrArticle: 'Perubahan Kedua (2000)',
+        yearOrArticle: 'Amandemen Kedua (2000)',
       },
       {
         id: 'ref-m5-2',
         label: 'Argumen Filosofis',
-        title: 'Karya Lengkap Driyarkara: Esai-Esai Filsafat Pemikir Indonesia',
-        reference: 'N. Driyarkara, S.J. (Gramedia / Kanisius).',
+        title: 'Karya Lengkap Driyarkara',
+        reference: 'N. Driyarkara, S.J.',
         yearOrArticle: '2006',
       },
     ],
@@ -626,187 +695,194 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
   {
     id: 'mod-6-contemporary',
     number: 'MODUL 06',
-    title: 'Pancasila dan Masyarakat Kontemporer',
-    englishSubtitle: 'AI Ethics, Digital Polarization, Ecology & Inequality',
-    durationMinutes: 21,
+    title: 'Pancasila di Zaman Sekarang: Medsos, Lingkungan & AI',
+    englishSubtitle: 'Menjawab Masalah Abad ke-21 dengan Nilai 1945',
+    durationMinutes: 16,
     difficulty: 'Analitis',
     epistemicTags: ['Argumen Filosofis', 'Ketentuan Konstitusi', 'Refleksi Editorial'],
     intro:
-      'Bagaimana nilai yang dirumuskan tahun 1945 menjawab persoalan abad ke-21 seperti polarisasi algoritma media sosial, krisis iklim, ketimpangan ekonomi ekstrem, dan kecerdasan buatan (AI)?',
+      'Pancasila memang dirumuskan tahun 1945, saat belum ada internet, media sosial, atau AI. Tapi apakah nilainya masih relevan? Sangat relevan! Di modul ini kita lihat satu per satu bagaimana Pancasila menjawab masalah medsos yang ribut, bumi yang rusak, dan AI yang bisa berat sebelah.',
     keyTakeaways: [
-      'Demokrasi digital terancam ketika algoritma memprioritaskan kemarahan dibanding permusyawaratan berbasis hikmat kebijaksanaan (Sila ke-4).',
-      'Keadilan ekologis adalah perluasan Sila ke-2 dan ke-5: merusak lingkungan demi laba jangka pendek merampas hak hidup generasi mendatang.',
-      'Dalam era AI dan otomasi, teknologi harus tunduk pada martabat manusia, mengurangi diskriminasi algoritmik dan melindungi pekerja dari eksploitasi.',
+      'Di media sosial, kita harus bisa membedakan kritik jujur terhadap kebijakan (dilindungi) dari ujaran kebencian atau penghinaan orang (dilarang).',
+      'Merusak lingkungan demi untung cepat melanggar hak hidup sehat warga dan generasi berikutnya (Pasal 28H Ayat 1 UUD 1945).',
+      'AI dan algoritma harus diawasi manusia agar tidak mendiskriminasi warga daerah tertentu atau menggusur pekerja tanpa solusi.',
     ],
     sections: [
       {
         id: 'm6-s1',
         level: 'Menengah',
-        heading: 'Etika Digital, Polarisasi Politik, dan Kebebasan Berekspresi',
+        heading: 'Bagian 1: Media Sosial, Polarisasi, dan Batas Kritik',
         epistemicLabel: 'Argumen Filosofis',
         summary:
-          'Menelaah batas sah kebebasan berekspresi di ruang digital serta bahaya penghakiman massa (*cancel mob*) dan ujaran kebencian.',
+          'Kenapa algoritma medsos sering bikin kita gampang marah, dan bagaimana cara mengatasinya dengan Pancasila.',
         deepAnalysis: [
-          'Ruang digital menjanjikan demokratisasi suara, tetapi model bisnis platform sering mengamplifikasi ujaran ekstrem karena memicu interaksi tinggi. Akibatnya, perdebatan publik terfragmentasi menjadi ruang gema (*echo chambers*) yang memusuhi kelompok berbeda, ancaman langsung terhadap Sila ke-3 dan ke-4.',
-          'Di sisi lain, penegakan hukum digital yang tidak cermat justru dapat mengekang kritik sah warga terhadap kebijakan publik. Ujian Pancasila di era digital adalah membedakan secara presisi antara **kritik tajam terhadap kekuasaan/gagasan** (yang wajib dilindungi oleh Pasal 28E UUD 1945) dengan **hasutan kebencian, doksing, dan penghinaan terhadap martabat manusia** yang mengancam keselamatan sesama.',
+          'Masalah awal: platform media sosial sering lebih banyak menyebarkan konten yang bikin emosi karena itu yang paling ramai dikomentari. Akibatnya orang gampang terbelah jadi kubu-kubuan dan enggan mendengarkan sisi lain.',
+          'Ujian Pancasila: kita perlu membedakan dua hal dengan jelas. Pertama, kritik tajam berdasarkan data terhadap kebijakan pemerintah atau kampus — ini wajib dilindungi (Pasal 28E). Kedua, penyebaran hoaks, membuka data pribadi orang (doksing), dan hasutan kebencian — ini melanggar martabat manusia (Sila 2 & Pasal 28J).',
+          'Kesimpulan: bermedsos ala Pancasila itu sederhana: cek fakta dulu sebelum berkomentar atau membagikan.',
         ],
         realExamples: [
           {
-            title: 'Algoritma vs Musyawarah',
+            title: 'Cek Utuh Sebelum Menghakimi',
             detail:
-              'Mengganti budaya klarifikasi dan tabayyun dengan penyebaran potongan video di luar konteks adalah bentuk baru pelanggaran adab kemanusiaan di dunia maya.',
+              'Tidak ikut menghujat seseorang hanya dari potongan video 15 detik tanpa tahu konteks aslinya.',
           },
         ],
         criticalDebate: {
           question:
-            'Di mana batas yang paling adil antara kebebasan menyinggung gagasan dan larangan ujaran kebencian?',
+            'Di mana batas adil antara kebebasan mengkritik dan ujaran kebencian?',
           perspectiveA: {
-            label: 'Perlindungan Kritik Gagasan',
+            label: 'Lindungi Kritik Ide',
             argument:
-              'Gagasan, kebijakan, dan institusi harus terbuka terhadap kritik keras atau satir; rasa tersinggung subjektif tidak boleh otomatis menjadi dasar pemidanaan.',
+              'Kebijakan dan gagasan boleh dikritik keras; rasa tidak suka pribadi tidak boleh dipakai untuk membungkam kritik.',
           },
           perspectiveB: {
-            label: 'Pencegahan Kekerasan Struktural',
+            label: 'Cegah Penghinaan & Kekerasan',
             argument:
-              'Ujaran yang secara langsung mendehumanisasi kelompok rentan atau menghasut kekerasan berbasis SARA melanggar batas Sila ke-2 dan Pasal 28J sehingga layak dicegah.',
+              'Ucapan yang merendahkan kelompok rentan atau mengajak orang berbuat kasar melampaui batas Pasal 28J dan harus dicegah.',
           },
         },
       },
       {
         id: 'm6-s2',
         level: 'Kritis',
-        heading: 'Krisis Ekologis, Ketimpangan, dan Etika Kecerdasan Buatan (AI)',
+        heading: 'Bagian 2: Lingkungan Hidup dan Keadilan Teknologi AI',
         epistemicLabel: 'Refleksi Editorial',
         summary:
-          'Menghadapkan Pancasila pada tantangan disrupsi teknologi AI, privasi data, serta tanggung jawab terhadap bumi.',
+          'Menjaga bumi tetap layak huni dan memastikan teknologi AI adil bagi semua orang.',
         deepAnalysis: [
-          'Keadilan sosial (Sila ke-5) menuntut pengakuan bahwa krisis iklim berdampak tidak merata: masyarakat pesisir dan petani kecil menanggung akibat paling parah meski menyumbang emisi paling kecil. Konstitusi melalui Pasal 28H Ayat (1) bahkan menjamin hak atas lingkungan hidup yang baik dan sehat.',
-          'Sementara itu, perkembangan Kecerdasan Buatan (AI) membawa dilema etis baru: bagaimana jika sistem seleksi kerja atau penilaian kredit menggunakan algoritma bias yang merugikan kelompok tertentu tanpa transparansi? Dalam kerangka Sila ke-2 dan ke-5, manusia tidak boleh direduksi menjadi sekadar titik data yang diawasi dan dieksploitasi tanpa akuntabilitas.',
+          'Krisis lingkungan: banjir, polusi udara, dan rusaknya pantai paling berat dirasakan warga kecil seperti nelayan dan petani. Padahal Pasal 28H Ayat (1) UUD 1945 menjamin setiap warga berhak atas lingkungan hidup yang baik dan sehat.',
+          'Tantangan AI: sekarang banyak seleksi beasiswa, kerja, atau pinjaman dibantu komputer AI. Kalau data lama yang dipakai AI berat sebelah, warga dari daerah terpencil bisa dirugikan tanpa pernah tahu alasannya.',
+          'Kesimpulan Modul 06: teknologi dan ekonomi harus melayani manusia (Sila 2 dan 5), bukan sebaliknya.',
         ],
         realExamples: [
           {
-            title: 'Hak atas Lingkungan Hidup (Pasal 28H Ayat 1 UUD 1945)',
+            title: 'Pasal 28H Ayat (1) UUD 1945',
             detail:
-              'Setiap orang berhak hidup sejahtera lahir dan batin, bertempat tinggal, dan mendapatkan lingkungan hidup yang baik dan sehat.',
+              'Setiap orang berhak hidup sejahtera dan mendapatkan lingkungan hidup yang baik dan sehat.',
           },
         ],
         criticalDebate: {
           question:
-            'Jika penggunaan AI meningkatkan efisiensi perusahaan 40% namun menggantikan ratusan pekerja tanpa program transisi adil, kebijakan apa yang dituntut Pancasila?',
+            'Kalau AI bisa membuat kerja perusahaan jauh lebih cepat tapi mengganti ratusan pekerja, apa yang harus dilakukan?',
           perspectiveA: {
-            label: 'Prioritas Keadilan Transisional',
+            label: 'Siapkan Pelatihan Ulang',
             argument:
-              'Otomasi tetap diperbolehkan sebagai kemajuan ilmu, namun perusahaan dan negara wajib menyediakan pelatihan ulang (*reskilling*), jaminan sosial, serta audit keadilan algoritma.',
+              'Teknologi tetap boleh maju, tapi perusahaan dan negara wajib memberi pelatihan skill baru dan perlindungan bagi pekerja terdampak.',
           },
           perspectiveB: {
-            label: 'Regulasi Ketat Kepemilikan Data',
+            label: 'Lindungi Hak Karya & Data',
             argument:
-              'Data dan karya warga yang melatih AI harus dihormati hak cipta dan kompensasinya agar manfaat teknologi tidak memusat pada segelintir korporasi.',
+              'Data dan karya masyarakat yang dipakai melatih AI harus dihormati hak cipta dan keamanannya.',
           },
         },
       },
     ],
     reflectionPrompts: [
-      'Pernahkah Anda ikut menyebarkan informasi atau menghakimi seseorang di media sosial sebelum memverifikasi fakta utuhnya? Sila mana yang sedang teruji saat itu?',
-      'Bagaimana seharusnya Indonesia mengatur pemanfaatan AI di kampus dan industri agar memuliakan manusia, bukan menyingkirkannya?',
+      'Pernahkah kamu ikut menyebarkan kabar sebelum mengecek kebenarannya? Apa pelajaran yang kamu dapat?',
+      'Aturan apa yang menurutmu paling penting diterapkan pada penggunaan AI di kampus atau dunia kerja?',
     ],
     miniCheck: {
       question:
-        'Dalam perspektif Sila ke-2 dan Pasal 28E/28J UUD 1945, pernyataan mana yang paling tepat terkait kebebasan berekspresi di ruang digital?',
+        'Pernyataan mana yang paling tepat soal kebebasan berpendapat di media sosial menurut Pancasila?',
       options: [
-        'Segala bentuk kritik terhadap kebijakan publik harus dilarang karena berpotensi menimbulkan polemik.',
-        'Hanya pihak mayoritas yang berhak menyampaikan pendapat di ruang publik.',
-        'Kebebasan berekspresi melindungi kritik terhadap kebijakan publik, tetapi tidak melindungi hasutan kekerasan atau penghancuran martabat manusia.',
-        'Etika digital hanya berlaku apabila sudah ada korban jiwa secara fisik.',
+        'Semua kritik terhadap pemerintah harus dilarang agar medsos tenang.',
+        'Hanya kelompok mayoritas yang boleh bersuara.',
+        'Kritik kebijakan berbasis fakta dilindungi, tapi hasutan kekerasan dan penghinaan martabat manusia dilarang.',
+        'Etika medsos baru berlaku kalau sudah ada korban di dunia nyata.',
       ],
       correctIndex: 2,
       explanation:
-        'Demokrasi Pancasila melindungi kritik terhadap kekuasaan dan ide, sekaligus menetapkan batas rasional terhadap ujaran kebencian, doksing, dan hasutan kekerasan yang mencederai martabat sesama.',
+        'Pasal 28E melindungi kritik yang sah, sementara Pasal 28J melarang hasutan kekerasan dan pelecehan martabat orang lain.',
     },
     references: [
       {
         id: 'ref-m6-1',
         label: 'Ketentuan Konstitusi',
         title: 'Pasal 28H Ayat (1) & Pasal 28F UUD NRI Tahun 1945',
-        reference: 'Hak atas lingkungan hidup yang sehat dan hak memperoleh/menyampaikan informasi.',
+        reference: 'Hak lingkungan sehat dan hak atas informasi.',
         yearOrArticle: 'Amandemen Kedua (2000)',
       },
       {
         id: 'ref-m6-2',
         label: 'Publikasi BPIP & Negara',
-        title: 'Materi Pembinaan Ideologi Pancasila di Era Digital',
-        reference: 'Badan Pembinaan Ideologi Pancasila (BPIP) & kajian etika publik.',
-        yearOrArticle: '2021–2024',
+        title: 'Pembinaan Ideologi Pancasila di Era Digital',
+        reference: 'BPIP.',
+        yearOrArticle: '2021-2024',
       },
     ],
   },
   {
     id: 'mod-7-critical',
     number: 'MODUL 07',
-    title: 'Eksplorasi Filosofis Kritis & Dialektika Nilai',
-    englishSubtitle: 'When Principles Collide: Critical Inquiry',
-    durationMinutes: 19,
+    title: 'Saat Dua Nilai Baik Saling Bertabrakan',
+    englishSubtitle: 'Cara Berpikir Jernih Saat Menghadapi Dilema Nyata',
+    durationMinutes: 14,
     difficulty: 'Filosofis Kritis',
     epistemicTags: ['Argumen Filosofis', 'Refleksi Editorial'],
     intro:
-      'Ujian kedewasaan berpikir bukan terletak pada kemampuan mengulang jawaban yang aman, melainkan keberanian menghadapi pertanyaan paling sukar: mengapa nilai-nilai luhur sering berbenturan satu sama lain di dunia nyata?',
+      'Di buku pelajaran, memilih yang benar terasa gampang karena pilihannya cuma "baik" vs "jahat". Tapi di dunia nyata, dilema paling berat justru terjadi saat kita harus memilih di antara DUA HAL YANG SAMA-SAMA BAIK. Modul penutup ini merangkum cara berpikir jernih saat menghadapi situasi itu.',
     keyTakeaways: [
-      'Dilema moral sejati bukan konflik antara "baik vs jahat", melainkan konflik antara "baik vs baik" (misalnya persatuan vs kejujuran, atau kepastian hukum vs belas kasih).',
-      'Pancasila membutuhkan penalar etis yang sanggup menimbang konteks, dampak jangka panjang, dan suara pihak yang paling rentan, bukan robot aturan.',
-      'Mengakui adanya celah antara cita-cita konstitusi dan kenyataan lapangan bukanlah sikap anti-Pancasila, melainkan wujud cinta kritis agar republik terus memperbaiki diri.',
+      'Dilema sejati sering berupa benturan "baik vs baik" (contoh: jujur vs melindungi teman, atau bangun proyek kota vs menjaga hidup nelayan).',
+      'Saat memilih, tanya 3 hal: siapa yang paling dirugikan, nilai apa yang kita jaga, dan apakah masih ada jalan tengah yang lebih adil?',
+      'Mengkritik ketidakadilan bukan berarti anti-Pancasila, melainkan cara nyata menjaga nilai Pancasila tetap hidup.',
     ],
     sections: [
       {
         id: 'm7-s1',
         level: 'Kritis',
-        heading: 'Mengapa Sila Bisa Terlihat Saling Berbenturan di Lapangan?',
+        heading: 'Langkah Penutup: Cara Memutuskan Ketika Tidak Ada Pilihan Sempurna',
         epistemicLabel: 'Argumen Filosofis',
         summary:
-          'Menganalisis situasi ketika dua tuntutan mulia, seperti stabilitas persatuan dan kebebasan menuntut keadilan, memaksa manusia mengambil keputusan yang tidak sempurna.',
+          'Panduan praktis menimbang konteks, dampak ke orang lemah, dan tanggung jawab atas pilihan kita.',
         deepAnalysis: [
-          'Dalam kuliah teori etika, kasus sering tampak rapi. Di kehidupan nyata, seorang mahasiswa dihadapkan pada situasi: melaporkan kecurangan sahabat (melukai ikatan persaudaraan) atau diam (mengkhianati amanah publik). Seorang hakim dihadapkan pada pencurian kecil oleh ibu kelaparan: menerapkan pasal pidana persis bunyi hurufnya (kepastian hukum) atau menerapkan keadilan restoratif (kemanusiaan).',
-          'Kesalahan berpikir paling umum adalah menyamakan "kritik terhadap ketidakadilan negara" dengan "penolakan terhadap Pancasila". Justru sebaliknya: dalam tradisi intelektual pendiri bangsa seperti Mohammad Hatta dan Tan Malaka maupun pemikir kontemporer seperti Yudi Latif, memperjuangkan perbaikan nasib rakyat miskin dan kesetaraan hukum adalah cara paling autentik menjaga Pancasila tetap hidup.',
-          'Karena itu, di akhir pembelajaran ini, ukuran keberhasilan bukan seberapa cepat Anda menghafal butir-butir nilai, melainkan seberapa jujur Anda mampu menjelaskan: apa yang Anda lindungi, apa yang terpaksa Anda korbankan, dan bagaimana Anda mempertanggungjawabkan pilihan itu di hadapan nurani.',
+          'Langkah 1 (Kenali benturannya): sadari bahwa wajar kalau sebuah keputusan terasa sulit. Melaporkan teman yang salah menyakiti persahabatan, tapi diam merusak kepercayaan orang banyak.',
+          'Langkah 2 (Lihat dampaknya ke orang paling lemah): dalam setiap keputusan, tanyakan siapa yang paling menanggung akibat terburuk kalau kita memilih jalan tersebut — dan cari cara meminimalkan lukanya.',
+          'Kesimpulan Besar dari 7 Modul: keberhasilan belajar Pancasila bukan dilihat dari seberapa cepat kita menghafal lima kalimatnya, tapi dari seberapa jujur kita berani menjelaskan alasan keputusan kita, apa yang kita jaga, apa yang terpaksa kita korbankan, dan bagaimana kita memperbaikinya di dunia nyata.',
         ],
         realExamples: [
           {
-            title: 'Keadilan Restoratif vs Kepastian Pidana',
+            title: 'Menghukum Tapi Tetap Memulihkan',
             detail:
-              'Kebijakan penghentian penuntutan berbasis keadilan restoratif untuk kasus ringan tertentu menunjukkan upaya sistem hukum Indonesia menyeimbangkan ketertiban aturan dengan pemulihan kemanusiaan.',
+              'Dalam kasus ringan yang terjadi karena keterpaksaan ekonomi, pengadilan bisa tetap mencatat pelanggaran sambil memilih jalur pemulihan yang manusiawi alih-alih langsung memenjarakan.',
+          },
+          {
+            title: 'Kritik yang Membangun',
+            detail:
+              'Mengkritik layanan publik atau kebijakan yang timpang dengan data yang jelas justru menjaga agar Pancasila benar-benar dijalankan.',
           },
         ],
         criticalDebate: {
           question:
-            'Apakah mempertahankan ketertiban nasional pernah membenarkan penundaan hak asasi warga negara?',
+            'Bolehkah negara membatasi hak warga dengan alasan menjaga ketertiban?',
           perspectiveA: {
-            label: 'Pembatasan Ketat Bersyarat Konstitusi',
+            label: 'Hanya Jika Darurat & Jelas Aturannya',
             argument:
-              'Hanya dalam keadaan darurat nyata dan dengan pembatasan yang terukur oleh hukum, proporsional, serta dapat diawasi publik, dan tetap tidak boleh menyentuh hak non-derogable seperti larangan penyiksaan.',
+              'Pembatasan hanya sah saat benar-benar darurat, diatur tegas oleh hukum, tidak berlebihan, dan tetap tidak boleh membenarkan penyiksaan.',
           },
           perspectiveB: {
-            label: 'Kewaspadaan terhadap Dalih Keamanan',
+            label: 'Waspada Alasan Ketertiban',
             argument:
-              'Sejarah menunjukkan dalih "ketertiban" sangat sering disalahgunakan untuk meredam kritik sah. Karena itu, beban pembuktian ada pada penguasa, bukan pada warga yang menuntut haknya.',
+              'Alasan ketertiban sering dipakai untuk membungkam kritik. Karena itu penguasa wajib membuktikan ancamannya secara nyata di depan publik.',
           },
         },
       },
     ],
     reflectionPrompts: [
-      'Apakah ada keputusan hidup yang pernah Anda ambil di mana dua nilai baik sama-sama menuntut Anda? Bagaimana Anda memutuskannya?',
-      'Setelah menelaah 7 modul ini, definisi pribadi apa yang Anda pegang tentang menjadi "manusia Indonesia yang beradab"?',
+      'Pernahkah kamu mengalami pilihan sulit di mana dua hal sama-sama baik? Bagaimana akhirnya kamu memutuskan?',
+      'Setelah menyelesaikan 7 modul ini, satu sikap nyata apa yang paling ingin kamu mulai ubah di keseharianmu?',
     ],
     miniCheck: {
       question:
-        'Mengapa kritik berbasis bukti dan argumen filosofis terhadap praktik ketidakadilan publik sejatinya sejalan dengan Pancasila?',
+        'Mengapa mengkritik ketidakadilan dengan bukti yang jelas justru sejalan dengan Pancasila?',
       options: [
-        'Karena Pancasila melarang pemerintah membuat peraturan apa pun.',
-        'Karena kritik hanya boleh ditujukan kepada negara lain.',
-        'Karena dalam demokrasi tidak perlu ada konsensus hukum.',
-        'Karena Pancasila adalah ideologi terbuka dan kompas keadilan sosial yang menuntut praktik kekuasaan terus dikoreksi agar setia pada martabat manusia.',
+        'Karena Pancasila melarang pemerintah membuat aturan apa pun.',
+        'Karena kritik hanya boleh ditujukan ke negara lain.',
+        'Karena negara tidak butuh hukum sama sekali.',
+        'Karena Pancasila adalah ideologi terbuka yang menuntut kekuasaan dan aturan terus diperbaiki agar tetap adil bagi manusia.',
       ],
       correctIndex: 3,
       explanation:
-        'Pancasila bukan tameng untuk menutupi ketidakadilan. Menguji dan mengoreksi kebijakan atau perilaku sosial yang menyimpang dari kemanusiaan dan keadilan justru menjaga ruh sejati Pancasila tetap hidup.',
+        'Pancasila bukan alat untuk menutupi ketidakadilan. Mengoreksi kesalahan lewat bukti dan diskusi jujur justru menjaga Pancasila tetap hidup.',
     },
     references: [
       {
@@ -820,7 +896,7 @@ export const KNOWLEDGE_MODULES: KnowledgeModule[] = [
         id: 'ref-m7-2',
         label: 'Ketentuan Konstitusi',
         title: 'Pasal 28I Ayat (1) & Pasal 28J Ayat (2) UUD NRI Tahun 1945',
-        reference: 'Hak yang tidak dapat dikurangi dalam keadaan apa pun dan syarat pembatasan hukum.',
+        reference: 'Hak asasi yang dilindungi penuh dan syarat pembatasan hukum yang adil.',
         yearOrArticle: 'Amandemen Kedua (2000)',
       },
     ],
