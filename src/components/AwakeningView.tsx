@@ -323,7 +323,7 @@ export function AwakeningView({
   const [stance, setStance] = useState<BalanceStance>('balanced');
 
   // Interactive Band 3 state (only 1 open cleanly at a time)
-  const [openSila, setOpenSila] = useState<number>(0);
+  const [openSila, setOpenSila] = useState<number>(-1);
 
   // Interactive Band 4 shared plate state
   const [activeSpaceIdx, setActiveSpaceIdx] = useState(0);
@@ -726,8 +726,8 @@ export function AwakeningView({
                   key={item.numeral}
                   className={`transition-colors border-l-2 ${
                     isOpen
-                      ? 'border-l-[#B91C1C] bg-[#F2EFE9]/55'
-                      : 'border-l-transparent hover:bg-[#F2EFE9]/30'
+                      ? 'border-l-[#B91C1C] bg-[#F2EFE9]/60'
+                      : 'border-l-[#161616]/20 hover:border-l-[#8F6B24] hover:bg-[#F2EFE9]/35'
                   }`}
                 >
                   <button

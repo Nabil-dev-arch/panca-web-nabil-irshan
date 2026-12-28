@@ -211,7 +211,7 @@ export function PlatformNavbar() {
               aria-label={menuOpen ? 'Tutup peta perjalanan' : 'Buka peta perjalanan'}
               aria-expanded={menuOpen}
               aria-controls="platform-peta-drawer"
-              className="lg:hidden inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-[#161616] text-[#F9F8F5] text-xs font-medium hover:bg-[#B91C1C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#161616] text-[#F9F8F5] text-xs font-bold hover:bg-[#B91C1C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
             >
               {menuOpen ? (
                 <X size={14} aria-hidden="true" />
