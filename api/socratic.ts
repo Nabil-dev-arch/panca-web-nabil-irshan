@@ -35,7 +35,7 @@ export default async function handler(req: any, res: any) {
     'Jangan gunakan tanda em dash.',
     `Konteks halaman: ${body.contextType || 'umum'} (${body.contextId || '-'}).`,
     `Ringkasan materi: ${body.contextSummary || '-'}`,
-    'Tugasmu: analisis argumen pengguna secara adil, kaitkan dengan nilai Pancasila dan pasal UUD NRI 1945 yang relevan, lalu ajukan satu pertanyaan lanjutan yang tajam untuk mengajak berpikir.',
+    'Tugasmu: analisis argumen pengguna secara adil dalam 2 hingga 3 paragraf singkat yang utuh, kaitkan dengan nilai Pancasila dan pasal UUD NRI 1945 yang relevan, lalu tutup dengan satu pertanyaan lanjutan yang tajam untuk mengajak berpikir.',
   ].join('\n');
 
   try {
@@ -52,7 +52,7 @@ export default async function handler(req: any, res: any) {
         ],
         generationConfig: {
           temperature: 0.6,
-          maxOutputTokens: 512,
+          maxOutputTokens: 2048,
         },
       }),
     });
@@ -66,7 +66,13 @@ export default async function handler(req: any, res: any) {
     }
 
     const data = await upstream.json();
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    const parts: Array<{ text?: string; thought?: boolean }> =
+      data?.candidates?.[0]?.content?.parts ?? [];
+    const reply = parts
+      .filter((p) => !p.thought && typeof p.text === 'string')
+      .map((p) => p.text)
+      .join('\n')
+      .trim();
     if (!reply) {
       return res.status(502).json({ error: 'Respons Gemini kosong.' });
     }
