@@ -404,14 +404,11 @@ export function KnowledgeView() {
         ref={(el) => {
           sectionRefs.current.definisi = el;
         }}
-        className="scroll-mt-40 py-20 sm:py-28 px-6"
+        className="scroll-mt-44 py-28 sm:py-36 px-6 sm:px-10"
       >
         <div className="max-w-5xl mx-auto space-y-16 sm:space-y-20">
           {/* Beat 1: Editorial Intro */}
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-semibold text-[#B91C1C]">
-              Bab 01 · Definisi &amp; Fondasi
-            </p>
             <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] leading-[1.08] text-[#161616] text-balance">
               Lima batu sendi kesepakatan hidup bersama bangsa Indonesia.
             </h1>
@@ -431,17 +428,17 @@ export function KnowledgeView() {
                 className="border-t border-[#161616]/15 pt-5 flex flex-col justify-between gap-6"
               >
                 <div className="space-y-2.5">
-                  <span className="block font-mono text-xs tracking-normal text-[#8F6B24] font-medium tabular-nums">
+                  <span className="block text-sm font-bold text-[#8F6B24] tabular-nums">
                     {item.tag}
                   </span>
                   <h2 className="font-display text-2xl font-bold tracking-tight text-[#161616]">
                     {item.title}
                   </h2>
-                  <p className="text-sm text-[#57534E] leading-relaxed text-pretty">
+                  <p className="text-base text-[#57534E] leading-relaxed text-pretty">
                     {item.line}
                   </p>
                 </div>
-                <p className="text-xs text-[#161616] border-t border-[#161616]/10 pt-3">
+                <p className="text-sm font-medium text-[#161616] border-t border-[#161616]/10 pt-4">
                   {item.ref}
                 </p>
               </article>
@@ -484,13 +481,10 @@ export function KnowledgeView() {
         ref={(el) => {
           sectionRefs.current.sejarah = el;
         }}
-        className="scroll-mt-40 bg-[#F2EFE9]/65 border-t border-[#161616]/10 py-20 sm:py-28 px-6"
+        className="scroll-mt-44 bg-[#F2EFE9]/75 border-t-2 border-[#161616]/10 py-28 sm:py-36 px-6 sm:px-10"
       >
         <div className="max-w-5xl mx-auto space-y-16">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
-              Bab 02 · Sejarah Perumusan 1945
-            </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.1] text-[#161616] text-balance">
               Lahir dari 81 hari perdebatan jujur dan kompromi kebangsaan.
             </h2>
@@ -543,16 +537,16 @@ export function KnowledgeView() {
                 </div>
 
                 <div className="space-y-3" aria-live="polite">
-                  <p className="font-mono text-xs tracking-normal text-[#8F6B24] font-medium tabular-nums">
+                  <p className="text-sm font-bold text-[#8F6B24] tabular-nums">
                     {currentEvent.date} · {currentEvent.figure}
                   </p>
                   <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-[1.15] text-[#161616] text-balance">
                     {currentEvent.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-[#161616] leading-relaxed text-pretty">
+                  <p className="text-base sm:text-lg text-[#161616] leading-relaxed text-pretty">
                     {currentEvent.brief}
                   </p>
-                  <p className="text-xs text-[#57534E] border-l-2 border-[#8F6B24] pl-3.5 py-0.5 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#57534E] border-l-2 border-[#8F6B24] pl-4 py-1 leading-relaxed">
                     <strong className="text-[#161616]">Mengapa penting: </strong>
                     {currentEvent.whyItMatters}
                   </p>
@@ -634,13 +628,10 @@ export function KnowledgeView() {
         ref={(el) => {
           sectionRefs.current.sila = el;
         }}
-        className="scroll-mt-40 border-t border-[#161616]/10 py-20 sm:py-28 px-6"
+        className="scroll-mt-44 border-t-2 border-[#161616]/10 py-28 sm:py-36 px-6 sm:px-10"
       >
         <div className="max-w-5xl mx-auto space-y-14">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
-              Bab 03 · Anatomi Lima Sila
-            </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.1] text-[#161616] text-balance">
               Lima sila yang bekerja sebagai satu sistem nilai utuh.
             </h2>
@@ -728,9 +719,6 @@ export function KnowledgeView() {
             {/* Dynamic Sila Spotlight Panel */}
             <div className="md:col-span-7 space-y-6 min-w-0" aria-live="polite">
               <div className="space-y-3">
-                <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
-                  Sila {currentSila.num} dari V · Ketuk simpul untuk berpindah
-                </p>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-[1.15] text-[#161616] text-balance">
                   {currentSila.title}
                 </h3>
@@ -744,7 +732,7 @@ export function KnowledgeView() {
                   <span className="text-xs tracking-normal text-[#166534] font-semibold block">
                     Contoh Penerapan
                   </span>
-                  <p className="text-xs text-[#161616] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#161616] leading-relaxed">
                     {currentSila.example}
                   </p>
                 </div>
@@ -752,7 +740,7 @@ export function KnowledgeView() {
                   <span className="text-xs tracking-normal text-[#B91C1C] font-semibold block">
                     Hindari Salah Tafsir
                   </span>
-                  <p className="text-xs text-[#57534E] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
                     {currentSila.misread}
                   </p>
                 </div>
@@ -809,13 +797,10 @@ export function KnowledgeView() {
         ref={(el) => {
           sectionRefs.current.implementasi = el;
         }}
-        className="scroll-mt-40 bg-[#F2EFE9]/65 border-t border-[#161616]/10 py-20 sm:py-28 px-6"
+        className="scroll-mt-44 bg-[#F2EFE9]/75 border-t-2 border-[#161616]/10 py-28 sm:py-36 px-6 sm:px-10"
       >
         <div className="max-w-5xl mx-auto space-y-16">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs tracking-normal text-[#166534] font-semibold">
-              Bab 04 · Dari Teori ke Aksi Nyata
-            </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.1] text-[#161616] text-balance">
               Penerapan Pancasila dalam ruang hidup sehari-hari.
             </h2>
@@ -826,9 +811,6 @@ export function KnowledgeView() {
 
           {/* 3 Action Bridges directly into the platform's simulations */}
           <div className="space-y-4 pt-2">
-            <p className="text-xs tracking-normal text-[#57534E] font-medium">
-              Uji Pemahamanmu di Dunia Nyata
-            </p>
             <div className="divide-y divide-[#161616]/[0.12] border-y border-[#161616]/[0.12]">
               {IMPLEMENTATION_BRIDGES.map((item) => (
                 <div
@@ -848,7 +830,7 @@ export function KnowledgeView() {
                     <h3 className="font-display text-xl font-bold tracking-tight text-[#161616]">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-[#57534E] leading-relaxed text-pretty">
+                    <p className="text-base text-[#57534E] leading-relaxed text-pretty">
                       {item.desc}
                     </p>
                   </div>
@@ -874,13 +856,10 @@ export function KnowledgeView() {
           {/* Closing Visual Module Callout */}
           <div className="p-7 sm:p-10 rounded-lg bg-[#FFFFFF] border border-[#161616]/12 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <p className="text-xs tracking-normal text-[#B91C1C] font-semibold">
-                Ingin Menggali Lebih Jauh?
-              </p>
               <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#161616]">
                 Jelajahi 7 Modul Visual Berinfografis
               </h3>
-              <p className="text-sm text-[#57534E] leading-relaxed text-pretty">
+              <p className="text-base text-[#57534E] leading-relaxed text-pretty">
                 Lengkap dengan peta konsep, perbandingan dua sudut pandang, contoh nyata, kuis singkat, dan Mitra Sokratik, dirancang ringkas tanpa dinding teks.
               </p>
             </div>
@@ -973,7 +952,7 @@ export function KnowledgeView() {
                       <p className="font-display font-bold text-lg sm:text-xl text-[#161616] group-hover:text-[#B91C1C] transition-colors">
                         {mod.title}
                       </p>
-                      <p className="text-xs text-[#57534E] leading-relaxed line-clamp-2">
+                      <p className="text-sm sm:text-base text-[#57534E] leading-relaxed line-clamp-2">
                         {mod.keyTakeaways[0]}
                       </p>
                     </div>
