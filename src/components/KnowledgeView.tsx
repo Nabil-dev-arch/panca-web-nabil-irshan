@@ -446,7 +446,7 @@ export function KnowledgeView() {
           </div>
 
           {/* Beat 4: Value Pyramid + Open vs Closed Matrix */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="pt-16 sm:pt-24 mt-16 sm:mt-24 border-t border-[#161616]/12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-6">
               <ValuePyramidSvg />
             </div>

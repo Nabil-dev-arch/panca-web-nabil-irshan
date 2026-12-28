@@ -293,15 +293,6 @@ const EXPERIENCE_SPACES: SpaceShowcaseItem[] = [
   },
 ];
 
-const FOOTER_LINKS: { label: string; section: PlatformSection }[] = [
-  { label: 'Pengetahuan', section: 'knowledge' },
-  { label: 'Dilema', section: 'simulator' },
-  { label: 'Pengadilan', section: 'court' },
-  { label: 'Arena', section: 'arena' },
-  { label: 'Jejak', section: 'journey' },
-  { label: 'Arsip', section: 'archive' },
-];
-
 /**
  * THE AWAKENING, Original Swiss-Nusantara editorial exhibition architecture:
  * 1) Asymmetric Hero with CSS 3D Garuda relief & masked headline typography
@@ -342,7 +333,7 @@ export function AwakeningView({
   const activeTension = TENSION_CASES[activeTensionIdx];
   const activeSpace = EXPERIENCE_SPACES[activeSpaceIdx];
   const activeOutcome = activeTension.outcomes[stance];
-  const beamAngle = stance === 'left' ? -10 : stance === 'right' ? 10 : 0;
+  const fulcrumPercent = stance === 'left' ? 16.66 : stance === 'right' ? 83.33 : 50;
 
   return (
     <div className="relative bg-[#F9F8F5] text-[#161616]">
@@ -499,24 +490,36 @@ export function AwakeningView({
       </section>
 
       {/* ================================================================= */}
-      {/* BAND 2 · TIMBANGAN NILAI MINIMALIS (Diagram + 1 Kalimat Utama) */}
+      {/* BAND 2 · BENTURAN NILAI (Editorial Broadsheet Studio)             */}
       {/* ================================================================= */}
       <section
         id="world-tension"
-        className="scroll-mt-20 bg-[#141414] text-[#F9F8F5] py-20 sm:py-28 px-6 sm:px-10 lg:px-14"
+        className="scroll-mt-20 bg-[#121211] text-[#F9F8F5] py-20 sm:py-28 px-6 sm:px-10 lg:px-14"
       >
-        <div className="max-w-[960px] mx-auto space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <h2 className="font-display font-extrabold tracking-[-0.035em] leading-[1.06]">
-              Dua hal baik.
-              <br />
-              <span className="text-[#E5C17B]">Satu pilihan.</span>
-            </h2>
+        <div className="max-w-[1180px] mx-auto space-y-12">
+          {/* Header & Underline Case Tabs */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-[#F9F8F5]/14">
+            <div className="space-y-3">
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.06]">
+                Dua hal baik.
+                <br />
+                <span className="text-[#D4AF6A]">Satu pilihan.</span>
+              </h2>
+            </div>
 
-            {/* Minimal case switcher pills */}
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Pilih kasus">
+            <div
+              className="flex flex-wrap gap-x-7 gap-y-3"
+              role="tablist"
+              aria-label="Pilih studi kasus"
+            >
               {TENSION_CASES.map((item, idx) => {
                 const selected = idx === activeTensionIdx;
+                const shortLabel =
+                  item.id === 'loyalty'
+                    ? 'Sahabat & Dana'
+                    : item.id === 'majority'
+                      ? 'Mayoritas & Hak'
+                      : 'Proyek & Nelayan';
                 return (
                   <button
                     key={item.id}
@@ -527,176 +530,173 @@ export function AwakeningView({
                       setActiveTensionIdx(idx);
                       setStance('balanced');
                     }}
-                    className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors ${
+                    className={`pb-2.5 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
                       selected
-                        ? 'bg-[#F9F8F5] text-[#141414]'
-                        : 'bg-[#F9F8F5]/10 text-[#F9F8F5]/70 hover:text-[#F9F8F5]'
+                        ? 'border-[#D4AF6A] text-[#F9F8F5]'
+                        : 'border-transparent text-[#F9F8F5]/50 hover:text-[#F9F8F5]/85'
                     }`}
                   >
-                    {item.num}
+                    <span className="tabular-nums mr-1.5 text-[#D4AF6A]/90">{item.num}</span>
+                    {shortLabel}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <p className="text-lg sm:text-2xl font-semibold text-[#F9F8F5]/80 max-w-2xl leading-snug">
-            {activeTension.title}
-          </p>
+          {/* Story / Situation Context */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-4 space-y-2">
+              <p className="text-xs font-semibold text-[#D4AF6A] tracking-wide">
+                {activeTension.pairLabel}
+              </p>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-[#F9F8F5]">
+                {activeTension.title}
+              </h3>
+            </div>
 
-          {/* Clean Minimal Tilting SVG Balance Scale Diagram */}
-          <div className="rounded-2xl border border-[#F9F8F5]/12 bg-[#F9F8F5]/[0.03] px-4 sm:px-8 pt-6 pb-7 space-y-6">
-            <svg
-              viewBox="0 0 600 165"
-              className="w-full h-auto overflow-visible select-none"
-              role="img"
-              aria-label={`Timbangan antara ${activeTension.leftPole} dan ${activeTension.rightPole}`}
+            <div className="lg:col-span-8 border-l-2 border-[#D4AF6A] pl-5 sm:pl-7">
+              <p className="font-serif text-xl sm:text-[1.6rem] leading-[1.48] text-[#F9F8F5]/92 max-w-2xl">
+                {activeTension.prompt}
+              </p>
+            </div>
+          </div>
+
+          {/* Architectural 3-Column Choice Strip + Minimal Tension Track */}
+          <div className="space-y-0">
+            <div
+              className="grid grid-cols-1 md:grid-cols-3 border-y border-[#F9F8F5]/16 divide-y md:divide-y-0 md:divide-x divide-[#F9F8F5]/16"
+              role="group"
+              aria-label="Pilih sikap terhadap kasus ini"
             >
-              <line x1="210" y1="150" x2="390" y2="150" stroke="#F9F8F5" strokeOpacity="0.22" strokeWidth="2" />
-              <path
-                d="M286 150 L300 106 L314 150 Z"
-                fill={stance === 'balanced' ? '#E5C17B' : '#F9F8F5'}
-                fillOpacity={stance === 'balanced' ? '0.95' : '0.3'}
-                style={{ transition: 'fill 300ms ease, fill-opacity 300ms ease' }}
-              />
-              <g
-                transform={`rotate(${beamAngle} 300 102)`}
-                style={{ transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)' }}
-              >
-                <line
-                  x1="100"
-                  y1="102"
-                  x2="500"
-                  y2="102"
-                  stroke={stance === 'balanced' ? '#E5C17B' : '#F87171'}
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  style={{ transition: 'stroke 300ms ease' }}
-                />
-
-                {/* Left pan */}
-                <g
-                  transform={`rotate(${-beamAngle} 100 102)`}
-                  onClick={() => setStance('left')}
-                  className="cursor-pointer"
-                  style={{ transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)' }}
-                >
-                  <line x1="100" y1="102" x2="100" y2="76" stroke="#F9F8F5" strokeOpacity="0.4" strokeWidth="1.5" />
-                  <rect
-                    x="14"
-                    y="24"
-                    width="172"
-                    height="52"
-                    rx="14"
-                    fill={stance === 'left' ? '#B91C1C' : '#232326'}
-                    stroke={stance === 'left' ? '#F87171' : '#E5C17B'}
-                    strokeOpacity={stance === 'left' ? '1' : '0.35'}
-                    strokeWidth="2"
-                  />
-                  <foreignObject x="22" y="28" width="156" height="44">
-                    <div className="w-full h-full flex items-center justify-center text-center text-xs sm:text-sm font-bold leading-tight text-[#F9F8F5]">
-                      {activeTension.leftPole}
-                    </div>
-                  </foreignObject>
-                </g>
-
-                {/* Right pan */}
-                <g
-                  transform={`rotate(${-beamAngle} 500 102)`}
-                  onClick={() => setStance('right')}
-                  className="cursor-pointer"
-                  style={{ transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)' }}
-                >
-                  <line x1="500" y1="102" x2="500" y2="76" stroke="#F9F8F5" strokeOpacity="0.4" strokeWidth="1.5" />
-                  <rect
-                    x="414"
-                    y="24"
-                    width="172"
-                    height="52"
-                    rx="14"
-                    fill={stance === 'right' ? '#B91C1C' : '#232326'}
-                    stroke={stance === 'right' ? '#F87171' : '#E5C17B'}
-                    strokeOpacity={stance === 'right' ? '1' : '0.35'}
-                    strokeWidth="2"
-                  />
-                  <foreignObject x="422" y="28" width="156" height="44">
-                    <div className="w-full h-full flex items-center justify-center text-center text-xs sm:text-sm font-bold leading-tight text-[#F9F8F5]">
-                      {activeTension.rightPole}
-                    </div>
-                  </foreignObject>
-                </g>
-              </g>
-
-              <g onClick={() => setStance('balanced')} className="cursor-pointer">
-                <circle
-                  cx="300"
-                  cy="102"
-                  r="10"
-                  fill={stance === 'balanced' ? '#E5C17B' : '#141414'}
-                  stroke="#E5C17B"
-                  strokeWidth="2.5"
-                />
-              </g>
-            </svg>
-
-            {/* Minimal 3-pill toggle */}
-            <div className="grid grid-cols-3 gap-2 max-w-md mx-auto p-1.5 rounded-full bg-[#F9F8F5]/[0.07]">
               {(
                 [
-                  { key: 'left', label: 'Kiri' },
-                  { key: 'balanced', label: 'Seimbang' },
-                  { key: 'right', label: 'Kanan' },
+                  {
+                    key: 'left' as const,
+                    tag: activeTension.leftSila,
+                    label: activeTension.leftPole,
+                    hint: 'Condong ke kiri',
+                  },
+                  {
+                    key: 'balanced' as const,
+                    tag: 'Keseimbangan Nilai',
+                    label: 'Cari Titik Tengah',
+                    hint: 'Seimbang',
+                  },
+                  {
+                    key: 'right' as const,
+                    tag: activeTension.rightSila,
+                    label: activeTension.rightPole,
+                    hint: 'Condong ke kanan',
+                  },
                 ] as const
               ).map((opt) => {
                 const active = stance === opt.key;
+                const isCenter = opt.key === 'balanced';
                 return (
                   <button
                     key={opt.key}
                     type="button"
                     aria-pressed={active}
                     onClick={() => setStance(opt.key)}
-                    className={`py-2.5 px-3 rounded-full text-sm font-extrabold transition-colors ${
+                    className={`relative text-left px-5 sm:px-7 py-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D4AF6A] ${
                       active
-                        ? opt.key === 'balanced'
-                          ? 'bg-[#E5C17B] text-[#141414]'
-                          : 'bg-[#B91C1C] text-white'
-                        : 'text-[#F9F8F5]/65 hover:text-[#F9F8F5]'
+                        ? isCenter
+                          ? 'bg-[#D4AF6A]/[0.11]'
+                          : 'bg-[#B91C1C]/[0.16]'
+                        : 'bg-transparent hover:bg-[#F9F8F5]/[0.04]'
                     }`}
                   >
-                    {opt.label}
+                    <span
+                      className={`block h-[3px] w-10 mb-4 transition-colors ${
+                        active
+                          ? isCenter
+                            ? 'bg-[#D4AF6A]'
+                            : 'bg-[#EF4444]'
+                          : 'bg-[#F9F8F5]/20'
+                      }`}
+                    />
+                    <span className="block text-xs font-medium text-[#F9F8F5]/55 mb-1.5">
+                      {opt.tag}
+                    </span>
+                    <span className="block font-display text-lg sm:text-xl font-bold leading-snug text-[#F9F8F5]">
+                      {opt.label}
+                    </span>
                   </button>
                 );
               })}
             </div>
+
+            {/* Minimal Precision Tension Track */}
+            <div className="relative h-6 flex items-center" aria-hidden="true">
+              <div className="w-full h-px bg-[#F9F8F5]/20" />
+              <div
+                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex items-center justify-center transition-[left] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{ left: `${fulcrumPercent}%` }}
+              >
+                <span
+                  className={`w-3.5 h-3.5 rotate-45 border-2 transition-colors duration-300 ${
+                    stance === 'balanced'
+                      ? 'bg-[#D4AF6A] border-[#D4AF6A]'
+                      : 'bg-[#B91C1C] border-[#FCA5A5]'
+                  }`}
+                />
+              </div>
+            </div>
           </div>
 
-          {/* One big punchy verdict + 1 short subline */}
-          <div className="space-y-3" aria-live="polite">
-            <p
-              className={`font-display text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.12] ${
-                stance === 'balanced' ? 'text-[#E5C17B]' : 'text-[#FCA5A5]'
-              }`}
-            >
-              {activeOutcome.headline}
-            </p>
-            <p className="text-base sm:text-xl text-[#F9F8F5]/80 max-w-2xl leading-relaxed">
-              {stance === 'balanced' ? activeTension.synthesis : activeOutcome.riskText}
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              navigateTo(activeTension.targetSection, activeTension.targetItemId)
-            }
-            className="group inline-flex items-center gap-2.5 pb-1 border-b-2 border-[#E5C17B]/70 hover:border-[#E5C17B] text-base font-bold text-[#E5C17B] transition-colors"
+          {/* Grounded Verdict & Trade-off Breakdown */}
+          <div
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-2 items-start"
+            aria-live="polite"
           >
-            <span>{activeTension.ctaLabel}</span>
-            <ArrowRight
-              className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
-          </button>
+            <div className="lg:col-span-6 space-y-4">
+              <p
+                className={`font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] leading-[1.15] ${
+                  stance === 'balanced' ? 'text-[#D4AF6A]' : 'text-[#FCA5A5]'
+                }`}
+              >
+                {activeOutcome.headline}
+              </p>
+              <p className="text-base text-[#F9F8F5]/78 leading-relaxed max-w-xl">
+                {stance === 'balanced' ? activeTension.synthesis : activeOutcome.riskText}
+              </p>
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigateTo(activeTension.targetSection, activeTension.targetItemId)
+                  }
+                  className="group inline-flex items-center gap-2.5 pb-1 border-b border-[#D4AF6A] text-sm sm:text-base font-bold text-[#D4AF6A] hover:text-[#F9F8F5] hover:border-[#F9F8F5] transition-colors"
+                >
+                  <span>{activeTension.ctaLabel}</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 border-t lg:border-t-0 lg:border-l border-[#F9F8F5]/14 pt-6 lg:pt-0 lg:pl-8">
+              <div className="space-y-2">
+                <p className="text-xs font-bold text-[#D4AF6A] tracking-wide">
+                  Yang Terjaga
+                </p>
+                <p className="text-sm sm:text-[15px] text-[#F9F8F5]/82 leading-relaxed">
+                  {activeOutcome.protectedText}
+                </p>
+              </div>
+              <div className="space-y-2">
+                <p className="text-xs font-bold text-[#FCA5A5] tracking-wide">
+                  Yang Dipertaruhkan
+                </p>
+                <p className="text-sm sm:text-[15px] text-[#F9F8F5]/82 leading-relaxed">
+                  {activeOutcome.riskText}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1094,34 +1094,6 @@ export function AwakeningView({
         </div>
       </section>
 
-      {/* ================================================================= */}
-      {/* FOOTER · PENUTUP EDITORIAL                                        */}
-      {/* ================================================================= */}
-      <footer className="border-t border-[#161616]/12 bg-[#F9F8F5] py-14 px-6 sm:px-10 lg:px-14">
-        <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div className="space-y-2 max-w-md">
-            <p className="font-serif italic text-2xl sm:text-3xl text-[#161616] leading-snug text-pretty">
-              “Saya kira saya memahami Pancasila, ternyata saya belum pernah mengujinya.”
-            </p>
-            <p className="font-sans text-xs text-[#57534E]">
-              Platform pembelajaran filsafat, simulasi moral, dan peradilan konstitusi warga.
-            </p>
-          </div>
-
-          <nav aria-label="Tautan cepat platform" className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
-            {FOOTER_LINKS.map((link) => (
-              <button
-                key={link.section}
-                type="button"
-                onClick={() => navigateTo(link.section)}
-                className="font-sans text-xs font-medium text-[#57534E] hover:text-[#B91C1C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B91C1C] rounded-sm"
-              >
-                {link.label}
-              </button>
-            ))}
-          </nav>
-        </div>
-      </footer>
     </div>
   );
 }
