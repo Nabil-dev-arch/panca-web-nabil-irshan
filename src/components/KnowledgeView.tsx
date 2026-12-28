@@ -445,14 +445,10 @@ export function KnowledgeView() {
             ))}
           </div>
 
-          {/* Beat 4: Value Pyramid + Open vs Closed Matrix */}
-          <div className="pt-16 sm:pt-24 mt-16 sm:mt-24 border-t border-[#161616]/12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div className="lg:col-span-6">
-              <ValuePyramidSvg />
-            </div>
-            <div className="lg:col-span-6">
-              <IdeologyContrastTable />
-            </div>
+          {/* Beat 4: Value Pyramid + Open vs Closed Matrix (Full-width clean stack) */}
+          <div className="pt-16 sm:pt-24 mt-16 sm:mt-24 border-t border-[#161616]/12 space-y-16 sm:space-y-20">
+            <ValuePyramidSvg />
+            <IdeologyContrastTable />
           </div>
 
           {/* Narrative Bridge to Chapter 02 */}

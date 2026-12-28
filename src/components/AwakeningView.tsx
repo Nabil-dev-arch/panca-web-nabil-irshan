@@ -333,7 +333,6 @@ export function AwakeningView({
   const activeTension = TENSION_CASES[activeTensionIdx];
   const activeSpace = EXPERIENCE_SPACES[activeSpaceIdx];
   const activeOutcome = activeTension.outcomes[stance];
-  const fulcrumPercent = stance === 'left' ? 16.66 : stance === 'right' ? 83.33 : 50;
 
   return (
     <div className="relative bg-[#F9F8F5] text-[#161616]">
@@ -490,36 +489,24 @@ export function AwakeningView({
       </section>
 
       {/* ================================================================= */}
-      {/* BAND 2 · BENTURAN NILAI (Editorial Broadsheet Studio)             */}
+      {/* BAND 2 · DUA HAL BAIK, SATU PILIHAN (2-Color Minimal Layout)      */}
       {/* ================================================================= */}
       <section
         id="world-tension"
-        className="scroll-mt-20 bg-[#121211] text-[#F9F8F5] py-20 sm:py-28 px-6 sm:px-10 lg:px-14"
+        className="scroll-mt-20 bg-[#141414] text-[#F9F8F5] py-20 sm:py-28 px-6 sm:px-10 lg:px-14"
       >
-        <div className="max-w-[1180px] mx-auto space-y-12">
-          {/* Header & Underline Case Tabs */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-[#F9F8F5]/14">
-            <div className="space-y-3">
-              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.06]">
-                Dua hal baik.
-                <br />
-                <span className="text-[#D4AF6A]">Satu pilihan.</span>
-              </h2>
-            </div>
+        <div className="max-w-[920px] mx-auto space-y-10">
+          {/* Header + Case Switcher */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.06]">
+              Dua hal baik.
+              <br />
+              <span className="text-[#E5C17B]">Satu pilihan.</span>
+            </h2>
 
-            <div
-              className="flex flex-wrap gap-x-7 gap-y-3"
-              role="tablist"
-              aria-label="Pilih studi kasus"
-            >
+            <div className="flex items-center gap-6" role="tablist" aria-label="Pilih kasus">
               {TENSION_CASES.map((item, idx) => {
                 const selected = idx === activeTensionIdx;
-                const shortLabel =
-                  item.id === 'loyalty'
-                    ? 'Sahabat & Dana'
-                    : item.id === 'majority'
-                      ? 'Mayoritas & Hak'
-                      : 'Proyek & Nelayan';
                 return (
                   <button
                     key={item.id}
@@ -530,171 +517,83 @@ export function AwakeningView({
                       setActiveTensionIdx(idx);
                       setStance('balanced');
                     }}
-                    className={`pb-2.5 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
+                    className={`pb-2 text-sm font-bold tabular-nums border-b-2 transition-colors ${
                       selected
-                        ? 'border-[#D4AF6A] text-[#F9F8F5]'
-                        : 'border-transparent text-[#F9F8F5]/50 hover:text-[#F9F8F5]/85'
+                        ? 'border-[#E5C17B] text-[#E5C17B]'
+                        : 'border-transparent text-[#F9F8F5]/50 hover:text-[#F9F8F5]'
                     }`}
                   >
-                    <span className="tabular-nums mr-1.5 text-[#D4AF6A]/90">{item.num}</span>
-                    {shortLabel}
+                    {item.num}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Story / Situation Context */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-4 space-y-2">
-              <p className="text-xs font-semibold text-[#D4AF6A] tracking-wide">
-                {activeTension.pairLabel}
-              </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] leading-tight text-[#F9F8F5]">
-                {activeTension.title}
-              </h3>
-            </div>
-
-            <div className="lg:col-span-8 border-l-2 border-[#D4AF6A] pl-5 sm:pl-7">
-              <p className="font-serif text-xl sm:text-[1.6rem] leading-[1.48] text-[#F9F8F5]/92 max-w-2xl">
-                {activeTension.prompt}
-              </p>
-            </div>
+          {/* Story Context */}
+          <div className="space-y-2.5 border-t border-[#F9F8F5]/14 pt-8">
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#F9F8F5]">
+              {activeTension.title}
+            </h3>
+            <p className="text-base sm:text-xl text-[#F9F8F5]/80 leading-relaxed max-w-2xl">
+              {activeTension.prompt}
+            </p>
           </div>
 
-          {/* Architectural 3-Column Choice Strip + Minimal Tension Track */}
-          <div className="space-y-0">
-            <div
-              className="grid grid-cols-1 md:grid-cols-3 border-y border-[#F9F8F5]/16 divide-y md:divide-y-0 md:divide-x divide-[#F9F8F5]/16"
-              role="group"
-              aria-label="Pilih sikap terhadap kasus ini"
-            >
-              {(
-                [
-                  {
-                    key: 'left' as const,
-                    tag: activeTension.leftSila,
-                    label: activeTension.leftPole,
-                    hint: 'Condong ke kiri',
-                  },
-                  {
-                    key: 'balanced' as const,
-                    tag: 'Keseimbangan Nilai',
-                    label: 'Cari Titik Tengah',
-                    hint: 'Seimbang',
-                  },
-                  {
-                    key: 'right' as const,
-                    tag: activeTension.rightSila,
-                    label: activeTension.rightPole,
-                    hint: 'Condong ke kanan',
-                  },
-                ] as const
-              ).map((opt) => {
-                const active = stance === opt.key;
-                const isCenter = opt.key === 'balanced';
-                return (
-                  <button
-                    key={opt.key}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setStance(opt.key)}
-                    className={`relative text-left px-5 sm:px-7 py-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D4AF6A] ${
-                      active
-                        ? isCenter
-                          ? 'bg-[#D4AF6A]/[0.11]'
-                          : 'bg-[#B91C1C]/[0.16]'
-                        : 'bg-transparent hover:bg-[#F9F8F5]/[0.04]'
-                    }`}
-                  >
-                    <span
-                      className={`block h-[3px] w-10 mb-4 transition-colors ${
-                        active
-                          ? isCenter
-                            ? 'bg-[#D4AF6A]'
-                            : 'bg-[#EF4444]'
-                          : 'bg-[#F9F8F5]/20'
-                      }`}
-                    />
-                    <span className="block text-xs font-medium text-[#F9F8F5]/55 mb-1.5">
-                      {opt.tag}
-                    </span>
-                    <span className="block font-display text-lg sm:text-xl font-bold leading-snug text-[#F9F8F5]">
-                      {opt.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Minimal Precision Tension Track */}
-            <div className="relative h-6 flex items-center" aria-hidden="true">
-              <div className="w-full h-px bg-[#F9F8F5]/20" />
-              <div
-                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex items-center justify-center transition-[left] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                style={{ left: `${fulcrumPercent}%` }}
-              >
-                <span
-                  className={`w-3.5 h-3.5 rotate-45 border-2 transition-colors duration-300 ${
-                    stance === 'balanced'
-                      ? 'bg-[#D4AF6A] border-[#D4AF6A]'
-                      : 'bg-[#B91C1C] border-[#FCA5A5]'
-                  }`}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Grounded Verdict & Trade-off Breakdown */}
+          {/* Clean 3-Button Choice Row (Strictly 2 Colors) */}
           <div
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-2 items-start"
-            aria-live="polite"
+            className="grid grid-cols-1 md:grid-cols-3 gap-3"
+            role="group"
+            aria-label="Pilih sikap"
           >
-            <div className="lg:col-span-6 space-y-4">
-              <p
-                className={`font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] leading-[1.15] ${
-                  stance === 'balanced' ? 'text-[#D4AF6A]' : 'text-[#FCA5A5]'
-                }`}
-              >
-                {activeOutcome.headline}
-              </p>
-              <p className="text-base text-[#F9F8F5]/78 leading-relaxed max-w-xl">
-                {stance === 'balanced' ? activeTension.synthesis : activeOutcome.riskText}
-              </p>
-              <div className="pt-2">
+            {(
+              [
+                { key: 'left' as const, label: activeTension.leftPole },
+                { key: 'balanced' as const, label: 'Cari Titik Tengah' },
+                { key: 'right' as const, label: activeTension.rightPole },
+              ] as const
+            ).map((opt) => {
+              const active = stance === opt.key;
+              return (
                 <button
+                  key={opt.key}
                   type="button"
-                  onClick={() =>
-                    navigateTo(activeTension.targetSection, activeTension.targetItemId)
-                  }
-                  className="group inline-flex items-center gap-2.5 pb-1 border-b border-[#D4AF6A] text-sm sm:text-base font-bold text-[#D4AF6A] hover:text-[#F9F8F5] hover:border-[#F9F8F5] transition-colors"
+                  aria-pressed={active}
+                  onClick={() => setStance(opt.key)}
+                  className={`rounded-xl px-5 py-4 text-left text-sm sm:text-base font-bold transition-colors ${
+                    active
+                      ? 'bg-[#E5C17B] text-[#141414]'
+                      : 'border border-[#F9F8F5]/20 text-[#F9F8F5]/85 hover:border-[#E5C17B]/60'
+                  }`}
                 >
-                  <span>{activeTension.ctaLabel}</span>
-                  <ArrowRight
-                    className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
+                  {opt.label}
                 </button>
-              </div>
-            </div>
+              );
+            })}
+          </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 border-t lg:border-t-0 lg:border-l border-[#F9F8F5]/14 pt-6 lg:pt-0 lg:pl-8">
-              <div className="space-y-2">
-                <p className="text-xs font-bold text-[#D4AF6A] tracking-wide">
-                  Yang Terjaga
-                </p>
-                <p className="text-sm sm:text-[15px] text-[#F9F8F5]/82 leading-relaxed">
-                  {activeOutcome.protectedText}
-                </p>
-              </div>
-              <div className="space-y-2">
-                <p className="text-xs font-bold text-[#FCA5A5] tracking-wide">
-                  Yang Dipertaruhkan
-                </p>
-                <p className="text-sm sm:text-[15px] text-[#F9F8F5]/82 leading-relaxed">
-                  {activeOutcome.riskText}
-                </p>
-              </div>
+          {/* Result */}
+          <div className="space-y-3 pt-2" aria-live="polite">
+            <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#E5C17B] leading-snug">
+              {activeOutcome.headline}
+            </p>
+            <p className="text-base text-[#F9F8F5]/80 leading-relaxed max-w-2xl">
+              {stance === 'balanced' ? activeTension.synthesis : activeOutcome.riskText}
+            </p>
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() =>
+                  navigateTo(activeTension.targetSection, activeTension.targetItemId)
+                }
+                className="group inline-flex items-center gap-2 pb-1 border-b border-[#E5C17B] text-sm sm:text-base font-bold text-[#E5C17B] hover:text-[#F9F8F5] hover:border-[#F9F8F5] transition-colors"
+              >
+                <span>{activeTension.ctaLabel}</span>
+                <ArrowRight
+                  className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </button>
             </div>
           </div>
         </div>

@@ -79,55 +79,60 @@ export function EtymologyDiagram() {
 export function ValuePyramidSvg() {
   const tiers = [
     {
-      level: '01 · Nilai Dasar',
-      title: 'Pembukaan UUD 1945',
-      desc: 'Tetap & universal, martabat, persatuan, musyawarah, keadilan.',
-      widthClass: 'w-full sm:w-[62%]',
-      accent: 'bg-[#B91C1C] text-[#FFFFFF]',
-      metaColor: 'text-[#FFFFFF]/80',
+      num: '01',
+      label: 'Nilai Dasar',
+      title: 'Prinsip Tetap di Pembukaan UUD 1945',
+      desc: 'Kelima nilai inti Pancasila yang tidak berubah: ketuhanan, kemanusiaan, persatuan, musyawarah, dan keadilan.',
+      stepClass: 'bg-[#B91C1C] text-[#FFFFFF]',
+      metaClass: 'text-[#FFFFFF]/80',
+      bodyClass: 'text-[#FFFFFF]/90',
     },
     {
-      level: '02 · Nilai Instrumental',
-      title: 'Pasal UUD, UU & Kebijakan Publik',
-      desc: 'Aturan hukum yang menerjemahkan nilai dasar mengikuti perkembangan zaman.',
-      widthClass: 'w-full sm:w-[82%]',
-      accent: 'bg-[#FFFFFF] text-[#161616] border border-[#161616]/15',
-      metaColor: 'text-[#8F6B24]',
+      num: '02',
+      label: 'Nilai Instrumental',
+      title: 'Aturan Hukum & Kebijakan',
+      desc: 'Pasal UUD, undang-undang, dan aturan pemerintah yang menerjemahkan nilai dasar agar relevan dengan zaman.',
+      stepClass: 'bg-[#FFFFFF] text-[#161616] border border-[#161616]/15',
+      metaClass: 'text-[#8F6B24]',
+      bodyClass: 'text-[#57534E]',
     },
     {
-      level: '03 · Nilai Praksis',
-      title: 'Tindakan Nyata Warga Sehari-hari',
-      desc: 'Toleransi, kejujuran, gotong royong, dan keberanian membela yang adil.',
-      widthClass: 'w-full',
-      accent: 'bg-[#F2EFE9] text-[#161616] border border-[#161616]/12',
-      metaColor: 'text-[#57534E]',
+      num: '03',
+      label: 'Nilai Praksis',
+      title: 'Tindakan Nyata Warga',
+      desc: 'Wujud nyata dalam keseharian: jujur, toleran, gotong royong, dan bersikap adil kepada sesama.',
+      stepClass: 'bg-[#F2EFE9] text-[#161616] border border-[#161616]/12',
+      metaClass: 'text-[#57534E]',
+      bodyClass: 'text-[#57534E]',
     },
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-baseline justify-between gap-4">
-        <p className="text-xs tracking-normal text-[#57534E] font-medium">
-          Infografis · Tiga Lapisan Nilai
+    <div className="space-y-6">
+      <div className="space-y-1.5">
+        <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#161616]">
+          Tiga Lapisan Nilai Pancasila
+        </h3>
+        <p className="text-sm sm:text-base text-[#57534E]">
+          Dari prinsip dasar yang tetap hingga kebiasaan warga sehari-hari.
         </p>
-        <span className="text-xs text-[#8F6B24] hidden sm:inline whitespace-nowrap">
-          Tetap & hidup
-        </span>
       </div>
 
-      <div className="flex flex-col items-center gap-3 py-2">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {tiers.map((tier) => (
           <div
-            key={tier.level}
-            className={`${tier.widthClass} rounded-lg px-5 py-4 text-center space-y-1 ${tier.accent}`}
+            key={tier.num}
+            className={`rounded-xl p-6 flex flex-col justify-between gap-4 ${tier.stepClass}`}
           >
-            <p className={`text-xs tracking-normal font-semibold tabular-nums ${tier.metaColor}`}>
-              {tier.level}
-            </p>
-            <p className="font-display text-lg sm:text-xl font-bold leading-snug">
-              {tier.title}
-            </p>
-            <p className={`text-xs leading-relaxed text-pretty ${tier.level.startsWith('01') ? 'text-[#FFFFFF]/90' : 'text-[#57534E]'}`}>
+            <div className="space-y-2.5">
+              <p className={`text-xs font-bold tabular-nums tracking-wide ${tier.metaClass}`}>
+                {tier.num} · {tier.label}
+              </p>
+              <p className="font-display text-lg sm:text-xl font-bold leading-snug">
+                {tier.title}
+              </p>
+            </div>
+            <p className={`text-sm leading-relaxed ${tier.bodyClass}`}>
               {tier.desc}
             </p>
           </div>
@@ -140,58 +145,59 @@ export function ValuePyramidSvg() {
 export function IdeologyContrastTable() {
   const rows = [
     {
-      aspect: 'Akar Nilai',
-      open: 'Ditempa dari budaya & realitas masyarakat sendiri.',
-      closed: 'Dipaksakan dari teori kelompok penguasa.',
+      aspect: 'Sumber Nilai',
+      open: 'Tumbuh dari budaya, sejarah, dan kesepakatan rakyat Indonesia sendiri.',
+      closed: 'Disusun dari teori satu kelompok, lalu dipaksakan ke seluruh warga.',
     },
     {
-      aspect: 'Ruang Tafsir',
-      open: 'Terbuka untuk dialog rasional & kritik warga.',
-      closed: 'Dimonopoli satu tafsir tunggal negara.',
+      aspect: 'Ruang Diskusi',
+      open: 'Boleh dibahas, dikritik, dan disesuaikan dengan tantangan zaman.',
+      closed: 'Hanya boleh ada satu tafsir resmi; perbedaan pendapat dibungkam.',
     },
     {
-      aspect: 'Bukti Sejarah',
-      open: 'TAP MPR XVIII/1998 mencabut P4 & mengembalikan nalar.',
-      closed: 'Bahaya indoktrinasi simbolik atas nama stabilitas.',
+      aspect: 'Contoh Nyata',
+      open: 'Pada 1998, TAP MPR XVIII mencabut tafsir tunggal P4 agar warga bebas berpikir.',
+      closed: 'Warga dipaksa menghafal slogan resmi tanpa ruang bertanya atau menguji.',
     },
   ];
 
   return (
-    <div className="space-y-4">
-      <p className="text-xs tracking-normal text-[#57534E] font-medium">
-        Perbandingan · Mengapa Pancasila Bersifat Terbuka?
-      </p>
+    <div className="space-y-6">
+      <div className="space-y-1.5">
+        <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#161616]">
+          Mengapa Pancasila Disebut Ideologi Terbuka?
+        </h3>
+        <p className="text-sm sm:text-base text-[#57534E]">
+          Perbandingan singkat antara ideologi yang tumbuh bersama warga dan yang dipaksakan dari atas.
+        </p>
+      </div>
 
-      <div className="border-y border-[#161616]/[0.12] divide-y divide-[#161616]/[0.1]">
-        {/* Header row */}
-        <div className="hidden sm:grid sm:grid-cols-12 gap-4 py-3 text-xs tracking-normal text-[#57534E] font-semibold">
+      <div className="border-y border-[#161616]/15 divide-y divide-[#161616]/10">
+        <div className="hidden md:grid md:grid-cols-12 gap-6 py-3.5 text-xs font-bold tracking-wide text-[#57534E]">
           <div className="col-span-3">Aspek</div>
-          <div className="col-span-5 text-[#166534]">Ideologi Terbuka (Pancasila)</div>
-          <div className="col-span-4 text-[#B91C1C]">Risiko Ideologi Tertutup</div>
+          <div className="col-span-5 text-[#161616]">Ideologi Terbuka (Pancasila)</div>
+          <div className="col-span-4 text-[#57534E]">Ideologi Tertutup</div>
         </div>
 
         {rows.map((row) => (
-          <div key={row.aspect} className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 py-4 text-sm">
-            <div className="sm:col-span-3 font-medium text-[#161616]">
+          <div
+            key={row.aspect}
+            className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 py-5 text-sm sm:text-[15px] leading-relaxed"
+          >
+            <div className="md:col-span-3 font-bold text-[#161616]">
               {row.aspect}
             </div>
-            <div className="sm:col-span-5 flex items-start gap-2 text-[#161616] text-pretty">
-              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#166534] shrink-0" aria-hidden="true" />
-              <span>
-                <span className="sm:hidden text-xs tracking-normal text-[#166534] font-semibold block">
-                  Ideologi Terbuka
-                </span>
-                {row.open}
+            <div className="md:col-span-5 text-[#161616]">
+              <span className="md:hidden block text-xs font-bold text-[#8F6B24] mb-1">
+                Ideologi Terbuka (Pancasila)
               </span>
+              {row.open}
             </div>
-            <div className="sm:col-span-4 flex items-start gap-2 text-[#57534E] text-pretty">
-              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#B91C1C]/70 shrink-0" aria-hidden="true" />
-              <span>
-                <span className="sm:hidden text-xs tracking-normal text-[#B91C1C] font-semibold block">
-                  Ideologi Tertutup
-                </span>
-                {row.closed}
+            <div className="md:col-span-4 text-[#57534E]">
+              <span className="md:hidden block text-xs font-bold text-[#57534E] mb-1">
+                Ideologi Tertutup
               </span>
+              {row.closed}
             </div>
           </div>
         ))}
