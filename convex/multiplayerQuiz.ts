@@ -287,15 +287,26 @@ export const getMyActiveRoom = query({
 
     if (memberships.length === 0) return null;
 
-    const latest = memberships.sort((a, b) => b.joinedAt - a.joinedAt)[0];
-    const room = await ctx.db.get(latest.roomId);
-    if (!room) return null;
+    const now = Date.now();
+    const sorted = [...memberships].sort((a, b) => b.joinedAt - a.joinedAt);
 
-    return {
-      code: room.code,
-      status: room.status,
-      endsAt: room.endsAt ?? null,
-    };
+    for (const m of sorted) {
+      if (m.finished) continue;
+      const room = await ctx.db.get(m.roomId);
+      if (!room) continue;
+      if (room.status === 'finished') continue;
+      const effectiveEndsAt =
+        room.endsAt ?? (room.startedAt ? room.startedAt + QUIZ_DURATION_MS : undefined);
+      if (effectiveEndsAt && now >= effectiveEndsAt) continue;
+
+      return {
+        code: room.code,
+        status: room.status,
+        endsAt: effectiveEndsAt ?? null,
+      };
+    }
+
+    return null;
   },
 });
 

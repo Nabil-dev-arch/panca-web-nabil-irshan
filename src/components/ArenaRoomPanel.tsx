@@ -40,15 +40,21 @@ export function ArenaRoomPanel() {
   const [showReview, setShowReview] = useState(true);
   const timeoutTriggeredRef = useRef<string | null>(null);
   const restoredIdxRef = useRef<string | null>(null);
+  const dismissedCodeRef = useRef<string>('');
 
   const myActiveRoom = useQuery(
     api.multiplayerQuiz.getMyActiveRoom,
     isAuthenticated && convexConfigured ? {} : 'skip'
   );
 
-  // Sinkronkan room aktif dari server kalau localStorage kosong (misal pindah perangkat/tab)
+  // Sinkronkan room aktif dari server kalau localStorage kosong & user belum sengaja keluar
   useEffect(() => {
-    if (!activeCode && myActiveRoom?.code && myActiveRoom.status !== 'finished') {
+    if (
+      !activeCode &&
+      myActiveRoom?.code &&
+      myActiveRoom.status !== 'finished' &&
+      myActiveRoom.code !== dismissedCodeRef.current
+    ) {
       setActiveCode(myActiveRoom.code);
       try {
         window.localStorage.setItem(ACTIVE_ROOM_STORAGE_KEY, myActiveRoom.code);
@@ -105,21 +111,28 @@ export function ArenaRoomPanel() {
     }
   }, [roomState, mePlayer, orderedQuestions, answerMap]);
 
-  // Timer real-time 10 menit mengacu ke endsAt dari server
+  // Fallback otomatis ke startedAt + 10 menit jika room dibuat sebelum fitur endsAt aktif
+  const effectiveEndsAt =
+    roomState?.room.endsAt ??
+    (roomState?.room.startedAt
+      ? roomState.room.startedAt + 10 * 60 * 1000
+      : undefined);
+
+  // Timer real-time 10 menit mengacu ke effectiveEndsAt
   useEffect(() => {
-    if (roomState?.room.status !== 'playing' || !roomState.room.endsAt) return undefined;
+    if (roomState?.room.status !== 'playing' || !effectiveEndsAt) return undefined;
     setTickNow(Date.now());
     const id = window.setInterval(() => {
       setTickNow(Date.now());
     }, 1000);
     return () => window.clearInterval(id);
-  }, [roomState?.room.status, roomState?.room.endsAt]);
+  }, [roomState?.room.status, effectiveEndsAt]);
 
-  const remainingMs = roomState?.room.endsAt
-    ? Math.max(0, roomState.room.endsAt - tickNow)
+  const remainingMs = effectiveEndsAt
+    ? Math.max(0, effectiveEndsAt - tickNow)
     : 10 * 60 * 1000;
   const isTimeExpired = Boolean(
-    roomState?.room.endsAt && (roomState.isTimeUp || remainingMs <= 0)
+    effectiveEndsAt && (roomState?.isTimeUp || remainingMs <= 0)
   );
 
   // Kunci otomatis di Convex ketika waktu 10 menit habis
@@ -132,10 +145,18 @@ export function ArenaRoomPanel() {
   }, [roomState, isTimeExpired, finalizeRoomTimeout]);
 
   const saveActiveCode = (code: string) => {
+    if (!code && activeCode) {
+      dismissedCodeRef.current = activeCode;
+    } else if (code) {
+      dismissedCodeRef.current = '';
+    }
     setActiveCode(code);
     restoredIdxRef.current = null;
     timeoutTriggeredRef.current = null;
     setCurrentIdx(0);
+    setErrorMsg('');
+    setBusy(false);
+    setCopied(false);
     try {
       if (code) {
         window.localStorage.setItem(ACTIVE_ROOM_STORAGE_KEY, code);
@@ -313,10 +334,27 @@ export function ArenaRoomPanel() {
     );
   }
 
-  if (!roomState) {
+  if (roomState === undefined) {
     return (
       <div className="rounded-2xl border border-[#161616]/12 bg-white p-8 text-center text-sm text-[#57534E]">
         Memuat ruang kuis...
+      </div>
+    );
+  }
+
+  if (roomState === null) {
+    return (
+      <div className="rounded-2xl border border-[#161616]/12 bg-white p-8 text-center space-y-4">
+        <p className="text-sm font-semibold text-[#161616]">
+          Room dengan kode <span className="font-bold">{activeCode}</span> sudah tidak tersedia.
+        </p>
+        <button
+          type="button"
+          onClick={() => saveActiveCode('')}
+          className="px-5 py-2.5 rounded-xl bg-[#161616] text-[#F9F8F5] text-xs font-bold hover:bg-[#B91C1C] transition-colors"
+        >
+          Kembali / Buat Room Baru
+        </button>
       </div>
     );
   }
