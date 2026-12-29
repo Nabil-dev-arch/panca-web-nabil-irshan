@@ -119,4 +119,36 @@ export default defineSchema({
     sources: v.array(v.string()),
     createdAt: v.number(),
   }).index('by_user_context', ['userId', 'contextType', 'contextId']),
+
+  quizRooms: defineTable({
+    code: v.string(),
+    hostUserId: v.id('users'),
+    hostName: v.string(),
+    status: v.union(
+      v.literal('waiting'),
+      v.literal('playing'),
+      v.literal('finished')
+    ),
+    questionIds: v.array(v.string()),
+    createdAt: v.number(),
+    startedAt: v.optional(v.number()),
+  })
+    .index('by_code', ['code'])
+    .index('by_status', ['status']),
+
+  quizRoomPlayers: defineTable({
+    roomId: v.id('quizRooms'),
+    userId: v.id('users'),
+    displayName: v.string(),
+    score: v.number(),
+    correctCount: v.number(),
+    totalQuestions: v.number(),
+    answeredCount: v.number(),
+    finished: v.boolean(),
+    durationMs: v.optional(v.number()),
+    joinedAt: v.number(),
+    finishedAt: v.optional(v.number()),
+  })
+    .index('by_room', ['roomId'])
+    .index('by_room_user', ['roomId', 'userId']),
 });

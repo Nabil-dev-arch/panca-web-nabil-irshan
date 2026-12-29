@@ -9,11 +9,13 @@ import {
   ListChecks,
   RotateCcw,
   SlidersHorizontal,
+  Users,
 } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
 import { ARENA_MCQ_QUESTIONS } from '../data/arenaMcqQuestions';
+import { ArenaRoomPanel } from './ArenaRoomPanel';
 
-type ArenaGameMode = 'mitos' | 'rangkai' | 'spektrum' | 'kuis';
+type ArenaGameMode = 'mitos' | 'rangkai' | 'spektrum' | 'kuis' | 'room';
 
 interface MythCard {
   id: string;
@@ -551,6 +553,7 @@ export function ArenaView() {
               { id: 'rangkai', label: '02 · Rangkai Pasal', icon: Link2 },
               { id: 'spektrum', label: '03 · Spektrum Nilai', icon: SlidersHorizontal },
               { id: 'kuis', label: '04 · Pilihan Ganda', icon: ListChecks },
+              { id: 'room', label: '05 · Room Kuis', icon: Users },
             ] as const
           ).map((item) => {
             const active = mode === item.id;
@@ -1263,6 +1266,19 @@ export function ArenaView() {
                   </div>
                 </div>
               )}
+            </motion.div>
+          )}
+
+          {mode === 'room' && (
+            <motion.div
+              key="mode-room"
+              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: reducedMotion ? 0 : 0.25 }}
+              className="max-w-5xl w-full mx-auto"
+            >
+              <ArenaRoomPanel />
             </motion.div>
           )}
         </AnimatePresence>
