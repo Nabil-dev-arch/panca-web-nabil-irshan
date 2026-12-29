@@ -132,6 +132,7 @@ export default defineSchema({
     questionIds: v.array(v.string()),
     createdAt: v.number(),
     startedAt: v.optional(v.number()),
+    endsAt: v.optional(v.number()),
   })
     .index('by_code', ['code'])
     .index('by_status', ['status']),
@@ -140,6 +141,16 @@ export default defineSchema({
     roomId: v.id('quizRooms'),
     userId: v.id('users'),
     displayName: v.string(),
+    questionOrder: v.optional(v.array(v.string())),
+    answers: v.optional(
+      v.array(
+        v.object({
+          questionId: v.string(),
+          chosenIndex: v.number(),
+          isCorrect: v.boolean(),
+        })
+      )
+    ),
     score: v.number(),
     correctCount: v.number(),
     totalQuestions: v.number(),
@@ -150,5 +161,6 @@ export default defineSchema({
     finishedAt: v.optional(v.number()),
   })
     .index('by_room', ['roomId'])
+    .index('by_user', ['userId'])
     .index('by_room_user', ['roomId', 'userId']),
 });
