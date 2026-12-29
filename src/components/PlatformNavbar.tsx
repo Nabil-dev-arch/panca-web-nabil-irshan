@@ -22,8 +22,8 @@ import {
 } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
 import { PlatformSection } from '../types/platform';
-import { isSoundEnabled, playClick, setSoundEnabled } from '../utils/soundFx';
-import { applyFontScale, applyTheme, FontScale, getSavedFontScale, getSavedTheme, ThemeMode } from '../utils/themeAndPrefs';
+import { isSoundEnabled, playClick, playToggle, setSoundEnabled } from '../utils/soundFx';
+import { ACCENT_PRESETS, applyAccent, applyFontScale, applyTheme, FontScale, getSavedAccent, getSavedFontScale, getSavedTheme, ThemeMode } from '../utils/themeAndPrefs';
 
 const XP_FORMATTER = new Intl.NumberFormat('id-ID');
 
@@ -113,19 +113,26 @@ export function PlatformNavbar() {
   const [theme, setTheme] = useState<ThemeMode>(() => getSavedTheme());
   const [soundOn, setSoundOn] = useState<boolean>(() => isSoundEnabled());
   const [fontScale, setFontScale] = useState<FontScale>(() => getSavedFontScale());
+  const [accentId, setAccentId] = useState<string>(() => getSavedAccent());
+
+  const changeAccent = (id: string) => {
+    setAccentId(id);
+    applyAccent(id);
+    playToggle();
+  };
 
   const toggleTheme = () => {
     const next: ThemeMode = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
     applyTheme(next);
-    playClick();
+    playToggle();
   };
 
   const toggleSound = () => {
     const next = !soundOn;
     setSoundOn(next);
     setSoundEnabled(next);
-    if (next) playClick();
+    if (next) playToggle();
   };
 
   const changeFontScale = (scale: FontScale) => {
@@ -360,6 +367,25 @@ export function PlatformNavbar() {
                   </div>
 
                   <div className="p-5 rounded-xl bg-white border border-[#161616]/12 space-y-3">
+                    <p className="text-xs font-medium text-[#161616]">Warna Tema Sekunder (7 Pilihan)</p>
+                    <div className="flex flex-wrap items-center gap-2 pb-3 mb-1 border-b border-[#161616]/10">
+                      {ACCENT_PRESETS.map((preset) => {
+                        const active = accentId === preset.id;
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            onClick={() => changeAccent(preset.id)}
+                            title={preset.label}
+                            aria-label={`Pilih warna tema ${preset.label}`}
+                            style={{ backgroundColor: preset.color }}
+                            className={`w-7 h-7 rounded-full transition-transform ${
+                              active ? 'ring-2 ring-offset-2 ring-[#161616] scale-110' : 'hover:scale-105 opacity-85 hover:opacity-100'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
                     <p className="text-xs font-medium text-[#161616]">Ukuran Teks Bacaan</p>
                     <div className="flex items-center gap-2">
                       {([

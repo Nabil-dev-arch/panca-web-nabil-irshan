@@ -4,7 +4,8 @@ import { AwakeningView } from './components/AwakeningView';
 import { FloatingSocraticWidget } from './components/FloatingSocraticWidget';
 import { PlatformNavbar } from './components/PlatformNavbar';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
-import { applyFontScale, applyTheme, getSavedFontScale, getSavedTheme } from './utils/themeAndPrefs';
+import { applyAccent, applyFontScale, applyTheme, getSavedAccent, getSavedFontScale, getSavedTheme } from './utils/themeAndPrefs';
+import { playClick } from './utils/soundFx';
 import { GarudaIntroOverlay } from './components/three/GarudaIntroOverlay';
 import { PlatformProvider, usePlatform } from './context/PlatformContext';
 
@@ -55,7 +56,18 @@ function PlatformWorkspace() {
 
   useEffect(() => {
     applyTheme(getSavedTheme());
+    applyAccent(getSavedAccent());
     applyFontScale(getSavedFontScale());
+
+    const onGlobalClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest('button, a')) {
+        playClick();
+      }
+    };
+    window.addEventListener('click', onGlobalClick, { passive: true });
+    return () => window.removeEventListener('click', onGlobalClick);
   }, []);
 
   useEffect(() => {

@@ -1,421 +1,372 @@
 import { useState } from 'react';
-import { Flame, RotateCcw, Sparkles, Wand2, Zap } from 'lucide-react';
+import { ArrowDown, ArrowUp, CheckCircle2, History, ListOrdered, RotateCcw, XCircle } from 'lucide-react';
 import { playClick, playCorrect, playSuccess, playWrong } from '../utils/soundFx';
 
-interface SilaReflexItem {
+interface HistoryEvent {
   id: string;
-  situation: string;
-  sila: 1 | 2 | 3 | 4 | 5;
-  reason: string;
+  label: string;
+  dateHint: string;
 }
 
-const SILA_META = [
-  { num: 1, label: 'Sila 1', short: 'Ketuhanan', color: 'border-amber-500/40 bg-amber-50 text-amber-900' },
-  { num: 2, label: 'Sila 2', short: 'Kemanusiaan', color: 'border-rose-500/40 bg-rose-50 text-rose-900' },
-  { num: 3, label: 'Sila 3', short: 'Persatuan', color: 'border-emerald-600/40 bg-emerald-50 text-emerald-900' },
-  { num: 4, label: 'Sila 4', short: 'Musyawarah', color: 'border-sky-600/40 bg-sky-50 text-sky-900' },
-  { num: 5, label: 'Sila 5', short: 'Keadilan', color: 'border-violet-600/40 bg-violet-50 text-violet-900' },
-] as const;
-
-const REFLEX_ITEMS: SilaReflexItem[] = [
-  {
-    id: 'rx1',
-    situation: 'Menunggu teman menyelesaikan ibadah sebelum mulai rapat kelompok.',
-    sila: 1,
-    reason: 'Menghormati waktu dan kebebasan beribadah teman adalah wujud nyata Sila 1.',
-  },
-  {
-    id: 'rx2',
-    situation: 'Tidak mengejek teman yang sedang kesulitan belajar, justru menawarkan bantuan.',
-    sila: 2,
-    reason: 'Memperlakukan sesama dengan empati dan menghargai martabatnya adalah inti Sila 2.',
-  },
-  {
-    id: 'rx3',
-    situation: 'Berhenti menyebarkan tangkapan layar yang memicu perpecahan antar suku di media sosial.',
-    sila: 3,
-    reason: 'Menjaga kerukunan di ruang digital memperkuat Persatuan Indonesia (Sila 3).',
-  },
-  {
-    id: 'rx4',
-    situation: 'Mendengarkan alasan semua anggota kelompok sebelum memutuskan jadwal presentasi.',
-    sila: 4,
-    reason: 'Mengambil keputusan lewat dialog dan pertimbangan bijak adalah semangat Sila 4.',
-  },
-  {
-    id: 'rx5',
-    situation: 'Membagi tugas proyek secara adil sesuai beban kerja, bukan berdasarkan siapa yang paling dekat dengan ketua.',
-    sila: 5,
-    reason: 'Kesetaraan hak dan kewajiban tanpa pilih kasih mencerminkan Keadilan Sosial (Sila 5).',
-  },
-  {
-    id: 'rx6',
-    situation: 'Menghargai pilihan teman yang berbeda keyakinan saat makan siang bersama.',
-    sila: 1,
-    reason: 'Toleransi sederhana dalam pergaulan sehari-hari menghidupkan nilai Ketuhanan yang ramah.',
-  },
-  {
-    id: 'rx7',
-    situation: 'Membela adik kelas yang sedang direndahkan karena latar belakang keluarganya.',
-    sila: 2,
-    reason: 'Menolak perundungan adalah sikap berani membela derajat kemanusiaan.',
-  },
-  {
-    id: 'rx8',
-    situation: 'Bangga memakai produk lokal buatan teman sendiri dan mengenalkannya ke orang lain.',
-    sila: 3,
-    reason: 'Mendukung karya anak bangsa mempererat solidaritas dan kebanggaan bersama.',
-  },
-  {
-    id: 'rx9',
-    situation: 'Menerima hasil kesepakatan kelas dengan lapang dada walau usulan pribadi tidak terpilih.',
-    sila: 4,
-    reason: 'Kedewasaan bermusyawarah terlihat saat kita menghormati hasil keputusan bersama.',
-  },
-  {
-    id: 'rx10',
-    situation: 'Menyalurkan sisa dana kas kegiatan untuk membantu anggota yang benar-benar membutuhkan.',
-    sila: 5,
-    reason: 'Mengutamakan kemanfaatan bersama dan kepedulian sosial adalah inti Sila 5.',
-  },
+const CORRECT_ORDER: HistoryEvent[] = [
+  { id: 'ev1', label: 'Sidang Pertama BPUPKI dibuka untuk merumuskan dasar negara', dateHint: '29 Mei 1945' },
+  { id: 'ev2', label: 'Ir. Soekarno memperkenalkan istilah "Pancasila" dalam pidatonya', dateHint: '1 Juni 1945' },
+  { id: 'ev3', label: 'Panitia Sembilan menyepakati naskah Piagam Jakarta', dateHint: '22 Juni 1945' },
+  { id: 'ev4', label: 'Proklamasi Kemerdekaan Indonesia dibacakan', dateHint: '17 Agustus 1945' },
+  { id: 'ev5', label: 'PPKI mengesahkan UUD 1945 beserta Pancasila yang sah', dateHint: '18 Agustus 1945' },
 ];
 
-interface CreativeLabCase {
+const INITIAL_SHUFFLED: HistoryEvent[] = [
+  CORRECT_ORDER[2],
+  CORRECT_ORDER[4],
+  CORRECT_ORDER[0],
+  CORRECT_ORDER[3],
+  CORRECT_ORDER[1],
+];
+
+interface SilaGuessItem {
   id: string;
-  title: string;
-  prompt: string;
-  archetypes: Record<string, { label: string; summary: string }>;
+  caseText: string;
+  correctSila: 1 | 2 | 3 | 4 | 5;
+  explain: string;
 }
 
-const CREATIVE_CASES: CreativeLabCase[] = [
+const SILA_LABELS: Record<number, string> = {
+  1: 'Sila 1 · Ketuhanan',
+  2: 'Sila 2 · Kemanusiaan',
+  3: 'Sila 3 · Persatuan',
+  4: 'Sila 4 · Musyawarah',
+  5: 'Sila 5 · Keadilan Sosial',
+};
+
+const SILA_QUESTIONS: SilaGuessItem[] = [
   {
-    id: 'lab-hoax',
-    title: 'Aturan Grup Chat Angkatan',
-    prompt: 'Pilih 2 nilai sila utama yang paling kamu jadikan fondasi aturan grup agar tidak rusuh, tidak toxic, dan tetap terbuka.',
-    archetypes: {
-      '1-2': {
-        label: 'Penjaga Etika & Nurani',
-        summary: 'Grup dibangun di atas saling menghormati keyakinan dan empati antaranggota.',
-      },
-      '2-3': {
-        label: 'Perajut Harmoni Digital',
-        summary: 'Fokus utamanya mencegah perundungan sekaligus menjaga keutuhan angkatan.',
-      },
-      '3-4': {
-        label: 'Arsitek Diskusi Sehat',
-        summary: 'Menggabungkan persatuan dengan ruang debat yang dewasa dan berbasis fakta.',
-      },
-      '4-5': {
-        label: 'Demokrat yang Adil',
-        summary: 'Semua suara didengar dan sanksi berlaku setara untuk semua anggota tanpa pandang bulu.',
-      },
-    },
+    id: 'sg1',
+    caseText: 'Teman yang berbeda agama tetap diberi waktu untuk beribadah di tengah kerja kelompok.',
+    correctSila: 1,
+    explain: 'Menghormati kebebasan beribadah mencerminkan Sila 1.',
   },
   {
-    id: 'lab-dana',
-    title: 'Sisa Dana Kegiatan Rp500.000',
-    prompt: 'Organisasimu punya sisa kas Rp500.000. Pilih 2 nilai sila yang jadi kompas keputusanmu sebelum menentukan pemakaiannya.',
-    archetypes: {
-      '1-5': {
-        label: 'Berbagi dengan Tulus',
-        summary: 'Dana diarahkan untuk kebaikan bersama dan membantu yang membutuhkan secara transparan.',
-      },
-      '2-5': {
-        label: 'Pejuang Keadilan Sosial',
-        summary: 'Prioritas utama adalah memastikan dampak paling besar dirasakan anggota yang kurang mampu.',
-      },
-      '4-5': {
-        label: 'Bendahara Amanah',
-        summary: 'Keputusan dibahas terbuka bersama seluruh anggota dan laporannya bisa diperiksa siapa saja.',
-      },
-      '3-4': {
-        label: 'Penggerak Kebersamaan',
-        summary: 'Dana dipakai untuk kegiatan yang merangkul semua anggota berdasarkan hasil musyawarah.',
-      },
-    },
+    id: 'sg2',
+    caseText: 'Menolak ikut mengejek fisik atau asal daerah teman di kelas.',
+    correctSila: 2,
+    explain: 'Menjaga martabat sesama manusia adalah inti Sila 2.',
+  },
+  {
+    id: 'sg3',
+    caseText: 'Tidak menyebarkan berita provokasi yang memicu pertengkaran antarsuku di grup WhatsApp.',
+    correctSila: 3,
+    explain: 'Mencegah perpecahan dan menjaga kerukunan termasuk Sila 3.',
+  },
+  {
+    id: 'sg4',
+    caseText: 'Semua anggota rapat didengarkan pendapatnya dulu sebelum menentukan keputusan bersama.',
+    correctSila: 4,
+    explain: 'Mengutamakan diskusi dan pertimbangan bijak adalah semangat Sila 4.',
+  },
+  {
+    id: 'sg5',
+    caseText: 'Pembagian beasiswa atau bantuan hanya diberikan berdasarkan kebutuhan nyata, bukan kedekatan pribadi.',
+    correctSila: 5,
+    explain: 'Bersikap adil tanpa pilih kasih adalah penerapan Sila 5.',
+  },
+  {
+    id: 'sg6',
+    caseText: 'Menerima hasil voting kelas dengan lapang dada selama prosesnya jujur dan tidak merugikan hak dasar siapa pun.',
+    correctSila: 4,
+    explain: 'Menghormati hasil musyawarah yang sehat merupakan Sila 4.',
+  },
+  {
+    id: 'sg7',
+    caseText: 'Bekerja sama membersihkan halaman kampus bersama teman dari berbagai daerah.',
+    correctSila: 3,
+    explain: 'Gotong royong lintas latar belakang memperkuat Persatuan Indonesia.',
+  },
+  {
+    id: 'sg8',
+    caseText: 'Mengembalikan uang kembalian berlebih kepada penjual kecil karena tahu hak orang lain tidak boleh diambil.',
+    correctSila: 5,
+    explain: 'Menghormati hak dan kerja keras sesama mencerminkan keadilan sosial.',
   },
 ];
 
 export function ArenaLabPanel() {
-  const [subMode, setSubMode] = useState<'reflex' | 'composer'>('reflex');
+  const [game, setGame] = useState<'urutan' | 'tebak'>('urutan');
 
-  // State Tebak Sila Kilat
-  const [idx, setIdx] = useState(0);
+  // Game 1: Urutkan Sejarah 1945
+  const [orderList, setOrderList] = useState<HistoryEvent[]>(() => INITIAL_SHUFFLED);
+  const [checkedOrder, setCheckedOrder] = useState(false);
+
+  // Game 2: Tebak Sila dari Kasus
+  const [qIdx, setQIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
-  const [streak, setStreak] = useState(0);
-  const [bestStreak, setBestStreak] = useState(0);
-  const [done, setDone] = useState(false);
+  const [finished, setFinished] = useState(false);
 
-  // State Rakitan Prioritas Nilai
-  const [caseIdx, setCaseIdx] = useState(0);
-  const [chosenSilas, setChosenSilas] = useState<number[]>([]);
+  const moveItem = (index: number, delta: -1 | 1) => {
+    const target = index + delta;
+    if (target < 0 || target >= orderList.length) return;
+    playClick();
+    const copy = [...orderList];
+    [copy[index], copy[target]] = [copy[target], copy[index]];
+    setOrderList(copy);
+    setCheckedOrder(false);
+  };
 
-  const item = REFLEX_ITEMS[idx];
-  const currentCase = CREATIVE_CASES[caseIdx];
+  const correctPositions = orderList.filter(
+    (ev, idx) => ev.id === CORRECT_ORDER[idx].id
+  ).length;
 
-  const handlePickSila = (num: number) => {
-    if (picked !== null || done) return;
-    setPicked(num);
-    if (num === item.sila) {
+  const checkOrder = () => {
+    setCheckedOrder(true);
+    if (correctPositions === CORRECT_ORDER.length) {
+      playSuccess();
+    } else if (correctPositions >= 3) {
       playCorrect();
-      const nextStreak = streak + 1;
-      setStreak(nextStreak);
-      setBestStreak((b) => Math.max(b, nextStreak));
-      setScore((s) => s + 10 + (nextStreak >= 3 ? 5 : 0));
     } else {
       playWrong();
-      setStreak(0);
     }
   };
 
-  const handleNextReflex = () => {
+  const resetOrder = () => {
     playClick();
-    if (idx + 1 >= REFLEX_ITEMS.length) {
-      setDone(true);
+    setOrderList(INITIAL_SHUFFLED);
+    setCheckedOrder(false);
+  };
+
+  const q = SILA_QUESTIONS[qIdx];
+
+  const handlePick = (num: number) => {
+    if (picked !== null || finished) return;
+    setPicked(num);
+    if (num === q.correctSila) {
+      playCorrect();
+      setScore((s) => s + 1);
+    } else {
+      playWrong();
+    }
+  };
+
+  const handleNext = () => {
+    playClick();
+    if (qIdx + 1 >= SILA_QUESTIONS.length) {
+      setFinished(true);
       playSuccess();
     } else {
-      setIdx((i) => i + 1);
+      setQIdx((i) => i + 1);
       setPicked(null);
     }
   };
 
-  const resetReflex = () => {
+  const resetGuess = () => {
     playClick();
-    setIdx(0);
+    setQIdx(0);
     setPicked(null);
     setScore(0);
-    setStreak(0);
-    setDone(false);
+    setFinished(false);
   };
-
-  const toggleComposerSila = (num: number) => {
-    playClick();
-    setChosenSilas((prev) => {
-      if (prev.includes(num)) return prev.filter((x) => x !== num);
-      if (prev.length >= 2) return [prev[1], num];
-      return [...prev, num].sort((a, b) => a - b);
-    });
-  };
-
-  const pairKey = [...chosenSilas].sort((a, b) => a - b).join('-');
-  const archetype =
-    chosenSilas.length === 2
-      ? currentCase.archetypes[pairKey] ?? {
-          label: 'Kompas Nilai Seimbang',
-          summary: `Kamu memadukan Sila ${chosenSilas[0]} dan Sila ${chosenSilas[1]} untuk menciptakan keputusan yang utuh, manusiawi, dan bisa dipertanggungjawabkan.`,
-        }
-      : null;
 
   return (
     <div className="space-y-6">
-      {/* Sub-mode switcher */}
       <div className="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => {
             playClick();
-            setSubMode('reflex');
+            setGame('urutan');
           }}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-colors ${
-            subMode === 'reflex'
-              ? 'bg-[#161616] text-[#F9F8F5] border-[#161616]'
+            game === 'urutan'
+              ? 'bg-[#B91C1C] text-white border-[#B91C1C]'
               : 'bg-white text-[#161616] border-[#161616]/15 hover:border-[#161616]'
           }`}
         >
-          <Zap className="w-4 h-4" aria-hidden="true" />
-          Tebak Sila Kilat
+          <History className="w-4 h-4" aria-hidden="true" />
+          Urutkan Sejarah 1945
         </button>
+
         <button
           type="button"
           onClick={() => {
             playClick();
-            setSubMode('composer');
+            setGame('tebak');
           }}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-colors ${
-            subMode === 'composer'
+            game === 'tebak'
               ? 'bg-[#B91C1C] text-white border-[#B91C1C]'
-              : 'bg-white text-[#161616] border-[#161616]/15 hover:border-[#B91C1C]'
+              : 'bg-white text-[#161616] border-[#161616]/15 hover:border-[#161616]'
           }`}
         >
-          <Wand2 className="w-4 h-4" aria-hidden="true" />
-          Perancang Kompas Nilai
+          <ListOrdered className="w-4 h-4" aria-hidden="true" />
+          Tebak Sila (8 Kasus)
         </button>
       </div>
 
-      {subMode === 'reflex' ? (
-        done ? (
-          <div className="rounded-2xl border border-[#161616]/12 bg-white p-8 sm:p-10 text-center space-y-5">
-            <Sparkles className="w-10 h-10 text-[#8F6B24] mx-auto" aria-hidden="true" />
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#161616]">
-              Sesi Tebak Sila Selesai!
+      {game === 'urutan' ? (
+        <div className="rounded-2xl border border-[#161616]/12 bg-white p-6 sm:p-8 space-y-6">
+          <div className="space-y-1.5">
+            <h3 className="font-display text-2xl font-bold text-[#161616]">
+              Susun Urutan Sejarah Lahirnya Pancasila
             </h3>
             <p className="text-sm text-[#57534E]">
-              Skor akhir: <strong className="text-[#B91C1C]">{score} poin</strong> · Combo terbaik:{' '}
-              <strong className="text-[#161616]">{bestStreak}x</strong>
+              Gunakan tombol panah atas/bawah untuk mengurutkan peristiwa dari yang paling awal (nomor 1) sampai paling akhir (nomor 5).
             </p>
-            <button
-              type="button"
-              onClick={resetReflex}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#161616] text-[#F9F8F5] text-sm font-bold hover:bg-[#B91C1C] transition-colors"
-            >
-              <RotateCcw className="w-4 h-4" aria-hidden="true" />
-              Main Lagi
-            </button>
           </div>
-        ) : (
-          <div className="rounded-2xl border border-[#161616]/12 bg-white p-6 sm:p-10 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold">
-              <span className="text-[#8F6B24]">
-                Situasi {idx + 1} / {REFLEX_ITEMS.length}
-              </span>
-              <div className="flex items-center gap-3 tabular-nums">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F2EFE9] text-[#161616]">
-                  <Flame className="w-3.5 h-3.5 text-[#B91C1C]" aria-hidden="true" />
-                  Combo {streak}x
-                </span>
-                <span className="text-[#B91C1C]">Skor: {score}</span>
-              </div>
-            </div>
 
-            <div className="rounded-2xl bg-[#F9F8F5] border border-[#161616]/10 p-6 sm:p-8">
-              <p className="font-display text-xl sm:text-2xl font-bold text-[#161616] leading-snug">
-                “{item.situation}”
-              </p>
-              <p className="text-xs text-[#57534E] mt-3">
-                Pilih sila yang paling tepat menggambarkan sikap di atas:
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-              {SILA_META.map((meta) => {
-                const isPicked = picked === meta.num;
-                const isRight = meta.num === item.sila;
-                let cls =
-                  'border-[#161616]/12 bg-white text-[#161616] hover:border-[#161616]';
-                if (picked !== null) {
-                  if (isRight) {
-                    cls = 'border-emerald-600 bg-emerald-50 text-emerald-900';
-                  } else if (isPicked) {
-                    cls = 'border-[#B91C1C] bg-red-50 text-[#991B1B]';
-                  } else {
-                    cls = 'border-[#161616]/8 bg-white opacity-50';
-                  }
-                }
-                return (
-                  <button
-                    key={meta.num}
-                    type="button"
-                    disabled={picked !== null}
-                    onClick={() => handlePickSila(meta.num)}
-                    className={`rounded-xl border p-4 text-left transition-all ${cls}`}
-                  >
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-[#8F6B24]">
-                      {meta.label}
-                    </span>
-                    <span className="block font-display text-base font-bold mt-1">
-                      {meta.short}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {picked !== null && (
-              <div className="rounded-xl bg-[#F2EFE9] border border-[#161616]/10 p-4 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-[#161616] leading-relaxed flex-1 min-w-[200px]">
-                  <strong className={picked === item.sila ? 'text-emerald-700' : 'text-[#B91C1C]'}>
-                    {picked === item.sila ? 'Tepat! ' : `Kurang tepat (Sila ${item.sila}). `}
-                  </strong>
-                  {item.reason}
-                </p>
-                <button
-                  type="button"
-                  onClick={handleNextReflex}
-                  className="px-5 py-2.5 rounded-xl bg-[#161616] text-[#F9F8F5] text-xs font-bold hover:bg-[#B91C1C] transition-colors shrink-0"
+          <div className="space-y-3">
+            {orderList.map((ev, idx) => {
+              const isRightPos = checkedOrder && ev.id === CORRECT_ORDER[idx].id;
+              const isWrongPos = checkedOrder && ev.id !== CORRECT_ORDER[idx].id;
+              return (
+                <div
+                  key={ev.id}
+                  className={`rounded-xl border p-4 flex items-center justify-between gap-4 transition-colors ${
+                    isRightPos
+                      ? 'border-emerald-600 bg-emerald-50 text-emerald-950'
+                      : isWrongPos
+                        ? 'border-[#B91C1C] bg-red-50 text-red-950'
+                        : 'border-[#161616]/12 bg-[#F9F8F5] text-[#161616]'
+                  }`}
                 >
-                  {idx + 1 >= REFLEX_ITEMS.length ? 'Lihat Hasil' : 'Lanjut'}
-                </button>
-              </div>
+                  <div className="flex items-start gap-3 min-w-0">
+                    <span className="w-7 h-7 rounded-lg bg-[#161616] text-white text-xs font-bold flex items-center justify-center shrink-0">
+                      {idx + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold leading-snug">{ev.label}</p>
+                      {checkedOrder && (
+                        <p className="text-xs font-bold mt-1 flex items-center gap-1">
+                          {isRightPos ? (
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+                          ) : (
+                            <XCircle className="w-3.5 h-3.5 text-[#B91C1C]" />
+                          )}
+                          <span>{ev.dateHint}</span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      disabled={idx === 0}
+                      onClick={() => moveItem(idx, -1)}
+                      aria-label="Naikkan urutan"
+                      className="w-8 h-8 rounded-lg border border-[#161616]/15 bg-white text-[#161616] disabled:opacity-30 flex items-center justify-center hover:border-[#161616]"
+                    >
+                      <ArrowUp className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={idx === orderList.length - 1}
+                      onClick={() => moveItem(idx, 1)}
+                      aria-label="Turunkan urutan"
+                      className="w-8 h-8 rounded-lg border border-[#161616]/15 bg-white text-[#161616] disabled:opacity-30 flex items-center justify-center hover:border-[#161616]"
+                    >
+                      <ArrowDown className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={checkOrder}
+                className="px-5 py-2.5 rounded-xl bg-[#B91C1C] text-white text-sm font-bold hover:bg-[#991B1B] transition-colors"
+              >
+                Cek Urutan
+              </button>
+              <button
+                type="button"
+                onClick={resetOrder}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#161616]/15 bg-white text-[#161616] text-sm font-bold hover:border-[#161616]"
+              >
+                <RotateCcw className="w-4 h-4" />
+                Acak Ulang
+              </button>
+            </div>
+            {checkedOrder && (
+              <p className="text-sm font-bold text-[#161616]">
+                Benar: {correctPositions} / {CORRECT_ORDER.length}{' '}
+                {correctPositions === CORRECT_ORDER.length ? '(Sempurna!)' : '(Coba rapikan lagi)'}
+              </p>
             )}
           </div>
-        )
+        </div>
+      ) : finished ? (
+        <div className="rounded-2xl border border-[#161616]/12 bg-white p-8 sm:p-10 text-center space-y-4">
+          <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#161616]">
+            Skor Tebak Sila: {score} / {SILA_QUESTIONS.length}
+          </h3>
+          <p className="text-sm text-[#57534E]">
+            Nilai akhir: {Math.round((score / SILA_QUESTIONS.length) * 100)}
+          </p>
+          <button
+            type="button"
+            onClick={resetGuess}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#B91C1C] text-white text-sm font-bold hover:bg-[#991B1B]"
+          >
+            <RotateCcw className="w-4 h-4" />
+            Ulangi
+          </button>
+        </div>
       ) : (
-        <div className="rounded-2xl border border-[#161616]/12 bg-white p-6 sm:p-10 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#B91C1C]">
-                Lab Kreatif
-              </p>
-              <h3 className="font-display text-2xl font-bold text-[#161616]">
-                {currentCase.title}
-              </h3>
-            </div>
-            <div className="flex items-center gap-2">
-              {CREATIVE_CASES.map((c, i) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => {
-                    playClick();
-                    setCaseIdx(i);
-                    setChosenSilas([]);
-                  }}
-                  className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors ${
-                    caseIdx === i
-                      ? 'bg-[#161616] text-[#F9F8F5] border-[#161616]'
-                      : 'bg-[#F9F8F5] text-[#161616] border-[#161616]/15'
-                  }`}
-                >
-                  Kasus {i + 1}
-                </button>
-              ))}
-            </div>
+        <div className="rounded-2xl border border-[#161616]/12 bg-white p-6 sm:p-8 space-y-6">
+          <div className="flex items-center justify-between text-xs font-bold">
+            <span className="text-[#B91C1C]">
+              Kasus {qIdx + 1} / {SILA_QUESTIONS.length}
+            </span>
+            <span className="text-[#57534E] tabular-nums">Benar: {score}</span>
           </div>
 
-          <p className="text-sm text-[#57534E] leading-relaxed">{currentCase.prompt}</p>
+          <p className="font-display text-xl sm:text-2xl font-bold text-[#161616] leading-snug">
+            {q.caseText}
+          </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            {SILA_META.map((meta) => {
-              const active = chosenSilas.includes(meta.num);
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            {([1, 2, 3, 4, 5] as const).map((num) => {
+              const isRight = num === q.correctSila;
+              const isPicked = picked === num;
+              let cls =
+                'border-[#161616]/15 bg-[#F9F8F5] text-[#161616] hover:border-[#B91C1C]';
+              if (picked !== null) {
+                if (isRight) cls = 'border-emerald-600 bg-emerald-50 text-emerald-950';
+                else if (isPicked) cls = 'border-[#B91C1C] bg-red-50 text-red-950';
+                else cls = 'border-[#161616]/10 bg-white opacity-50';
+              }
               return (
                 <button
-                  key={meta.num}
+                  key={num}
                   type="button"
-                  onClick={() => toggleComposerSila(meta.num)}
-                  className={`rounded-xl border p-4 text-left transition-all ${
-                    active
-                      ? 'border-[#B91C1C] bg-[#B91C1C] text-white'
-                      : 'border-[#161616]/12 bg-[#F9F8F5] text-[#161616] hover:border-[#161616]'
-                  }`}
+                  disabled={picked !== null}
+                  onClick={() => handlePick(num)}
+                  className={`rounded-xl border px-3.5 py-3 text-left text-xs font-bold transition-colors ${cls}`}
                 >
-                  <span className={`block text-[11px] font-bold uppercase tracking-wider ${active ? 'text-white/80' : 'text-[#8F6B24]'}`}>
-                    {meta.label}
-                  </span>
-                  <span className="block font-display text-base font-bold mt-1">
-                    {meta.short}
-                  </span>
+                  {SILA_LABELS[num]}
                 </button>
               );
             })}
           </div>
 
-          {archetype ? (
-            <div className="rounded-2xl border border-[#8F6B24]/40 bg-[#F2EFE9]/80 p-6 space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#8F6B24]">
-                Karakter Kebijakanmu (Sila {chosenSilas[0]} + Sila {chosenSilas[1]})
+          {picked !== null && (
+            <div className="rounded-xl bg-[#F2EFE9] border border-[#161616]/10 p-4 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-[#161616] flex-1 min-w-[200px]">
+                <strong>{picked === q.correctSila ? 'Benar! ' : `Salah (${SILA_LABELS[q.correctSila]}). `}</strong>
+                {q.explain}
               </p>
-              <h4 className="font-display text-xl sm:text-2xl font-bold text-[#161616]">
-                {archetype.label}
-              </h4>
-              <p className="text-sm text-[#57534E] leading-relaxed">
-                {archetype.summary}
-              </p>
+              <button
+                type="button"
+                onClick={handleNext}
+                className="px-5 py-2.5 rounded-xl bg-[#161616] text-white text-xs font-bold hover:bg-[#B91C1C] shrink-0"
+              >
+                {qIdx + 1 >= SILA_QUESTIONS.length ? 'Lihat Skor' : 'Lanjut'}
+              </button>
             </div>
-          ) : (
-            <p className="text-xs text-[#57534E]">
-              Pilih tepat <strong>2 sila</strong> di atas untuk merancang karakter kebijakanmu.
-            </p>
           )}
         </div>
       )}

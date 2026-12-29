@@ -5,7 +5,9 @@ let audioCtx: AudioContext | null = null;
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   if (!audioCtx) {
-    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const Ctx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!Ctx) return null;
     audioCtx = new Ctx();
   }
@@ -34,56 +36,72 @@ export function setSoundEnabled(enabled: boolean): void {
   }
 }
 
-function playTone(
+function playNote(
   freq: number,
   durationSec: number,
   type: OscillatorType = 'sine',
-  gainValue = 0.06,
-  delaySec = 0
+  volume = 0.08,
+  delaySec = 0,
+  endFreq?: number
 ): void {
   if (!isSoundEnabled()) return;
   const ctx = getAudioContext();
   if (!ctx) return;
 
-  const now = ctx.currentTime + delaySec;
+  const start = ctx.currentTime + delaySec;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = type;
-  osc.frequency.setValueAtTime(freq, now);
+  osc.frequency.setValueAtTime(freq, start);
+  if (endFreq !== undefined) {
+    osc.frequency.exponentialRampToValueAtTime(endFreq, start + durationSec);
+  }
 
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(gainValue, now + 0.015);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.linearRampToValueAtTime(volume, start + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + durationSec);
 
   osc.connect(gain);
   gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + durationSec + 0.02);
+  osc.start(start);
+  osc.stop(start + durationSec + 0.03);
 }
 
+/** Soft wooden tap for general buttons & links */
 export function playClick(): void {
-  playTone(540, 0.055, 'triangle', 0.035);
+  playNote(620, 0.045, 'triangle', 0.04, 0, 420);
 }
 
+/** Crisp toggle chime for theme / sound / settings switches */
+export function playToggle(): void {
+  playNote(500, 0.07, 'sine', 0.05, 0, 740);
+}
+
+/** Warm rising chime for correct answers */
 export function playCorrect(): void {
-  playTone(523.25, 0.14, 'sine', 0.065, 0);
-  playTone(659.25, 0.18, 'sine', 0.07, 0.08);
+  playNote(523.25, 0.14, 'sine', 0.075, 0);
+  playNote(659.25, 0.16, 'sine', 0.08, 0.075);
+  playNote(783.99, 0.22, 'triangle', 0.065, 0.15);
 }
 
+/** Soft low muted thud for wrong answers (pleasant, not harsh) */
 export function playWrong(): void {
-  playTone(230, 0.16, 'sawtooth', 0.038, 0);
-  playTone(185, 0.22, 'sawtooth', 0.032, 0.1);
+  playNote(260, 0.14, 'triangle', 0.07, 0, 210);
+  playNote(195, 0.22, 'sine', 0.07, 0.1, 155);
 }
 
+/** Energetic start cue for quiz rooms */
 export function playStart(): void {
-  playTone(440, 0.1, 'triangle', 0.05, 0);
-  playTone(554.37, 0.1, 'triangle', 0.05, 0.09);
-  playTone(659.25, 0.22, 'triangle', 0.06, 0.18);
+  playNote(392.0, 0.1, 'triangle', 0.06, 0);
+  playNote(523.25, 0.1, 'triangle', 0.065, 0.085);
+  playNote(659.25, 0.12, 'triangle', 0.07, 0.17);
+  playNote(783.99, 0.24, 'sine', 0.075, 0.26);
 }
 
+/** Celebratory fanfare for finishing a quiz / sending feedback */
 export function playSuccess(): void {
-  playTone(523.25, 0.14, 'triangle', 0.06, 0);
-  playTone(659.25, 0.14, 'triangle', 0.06, 0.1);
-  playTone(783.99, 0.16, 'triangle', 0.065, 0.2);
-  playTone(1046.5, 0.34, 'sine', 0.07, 0.3);
+  playNote(523.25, 0.12, 'triangle', 0.07, 0);
+  playNote(659.25, 0.12, 'triangle', 0.07, 0.09);
+  playNote(783.99, 0.14, 'triangle', 0.075, 0.18);
+  playNote(1046.5, 0.36, 'sine', 0.08, 0.28);
 }

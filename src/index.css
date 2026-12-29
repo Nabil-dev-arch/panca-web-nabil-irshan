@@ -105,57 +105,169 @@ strong, b {
 }
 
 /* ========================================================= */
-/* EDITORIAL DARK MODE (Obsidian-Nusantara)                  */
+/* DYNAMIC SECONDARY ACCENT THEME (7 Warna Pilihan)          */
+/* ========================================================= */
+:root {
+  --accent-color: #B91C1C;
+  --accent-hover: #991B1B;
+  --accent-dark-text: #F87171;
+}
+
+.bg-\[\#B91C1C\] {
+  background-color: var(--accent-color) !important;
+}
+.hover\:bg-\[\#B91C1C\]:hover,
+.hover\:bg-\[\#991B1B\]:hover {
+  background-color: var(--accent-hover) !important;
+}
+.text-\[\#B91C1C\] {
+  color: var(--accent-color) !important;
+}
+.hover\:text-\[\#B91C1C\]:hover {
+  color: var(--accent-hover) !important;
+}
+.border-\[\#B91C1C\] {
+  border-color: var(--accent-color) !important;
+}
+.hover\:border-\[\#B91C1C\]:hover {
+  border-color: var(--accent-color) !important;
+}
+.focus\:border-\[\#B91C1C\]:focus {
+  border-color: var(--accent-color) !important;
+}
+
+/* ========================================================= */
+/* EDITORIAL DARK MODE (High-Contrast Obsidian-Nusantara)    */
 /* ========================================================= */
 html[data-theme="dark"] {
   color-scheme: dark;
 }
 
 html[data-theme="dark"] body,
+html[data-theme="dark"] header,
+html[data-theme="dark"] aside,
 html[data-theme="dark"] .bg-\[\#F9F8F5\],
 html[data-theme="dark"] .bg-\[\#F9F8F5\]\/95 {
-  background-color: #121210 !important;
-  color: #F3F1EC !important;
+  background-color: #11110F !important;
+  color: #F5F3EE !important;
 }
 
 html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/95,
 html[data-theme="dark"] .bg-white\/90,
 html[data-theme="dark"] .bg-white\/80 {
   background-color: #1B1A17 !important;
-  color: #F3F1EC !important;
+  color: #F5F3EE !important;
 }
 
 html[data-theme="dark"] .bg-\[\#F2EFE9\],
+html[data-theme="dark"] .bg-\[\#F2EFE9\]\/80,
 html[data-theme="dark"] .bg-\[\#F2EFE9\]\/75,
 html[data-theme="dark"] .bg-\[\#F2EFE9\]\/70,
 html[data-theme="dark"] .bg-\[\#F2EFE9\]\/60,
 html[data-theme="dark"] .bg-\[\#F2EFE9\]\/55 {
-  background-color: #171614 !important;
-  color: #F3F1EC !important;
+  background-color: #201E1A !important;
+  color: #F5F3EE !important;
 }
 
+/* High-contrast tinted status cards in Dark Mode */
+html[data-theme="dark"] .bg-emerald-50,
+html[data-theme="dark"] .bg-emerald-50\/50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  color: #ECFDF5 !important;
+}
+html[data-theme="dark"] .bg-red-50,
+html[data-theme="dark"] .bg-red-50\/40 {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+  color: #FEE2E2 !important;
+}
+html[data-theme="dark"] .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  color: #FEF3C7 !important;
+}
+
+/* Brighten all dark text classes for crisp contrast */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] b,
 html[data-theme="dark"] .text-\[\#161616\] {
-  color: #F3F1EC !important;
+  color: #F5F3EE !important;
 }
 
 html[data-theme="dark"] .text-\[\#57534E\],
 html[data-theme="dark"] .text-\[\#57534E\]\/75,
-html[data-theme="dark"] .text-\[\#57534E\]\/70 {
-  color: #B4AEA4 !important;
+html[data-theme="dark"] .text-\[\#57534E\]\/70,
+html[data-theme="dark"] .text-\[\#57534E\]\/60 {
+  color: #C7C1B7 !important;
 }
 
+html[data-theme="dark"] .text-\[\#8F6B24\] {
+  color: #E8C479 !important;
+}
+
+html[data-theme="dark"] .text-\[\#B91C1C\] {
+  color: var(--accent-dark-text) !important;
+}
+
+html[data-theme="dark"] .text-emerald-700,
+html[data-theme="dark"] .text-emerald-800,
+html[data-theme="dark"] .text-emerald-900,
+html[data-theme="dark"] .text-emerald-950 {
+  color: #6EE7B7 !important;
+}
+
+html[data-theme="dark"] .text-red-950,
+html[data-theme="dark"] .text-\[\#991B1B\] {
+  color: #FCA5A5 !important;
+}
+
+html[data-theme="dark"] .text-\[\#F9F8F5\] {
+  color: #F5F3EE !important;
+}
+
+/* Keep solid accent buttons crisp white text */
+html[data-theme="dark"] button.bg-\[\#B91C1C\],
+html[data-theme="dark"] a.bg-\[\#B91C1C\],
+html[data-theme="dark"] .bg-\[\#B91C1C\].text-white {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] button.bg-\[\#161616\] {
+  background-color: #2E2B25 !important;
+  color: #F5F3EE !important;
+  border-color: rgba(245, 243, 238, 0.22) !important;
+}
+html[data-theme="dark"] button.bg-\[\#161616\]:hover {
+  background-color: var(--accent-color) !important;
+  color: #FFFFFF !important;
+}
+
+/* Borders & Dividers */
 html[data-theme="dark"] .border-\[\#161616\]\/15,
 html[data-theme="dark"] .border-\[\#161616\]\/14,
 html[data-theme="dark"] .border-\[\#161616\]\/12,
 html[data-theme="dark"] .border-\[\#161616\]\/10,
 html[data-theme="dark"] .border-\[\#161616\]\/8 {
-  border-color: rgba(243, 241, 236, 0.14) !important;
+  border-color: rgba(245, 243, 238, 0.16) !important;
 }
 
+/* Form Controls */
 html[data-theme="dark"] input,
 html[data-theme="dark"] select,
 html[data-theme="dark"] textarea {
-  background-color: #141311 !important;
-  color: #F3F1EC !important;
-  border-color: rgba(243, 241, 236, 0.2) !important;
+  background-color: #151411 !important;
+  color: #F5F3EE !important;
+  border-color: rgba(245, 243, 238, 0.24) !important;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #9C968C !important;
+}
+html[data-theme="dark"] table th,
+html[data-theme="dark"] table td {
+  color: #F5F3EE !important;
+  border-color: rgba(245, 243, 238, 0.12) !important;
 }
