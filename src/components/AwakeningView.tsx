@@ -447,89 +447,6 @@ export function AwakeningView({
           </motion.div>
         </div>
 
-        {/* Bottom Hairline Chapter Anchor Strip */}
-        <div className="max-w-[1280px] w-full mx-auto mt-6 pt-4 border-t border-[#161616]/12 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-5">
-            <a
-              href="#world-tension"
-              className="inline-flex items-center gap-2 text-xs text-[#57534E] hover:text-[#161616] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B91C1C] rounded-sm"
-            >
-              <ArrowDown className="w-3.5 h-3.5 text-[#B91C1C]" aria-hidden="true" />
-              <span>Gulir ke Lab Ketegangan</span>
-            </a>
-
-            {onReplayIntro && !reducedMotion && (
-              <button
-                type="button"
-                onClick={onReplayIntro}
-                className="inline-flex items-center gap-1.5 text-xs text-[#8F6B24] hover:text-[#161616] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B91C1C] rounded-sm"
-              >
-                <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                <span>Putar Pembuka Garuda</span>
-              </button>
-            )}
-          </div>
-
-          <div className="hidden md:flex items-center gap-7 text-xs">
-            {[
-              { href: '#world-tension', num: '01', label: 'Benturan Nilai' },
-              { href: '#world-sila', num: '02', label: 'Anatomi Lima Sila' },
-              { href: '#world-spaces', num: '03', label: 'Empat Ruang Ujian' },
-            ].map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="inline-flex items-center gap-2 text-[#57534E] hover:text-[#161616] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B91C1C] rounded-sm"
-              >
-                <span className="tabular-nums text-[#8F6B24] font-medium">{item.num}</span>
-                <span>{item.label}</span>
-              </a>
-            ))}
-          </div>
-
-          {/* Kartu Dosen Pengampu & Identitas Akademik */}
-          <div className="rounded-2xl border border-[#161616]/14 bg-white p-6 sm:p-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start lg:items-center">
-              <div className="lg:col-span-5 space-y-1.5">
-                <p className="text-[11px] font-bold tracking-wider uppercase text-[#B91C1C]">
-                  Dosen Pengampu
-                </p>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#161616]">
-                  Yessi Kurnia Arjani Manik S.H, M.H
-                </h3>
-                <p className="text-xs sm:text-sm text-[#57534E]">
-                  Mata Kuliah Pendidikan Pancasila
-                </p>
-              </div>
-
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#161616]/10 lg:pl-8">
-                <div className="space-y-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8F6B24]">
-                    Kelas & Kampus
-                  </p>
-                  <p className="text-sm font-bold text-[#161616]">TRPL 1B</p>
-                  <p className="text-xs text-[#57534E]">Politeknik Negeri Medan</p>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8F6B24]">
-                    Program Studi
-                  </p>
-                  <p className="text-sm font-bold text-[#161616]">
-                    Teknologi Rekayasa Perangkat Lunak
-                  </p>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8F6B24]">
-                    Jurusan
-                  </p>
-                  <p className="text-sm font-bold text-[#161616]">
-                    Teknik Komputer dan Informatika
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* ================================================================= */}
@@ -1275,6 +1192,48 @@ export function AwakeningView({
                 </div>
               </article>
             ))}
+          </div>
+          {/* Kartu Dosen Pengampu & Identitas Akademik */}
+          <div className="rounded-2xl border border-[#161616]/14 bg-white p-6 sm:p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start lg:items-center">
+              <div className="lg:col-span-5 space-y-1.5">
+                <p className="text-[11px] font-bold tracking-wider uppercase text-[#B91C1C]">
+                  Dosen Pengampu
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#161616]">
+                  Yessi Kurnia Arjani Manik S.H, M.H
+                </h3>
+                <p className="text-xs sm:text-sm text-[#57534E]">
+                  Mata Kuliah Pendidikan Pancasila
+                </p>
+              </div>
+
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#161616]/10 lg:pl-8">
+                <div className="space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8F6B24]">
+                    Kelas & Kampus
+                  </p>
+                  <p className="text-sm font-bold text-[#161616]">TRPL 1B</p>
+                  <p className="text-xs text-[#57534E]">Politeknik Negeri Medan</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8F6B24]">
+                    Program Studi
+                  </p>
+                  <p className="text-sm font-bold text-[#161616]">
+                    Teknologi Rekayasa Perangkat Lunak
+                  </p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8F6B24]">
+                    Jurusan
+                  </p>
+                  <p className="text-sm font-bold text-[#161616]">
+                    Teknik Komputer dan Informatika
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
