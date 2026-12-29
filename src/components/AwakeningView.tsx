@@ -486,6 +486,49 @@ export function AwakeningView({
               </a>
             ))}
           </div>
+
+          {/* Kartu Dosen Pengampu & Identitas Akademik */}
+          <div className="rounded-2xl border border-[#161616]/14 bg-white p-6 sm:p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start lg:items-center">
+              <div className="lg:col-span-5 space-y-1.5">
+                <p className="text-[11px] font-bold tracking-wider uppercase text-[#B91C1C]">
+                  Dosen Pengampu
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#161616]">
+                  Yessi Kurnia Arjani Manik S.H, M.H
+                </h3>
+                <p className="text-xs sm:text-sm text-[#57534E]">
+                  Mata Kuliah Pendidikan Pancasila
+                </p>
+              </div>
+
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#161616]/10 lg:pl-8">
+                <div className="space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8F6B24]">
+                    Kelas & Kampus
+                  </p>
+                  <p className="text-sm font-bold text-[#161616]">TRPL 1B</p>
+                  <p className="text-xs text-[#57534E]">Politeknik Negeri Medan</p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8F6B24]">
+                    Program Studi
+                  </p>
+                  <p className="text-sm font-bold text-[#161616]">
+                    Teknologi Rekayasa Perangkat Lunak
+                  </p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8F6B24]">
+                    Jurusan
+                  </p>
+                  <p className="text-sm font-bold text-[#161616]">
+                    Teknik Komputer dan Informatika
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1012,6 +1055,91 @@ export function AwakeningView({
                 </figcaption>
               </figure>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* SECTION · REFLEKSI & PENDALAMAN NILAI PANCASILA                   */}
+      {/* ================================================================= */}
+      <section
+        id="world-reflection"
+        className="border-t border-[#161616]/12 bg-white py-16 sm:py-24 px-6 sm:px-10 lg:px-14"
+      >
+        <div className="max-w-[1280px] mx-auto space-y-12">
+          <div className="max-w-3xl space-y-4">
+            <p className="text-xs font-semibold tracking-wider uppercase text-[#B91C1C]">
+              Pendalaman & Refleksi Nilai
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.1] text-[#161616]">
+              Pancasila bukan untuk dihafal. Ia ada untuk diuji di kehidupan nyata.
+            </h2>
+            <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
+              Setiap sila mengajarkan satu kebiasaan batin yang sederhana, tapi berat saat harus dipilih di dunia nyata: tetap jujur saat tidak ada yang melihat, tetap menghormati sesama saat berbeda pendapat, dan tetap berpihak pada keadilan meski tidak populer.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {[
+              {
+                num: 'Sila 01',
+                title: 'Iman yang Membumi',
+                quote:
+                  'Keyakinan yang benar tidak membuat kita merasa paling tinggi, melainkan menumbuhkan kerendahan hati untuk menghormati cara orang lain beribadah.',
+              },
+              {
+                num: 'Sila 02',
+                title: 'Martabat Tanpa Syarat',
+                quote:
+                  'Menilai manusia dari kemanusiaannya, bukan dari isi dompet, asal daerah, gelar, atau seberapa sering ia sepakat dengan kita.',
+              },
+              {
+                num: 'Sila 03',
+                title: 'Beda Bukan Musuh',
+                quote:
+                  'Persatuan Indonesia tidak lahir dari memaksa semua orang seragam, tetapi dari keberanian menjaga rumah bersama di tengah perbedaan.',
+              },
+              {
+                num: 'Sila 04',
+                title: 'Bijak di Atas Suara',
+                quote:
+                  'Suara terbanyak punya kekuatan, tetapi hanya hati nurani dan musyawarah yang jujur yang mampu mencegah kekuatan berubah jadi penindasan.',
+              },
+              {
+                num: 'Sila 05',
+                title: 'Adil untuk Semua',
+                quote:
+                  'Keadilan bukan sekadar membagi sama rata, tetapi memastikan hak orang kecil tidak hilang di balik aturan yang hanya menguntungkan segelintir pihak.',
+              },
+            ].map((item) => (
+              <article
+                key={item.num}
+                className="rounded-2xl border border-[#161616]/12 bg-[#F9F8F5] p-5 sm:p-6 flex flex-col gap-3"
+              >
+                <span className="text-[11px] font-bold tracking-wider uppercase text-[#8F6B24]">
+                  {item.num}
+                </span>
+                <h3 className="font-display text-lg font-bold text-[#161616] leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed">
+                  {item.quote}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="rounded-2xl border border-[#8F6B24]/30 bg-[#F2EFE9]/70 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <blockquote className="font-serif italic text-lg sm:text-2xl text-[#161616] leading-snug max-w-3xl">
+              “Pada akhirnya, ukuran seberapa dalam kita memahami Pancasila tidak terlihat dari nilai ujian di kertas, melainkan dari cara kita memperlakukan orang yang tidak punya kuasa untuk membalas.”
+            </blockquote>
+            <button
+              type="button"
+              onClick={() => navigateTo('simulator')}
+              className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#B91C1C] text-white text-xs sm:text-sm font-bold hover:bg-[#991B1B] transition-colors shrink-0"
+            >
+              Uji Pilihanmu di Dilema
+            </button>
           </div>
         </div>
       </section>
