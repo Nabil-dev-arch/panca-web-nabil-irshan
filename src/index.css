@@ -103,3 +103,59 @@ strong, b {
 .font-sans {
   font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif !important;
 }
+
+/* ========================================================= */
+/* EDITORIAL DARK MODE (Obsidian-Nusantara)                  */
+/* ========================================================= */
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .bg-\[\#F9F8F5\],
+html[data-theme="dark"] .bg-\[\#F9F8F5\]\/95 {
+  background-color: #121210 !important;
+  color: #F3F1EC !important;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/90,
+html[data-theme="dark"] .bg-white\/80 {
+  background-color: #1B1A17 !important;
+  color: #F3F1EC !important;
+}
+
+html[data-theme="dark"] .bg-\[\#F2EFE9\],
+html[data-theme="dark"] .bg-\[\#F2EFE9\]\/75,
+html[data-theme="dark"] .bg-\[\#F2EFE9\]\/70,
+html[data-theme="dark"] .bg-\[\#F2EFE9\]\/60,
+html[data-theme="dark"] .bg-\[\#F2EFE9\]\/55 {
+  background-color: #171614 !important;
+  color: #F3F1EC !important;
+}
+
+html[data-theme="dark"] .text-\[\#161616\] {
+  color: #F3F1EC !important;
+}
+
+html[data-theme="dark"] .text-\[\#57534E\],
+html[data-theme="dark"] .text-\[\#57534E\]\/75,
+html[data-theme="dark"] .text-\[\#57534E\]\/70 {
+  color: #B4AEA4 !important;
+}
+
+html[data-theme="dark"] .border-\[\#161616\]\/15,
+html[data-theme="dark"] .border-\[\#161616\]\/14,
+html[data-theme="dark"] .border-\[\#161616\]\/12,
+html[data-theme="dark"] .border-\[\#161616\]\/10,
+html[data-theme="dark"] .border-\[\#161616\]\/8 {
+  border-color: rgba(243, 241, 236, 0.14) !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: #141311 !important;
+  color: #F3F1EC !important;
+  border-color: rgba(243, 241, 236, 0.2) !important;
+}

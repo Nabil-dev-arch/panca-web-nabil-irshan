@@ -3,6 +3,8 @@ import { AuthModal } from './components/AuthModal';
 import { AwakeningView } from './components/AwakeningView';
 import { FloatingSocraticWidget } from './components/FloatingSocraticWidget';
 import { PlatformNavbar } from './components/PlatformNavbar';
+import { ScrollToTopButton } from './components/ScrollToTopButton';
+import { applyFontScale, applyTheme, getSavedFontScale, getSavedTheme } from './utils/themeAndPrefs';
 import { GarudaIntroOverlay } from './components/three/GarudaIntroOverlay';
 import { PlatformProvider, usePlatform } from './context/PlatformContext';
 
@@ -52,6 +54,11 @@ function PlatformWorkspace() {
   const [introOpen, setIntroOpen] = useState<boolean>(() => !reducedMotion);
 
   useEffect(() => {
+    applyTheme(getSavedTheme());
+    applyFontScale(getSavedFontScale());
+  }, []);
+
+  useEffect(() => {
     if (reducedMotion && introOpen) {
       setIntroOpen(false);
     }
@@ -78,6 +85,7 @@ function PlatformWorkspace() {
       <GarudaIntroOverlay open={introOpen} onComplete={handleCloseIntro} />
       <PlatformNavbar />
       <AuthModal />
+      <ScrollToTopButton />
       <FloatingSocraticWidget />
 
       <main id="main-content" className="flex-1">

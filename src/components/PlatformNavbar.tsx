@@ -10,14 +10,20 @@ import {
   Gavel,
   Library,
   Menu,
+  Moon,
   Scale,
+  Sun,
   Trophy,
+  Volume2,
+  VolumeX,
   User,
   UserCheck,
   X,
 } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
 import { PlatformSection } from '../types/platform';
+import { isSoundEnabled, playClick, setSoundEnabled } from '../utils/soundFx';
+import { applyFontScale, applyTheme, FontScale, getSavedFontScale, getSavedTheme, ThemeMode } from '../utils/themeAndPrefs';
 
 const XP_FORMATTER = new Intl.NumberFormat('id-ID');
 
@@ -104,6 +110,29 @@ export function PlatformNavbar() {
   } = usePlatform();
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<ThemeMode>(() => getSavedTheme());
+  const [soundOn, setSoundOn] = useState<boolean>(() => isSoundEnabled());
+  const [fontScale, setFontScale] = useState<FontScale>(() => getSavedFontScale());
+
+  const toggleTheme = () => {
+    const next: ThemeMode = theme === 'light' ? 'dark' : 'light';
+    setTheme(next);
+    applyTheme(next);
+    playClick();
+  };
+
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    setSoundEnabled(next);
+    if (next) playClick();
+  };
+
+  const changeFontScale = (scale: FontScale) => {
+    setFontScale(scale);
+    applyFontScale(scale);
+    playClick();
+  };
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -122,6 +151,7 @@ export function PlatformNavbar() {
   }, [menuOpen]);
 
   const handleGo = (id: PlatformSection) => {
+    playClick();
     setMenuOpen(false);
     navigateTo(id);
   };
@@ -180,8 +210,27 @@ export function PlatformNavbar() {
             })}
           </nav>
 
-          {/* Right: Account Button + Mobile Menu Trigger */}
-          <div className="flex items-center gap-2">
+          {/* Right: Sound, Theme, Account & Menu Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-label={soundOn ? 'Matikan efek suara' : 'Nyalakan efek suara'}
+              title={soundOn ? 'Suara Aktif' : 'Suara Mati'}
+              className="w-9 h-9 rounded-lg border border-[#161616]/15 bg-white text-[#161616] hover:border-[#B91C1C] hover:text-[#B91C1C] inline-flex items-center justify-center transition-colors shrink-0"
+            >
+              {soundOn ? <Volume2 size={15} aria-hidden="true" /> : <VolumeX size={15} aria-hidden="true" className="text-[#57534E]" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
+              title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
+              className="w-9 h-9 rounded-lg border border-[#161616]/15 bg-white text-[#161616] hover:border-[#8F6B24] hover:text-[#8F6B24] inline-flex items-center justify-center transition-colors shrink-0"
+            >
+              {theme === 'dark' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+            </button>
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
@@ -307,6 +356,30 @@ export function PlatformNavbar() {
                         Level {user.level} · {XP_FORMATTER.format(user.xp)} XP · Runtun{' '}
                         {user.streakDays} hari
                       </p>
+                    </div>
+                  </div>
+
+                  <div className="p-5 rounded-xl bg-white border border-[#161616]/12 space-y-3">
+                    <p className="text-xs font-medium text-[#161616]">Ukuran Teks Bacaan</p>
+                    <div className="flex items-center gap-2">
+                      {([
+                        { id: 'normal', label: 'A' },
+                        { id: 'large', label: 'A+' },
+                        { id: 'xlarge', label: 'A++' },
+                      ] as const).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => changeFontScale(opt.id)}
+                          className={`flex-1 py-1.5 rounded-lg border text-xs font-bold transition-colors ${
+                            fontScale === opt.id
+                              ? 'bg-[#161616] text-[#F9F8F5] border-[#161616]'
+                              : 'bg-[#F9F8F5] text-[#161616] border-[#161616]/15 hover:border-[#161616]'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
                     </div>
                   </div>
 

@@ -4,6 +4,7 @@ import { Check, CheckCircle2, Clock, Copy, Crown, Play, Trophy, Users, XCircle }
 import { api } from '../../convex/_generated/api';
 import { usePlatform } from '../context/PlatformContext';
 import { ARENA_MCQ_QUESTIONS } from '../data/arenaMcqQuestions';
+import { playClick, playCorrect, playStart, playSuccess, playWrong } from '../utils/soundFx';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
 const ACTIVE_ROOM_STORAGE_KEY = 'panca_active_room_code';
@@ -203,6 +204,7 @@ export function ArenaRoomPanel() {
     setErrorMsg('');
     try {
       await startRoom({ roomId: roomState.room._id });
+      playStart();
     } catch (err: any) {
       setErrorMsg(err?.message || 'Gagal memulai kuis.');
     }
@@ -216,6 +218,8 @@ export function ArenaRoomPanel() {
   const handleSelectOption = async (optIndex: number) => {
     if (!currentQuestion || !roomState || currentSavedAnswer || isTimeExpired) return;
     const isCorrect = optIndex === currentQuestion.correctIndex;
+    if (isCorrect) playCorrect();
+    else playWrong();
     try {
       await submitAnswer({
         roomId: roomState.room._id,
@@ -229,8 +233,11 @@ export function ArenaRoomPanel() {
   };
 
   const handleNext = () => {
+    playClick();
     if (currentIdx + 1 < orderedQuestions.length) {
       setCurrentIdx((prev) => prev + 1);
+    } else {
+      playSuccess();
     }
   };
 
