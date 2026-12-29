@@ -1,9 +1,14 @@
+export type McqDifficulty = 'mudah' | 'sedang' | 'sulit';
+export type McqTopic = 'sejarah' | 'nilai' | 'hukum' | 'modern';
+
 export interface ArenaMcqQuestion {
   id: string;
   question: string;
   options: [string, string, string, string, string];
   correctIndex: number; // 0=A, 1=B, 2=C, 3=D, 4=E
   explanation: string;
+  difficulty: McqDifficulty;
+  topic: McqTopic;
 }
 
 export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
@@ -19,6 +24,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 3,
     explanation: 'Soekarno menyampaikan pidato tentang Pancasila pada 1 Juni 1945, yang kini diperingati sebagai Hari Lahir Pancasila.',
+    difficulty: 'mudah',
+    topic: 'sejarah',
   },
   {
     id: 'mcq-02',
@@ -32,6 +39,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 0,
     explanation: 'Piagam Jakarta adalah hasil kompromi Panitia Sembilan yang menjadi cikal bakal Pembukaan UUD 1945.',
+    difficulty: 'mudah',
+    topic: 'sejarah',
   },
   {
     id: 'mcq-03',
@@ -45,6 +54,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 4,
     explanation: 'Perubahan itu disepakati demi menjaga keutuhan bangsa dan memastikan semua warga Indonesia memiliki hak yang sama.',
+    difficulty: 'sedang',
+    topic: 'sejarah',
   },
   {
     id: 'mcq-04',
@@ -58,6 +69,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 2,
     explanation: 'Rumusan resmi Pancasila tertulis di alinea keempat Pembukaan UUD NRI Tahun 1945.',
+    difficulty: 'mudah',
+    topic: 'hukum',
   },
   {
     id: 'mcq-05',
@@ -71,6 +84,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 1,
     explanation: 'Ideologi terbuka artinya nilai dasarnya tetap kokoh, namun cara menerapkannya mengikuti masalah dan perkembangan zaman.',
+    difficulty: 'mudah',
+    topic: 'nilai',
   },
   {
     id: 'mcq-06',
@@ -84,6 +99,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 4,
     explanation: 'TAP MPR XVIII/1998 mencabut pedoman P4 era Orde Baru agar warga bebas berdiskusi tanpa tafsir tunggal negara.',
+    difficulty: 'sulit',
+    topic: 'hukum',
   },
   {
     id: 'mcq-07',
@@ -97,6 +114,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 1,
     explanation: 'Nilai praksis adalah wujud nyata nilai Pancasila dalam perilaku warga sehari-hari.',
+    difficulty: 'sedang',
+    topic: 'nilai',
   },
   {
     id: 'mcq-08',
@@ -110,6 +129,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 3,
     explanation: 'Sila ke-1 menjamin kebebasan beribadah tanpa paksaan dan menumbuhkan sikap saling menghormati.',
+    difficulty: 'sedang',
+    topic: 'hukum',
   },
   {
     id: 'mcq-09',
@@ -123,6 +144,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 0,
     explanation: 'Membela korban perundungan menunjukkan penghargaan terhadap martabat manusia sesuai Sila ke-2.',
+    difficulty: 'mudah',
+    topic: 'nilai',
   },
   {
     id: 'mcq-10',
@@ -136,6 +159,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 2,
     explanation: 'Persatuan Indonesia berarti tetap rukun dalam keberagaman, bukan memaksa semua orang sama.',
+    difficulty: 'sedang',
+    topic: 'nilai',
   },
   {
     id: 'mcq-11',
@@ -149,6 +174,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 0,
     explanation: 'Sila ke-4 menekankan kebijaksanaan dan keadilan. Voting tidak boleh mencabut hak asasi warga minoritas.',
+    difficulty: 'mudah',
+    topic: 'nilai',
   },
   {
     id: 'mcq-12',
@@ -162,6 +189,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 4,
     explanation: 'Pasal 27 Ayat (1) menegaskan semua warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan tanpa kecuali.',
+    difficulty: 'sedang',
+    topic: 'modern',
   },
   {
     id: 'mcq-13',
@@ -175,6 +204,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 2,
     explanation: 'Pengelolaan sumber daya alam harus mengutamakan kesejahteraan seluruh rakyat sesuai Sila ke-5.',
+    difficulty: 'mudah',
+    topic: 'sejarah',
   },
   {
     id: 'mcq-14',
@@ -188,6 +219,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 3,
     explanation: 'Kejujuran laporan tetap dijaga sambil memberi ruang tanggung jawab yang bermartabat.',
+    difficulty: 'sedang',
+    topic: 'hukum',
   },
   {
     id: 'mcq-15',
@@ -201,6 +234,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 1,
     explanation: 'Pembangunan yang adil menempatkan warga terdampak sebagai mitra diskusi, bukan korban.',
+    difficulty: 'sulit',
+    topic: 'hukum',
   },
   {
     id: 'mcq-16',
@@ -214,6 +249,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 2,
     explanation: 'Pasal 28E menjamin kebebasan bicara, sedangkan Pasal 28J mengingatkan kita wajib menghormati hak orang lain.',
+    difficulty: 'sulit',
+    topic: 'modern',
   },
   {
     id: 'mcq-17',
@@ -227,6 +264,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 0,
     explanation: 'Teknologi tidak otomatis adil bila data latihannya bias; pengecekan manusia diperlukan agar Sila ke-2 dan ke-5 tetap terjaga.',
+    difficulty: 'sedang',
+    topic: 'modern',
   },
   {
     id: 'mcq-18',
@@ -240,6 +279,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 4,
     explanation: 'Menguntungkan keluarga dari dana bantuan melanggar amanah publik dan prinsip keadilan sosial.',
+    difficulty: 'mudah',
+    topic: 'modern',
   },
   {
     id: 'mcq-19',
@@ -253,6 +294,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 1,
     explanation: 'Kritik yang jujur dan berbasis data justru membantu negara memperbaiki kebijakan secara adil.',
+    difficulty: 'mudah',
+    topic: 'modern',
   },
   {
     id: 'mcq-20',
@@ -266,6 +309,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 3,
     explanation: 'Setiap warga negara berhak dinilai berdasarkan kemampuannya, bukan identitas daerah atau keyakinannya.',
+    difficulty: 'sedang',
+    topic: 'modern',
   },
   {
     id: 'mcq-21',
@@ -279,6 +324,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 4,
     explanation: 'Ontologi membahas hakikat dan dasar keberadaan Pancasila yang berakar dari nilai luhur bangsa Indonesia sendiri.',
+    difficulty: 'sulit',
+    topic: 'nilai',
   },
   {
     id: 'mcq-22',
@@ -292,6 +339,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 2,
     explanation: 'Epistemologi menjelaskan sumber dan cara kita memahami Pancasila secara ilmiah, runtut, dan terbuka untuk diuji.',
+    difficulty: 'sulit',
+    topic: 'nilai',
   },
   {
     id: 'mcq-23',
@@ -305,6 +354,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 0,
     explanation: 'Aksiologi membahas nilai dan kegunaan. Pancasila dipakai sebagai kompas moral untuk menilai keputusan manusia.',
+    difficulty: 'sulit',
+    topic: 'nilai',
   },
   {
     id: 'mcq-24',
@@ -318,6 +369,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 3,
     explanation: 'Demokrasi Pancasila menuntut kebijaksanaan dan keadilan, bukan sekadar menang jumlah suara.',
+    difficulty: 'sedang',
+    topic: 'nilai',
   },
   {
     id: 'mcq-25',
@@ -331,6 +384,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 1,
     explanation: 'Menjaga informasi tetap jujur dan menghormati perbedaan mencegah perpecahan di ruang digital.',
+    difficulty: 'mudah',
+    topic: 'modern',
   },
   {
     id: 'mcq-26',
@@ -344,6 +399,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 1,
     explanation: 'Pasal 28J mengingatkan bahwa kebebasan kita berhenti tepat di batas hak dan martabat orang lain.',
+    difficulty: 'sedang',
+    topic: 'hukum',
   },
   {
     id: 'mcq-27',
@@ -357,6 +414,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 4,
     explanation: 'Hukum harus memperlakukan semua warga secara setara sesuai Pasal 27 Ayat (1) UUD 1945, bukan berdasarkan kekayaan.',
+    difficulty: 'sulit',
+    topic: 'hukum',
   },
   {
     id: 'mcq-28',
@@ -370,6 +429,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 3,
     explanation: 'Kemajuan ekonomi tidak boleh mengorbankan martabat dan ruang hidup warga yang terdampak.',
+    difficulty: 'sedang',
+    topic: 'modern',
   },
   {
     id: 'mcq-29',
@@ -383,6 +444,8 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 0,
     explanation: 'Kejujuran yang disertai solusi menjaga amanah bersama sekaligus memberi ruang tanggung jawab yang bermartabat.',
+    difficulty: 'mudah',
+    topic: 'modern',
   },
   {
     id: 'mcq-30',
@@ -396,5 +459,7 @@ export const ARENA_MCQ_QUESTIONS: ArenaMcqQuestion[] = [
     ],
     correctIndex: 2,
     explanation: 'Pasal 33 menegaskan bahwa sumber daya penting harus dimanfaatkan demi kesejahteraan bersama, bukan segelintir pihak.',
+    difficulty: 'sulit',
+    topic: 'hukum',
   },
 ];

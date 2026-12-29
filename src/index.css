@@ -105,7 +105,7 @@ strong, b {
 }
 
 /* ========================================================= */
-/* DYNAMIC SECONDARY ACCENT THEME (7 Warna Pilihan)          */
+/* DYNAMIC SECONDARY ACCENT THEME (7 Warna + Hover Lengkap)  */
 /* ========================================================= */
 :root {
   --accent-color: #B91C1C;
@@ -113,31 +113,21 @@ strong, b {
   --accent-dark-text: #F87171;
 }
 
-.bg-\[\#B91C1C\] {
-  background-color: var(--accent-color) !important;
-}
+.bg-\[\#B91C1C\] { background-color: var(--accent-color) !important; }
+.bg-\[\#B91C1C\]\/10 { background-color: color-mix(in srgb, var(--accent-color) 12%, transparent) !important; }
+.bg-\[\#B91C1C\]\/15 { background-color: color-mix(in srgb, var(--accent-color) 18%, transparent) !important; }
 .hover\:bg-\[\#B91C1C\]:hover,
-.hover\:bg-\[\#991B1B\]:hover {
-  background-color: var(--accent-hover) !important;
-}
-.text-\[\#B91C1C\] {
-  color: var(--accent-color) !important;
-}
-.hover\:text-\[\#B91C1C\]:hover {
-  color: var(--accent-hover) !important;
-}
-.border-\[\#B91C1C\] {
-  border-color: var(--accent-color) !important;
-}
-.hover\:border-\[\#B91C1C\]:hover {
-  border-color: var(--accent-color) !important;
-}
-.focus\:border-\[\#B91C1C\]:focus {
-  border-color: var(--accent-color) !important;
-}
+.hover\:bg-\[\#991B1B\]:hover { background-color: var(--accent-hover) !important; }
+.text-\[\#B91C1C\],
+.group:hover .group-hover\:text-\[\#B91C1C\] { color: var(--accent-color) !important; }
+.hover\:text-\[\#B91C1C\]:hover { color: var(--accent-hover) !important; }
+.border-\[\#B91C1C\] { border-color: var(--accent-color) !important; }
+.hover\:border-\[\#B91C1C\]:hover { border-color: var(--accent-hover) !important; }
+.focus\:border-\[\#B91C1C\]:focus { border-color: var(--accent-color) !important; }
+.focus-visible\:outline-\[\#B91C1C\]:focus-visible { outline-color: var(--accent-color) !important; }
 
 /* ========================================================= */
-/* EDITORIAL DARK MODE (High-Contrast Obsidian-Nusantara)    */
+/* EDITORIAL DARK MODE (Zero White-on-White, Crisp Contrast) */
 /* ========================================================= */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -165,28 +155,59 @@ html[data-theme="dark"] .bg-\[\#F2EFE9\]\/80,
 html[data-theme="dark"] .bg-\[\#F2EFE9\]\/75,
 html[data-theme="dark"] .bg-\[\#F2EFE9\]\/70,
 html[data-theme="dark"] .bg-\[\#F2EFE9\]\/60,
-html[data-theme="dark"] .bg-\[\#F2EFE9\]\/55 {
-  background-color: #201E1A !important;
+html[data-theme="dark"] .bg-\[\#F2EFE9\]\/55,
+html[data-theme="dark"] .bg-\[\#E6E2D8\] {
+  background-color: #211F1B !important;
   color: #F5F3EE !important;
 }
 
-/* High-contrast tinted status cards in Dark Mode */
+/* Hover states adapt dynamically in dark mode */
+html[data-theme="dark"] .hover\:bg-\[\#F2EFE9\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#F2EFE9\]\/60:hover,
+html[data-theme="dark"] .hover\:bg-white:hover {
+  background-color: #2A2722 !important;
+}
+html[data-theme="dark"] .hover\:border-\[\#161616\]:hover {
+  border-color: var(--accent-color) !important;
+}
+html[data-theme="dark"] .hover\:text-\[\#161616\]:hover {
+  color: var(--accent-dark-text) !important;
+}
+html[data-theme="dark"] .hover\:bg-\[\#161616\]:hover {
+  background-color: var(--accent-color) !important;
+  color: #FFFFFF !important;
+}
+
+/* Tinted status cards */
 html[data-theme="dark"] .bg-emerald-50,
 html[data-theme="dark"] .bg-emerald-50\/50 {
-  background-color: rgba(16, 185, 129, 0.14) !important;
+  background-color: rgba(16, 185, 129, 0.16) !important;
   color: #ECFDF5 !important;
 }
 html[data-theme="dark"] .bg-red-50,
 html[data-theme="dark"] .bg-red-50\/40 {
-  background-color: rgba(239, 68, 68, 0.14) !important;
+  background-color: rgba(239, 68, 68, 0.16) !important;
   color: #FEE2E2 !important;
 }
-html[data-theme="dark"] .bg-amber-50 {
-  background-color: rgba(245, 158, 11, 0.14) !important;
+html[data-theme="dark"] .bg-amber-50,
+html[data-theme="dark"] .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.18) !important;
   color: #FEF3C7 !important;
 }
+html[data-theme="dark"] .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.16) !important;
+  color: #E0F2FE !important;
+}
 
-/* Brighten all dark text classes for crisp contrast */
+/* Ensure light pills stay readable if explicitly light */
+html[data-theme="dark"] .bg-\[\#F5F3EE\],
+html[data-theme="dark"] .bg-stone-100,
+html[data-theme="dark"] .bg-gray-100 {
+  background-color: #2A2722 !important;
+  color: #F5F3EE !important;
+}
+
+/* Typography contrast */
 html[data-theme="dark"] h1,
 html[data-theme="dark"] h2,
 html[data-theme="dark"] h3,
@@ -200,7 +221,11 @@ html[data-theme="dark"] .text-\[\#161616\] {
 html[data-theme="dark"] .text-\[\#57534E\],
 html[data-theme="dark"] .text-\[\#57534E\]\/75,
 html[data-theme="dark"] .text-\[\#57534E\]\/70,
-html[data-theme="dark"] .text-\[\#57534E\]\/60 {
+html[data-theme="dark"] .text-\[\#57534E\]\/60,
+html[data-theme="dark"] .text-stone-600,
+html[data-theme="dark"] .text-stone-700,
+html[data-theme="dark"] .text-gray-600,
+html[data-theme="dark"] .text-gray-700 {
   color: #C7C1B7 !important;
 }
 
@@ -208,7 +233,8 @@ html[data-theme="dark"] .text-\[\#8F6B24\] {
   color: #E8C479 !important;
 }
 
-html[data-theme="dark"] .text-\[\#B91C1C\] {
+html[data-theme="dark"] .text-\[\#B91C1C\],
+html[data-theme="dark"] .group:hover .group-hover\:text-\[\#B91C1C\] {
   color: var(--accent-dark-text) !important;
 }
 
@@ -224,28 +250,25 @@ html[data-theme="dark"] .text-\[\#991B1B\] {
   color: #FCA5A5 !important;
 }
 
-html[data-theme="dark"] .text-\[\#F9F8F5\] {
-  color: #F5F3EE !important;
-}
-
-/* Keep solid accent buttons crisp white text */
+/* Primary/Accent Buttons stay high contrast */
 html[data-theme="dark"] button.bg-\[\#B91C1C\],
 html[data-theme="dark"] a.bg-\[\#B91C1C\],
-html[data-theme="dark"] .bg-\[\#B91C1C\].text-white {
+html[data-theme="dark"] .bg-\[\#B91C1C\].text-white,
+html[data-theme="dark"] .bg-\[\#B91C1C\] span {
   color: #FFFFFF !important;
 }
 
 html[data-theme="dark"] button.bg-\[\#161616\] {
   background-color: #2E2B25 !important;
   color: #F5F3EE !important;
-  border-color: rgba(245, 243, 238, 0.22) !important;
+  border-color: rgba(245, 243, 238, 0.24) !important;
 }
 html[data-theme="dark"] button.bg-\[\#161616\]:hover {
   background-color: var(--accent-color) !important;
   color: #FFFFFF !important;
 }
 
-/* Borders & Dividers */
+/* Borders */
 html[data-theme="dark"] .border-\[\#161616\]\/15,
 html[data-theme="dark"] .border-\[\#161616\]\/14,
 html[data-theme="dark"] .border-\[\#161616\]\/12,
@@ -254,7 +277,7 @@ html[data-theme="dark"] .border-\[\#161616\]\/8 {
   border-color: rgba(245, 243, 238, 0.16) !important;
 }
 
-/* Form Controls */
+/* Inputs & Tables */
 html[data-theme="dark"] input,
 html[data-theme="dark"] select,
 html[data-theme="dark"] textarea {
@@ -269,5 +292,40 @@ html[data-theme="dark"] textarea::placeholder {
 html[data-theme="dark"] table th,
 html[data-theme="dark"] table td {
   color: #F5F3EE !important;
-  border-color: rgba(245, 243, 238, 0.12) !important;
+  border-color: rgba(245, 243, 238, 0.14) !important;
+}
+/* Force SVG dark ink strokes/fills to adapt cleanly in dark mode */
+html[data-theme="dark"] svg text[fill="#161616"] {
+  fill: #F5F3EE !important;
+}
+html[data-theme="dark"] svg text[fill="#57534E"] {
+  fill: #C7C1B7 !important;
+}
+
+/* Arena result pill colors in Dark Mode */
+html[data-theme="dark"] .bg-\[\#ECFDF5\] {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+  color: #D1FAE5 !important;
+}
+html[data-theme="dark"] .bg-\[\#FEF2F2\] {
+  background-color: rgba(239, 68, 68, 0.18) !important;
+  color: #FEE2E2 !important;
+}
+html[data-theme="dark"] .text-\[\#14532D\],
+html[data-theme="dark"] .text-\[\#166534\] {
+  color: #6EE7B7 !important;
+}
+html[data-theme="dark"] .text-\[\#7F1D1D\] {
+  color: #FCA5A5 !important;
+}
+html[data-theme="dark"] .border-\[\#166534\] {
+  border-color: #10B981 !important;
+}
+html[data-theme="dark"] .bg-\[\#166534\] {
+  background-color: #059669 !important;
+  color: #FFFFFF !important;
+}
+/* Ensure hover text on light cards shifts to theme accent in Light Mode too */
+.hover\:border-\[\#161616\]:hover {
+  border-color: var(--accent-color) !important;
 }

@@ -13,7 +13,8 @@ import {
   Users,
 } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
-import { ARENA_MCQ_QUESTIONS } from '../data/arenaMcqQuestions';
+import { ARENA_MCQ_QUESTIONS, McqDifficulty, McqTopic } from '../data/arenaMcqQuestions';
+import { playCorrect, playStart, playSuccess, playWrong } from '../utils/soundFx';
 import { ArenaRoomPanel } from './ArenaRoomPanel';
 import { ArenaLabPanel } from './ArenaLabPanel';
 
@@ -238,6 +239,10 @@ export function ArenaView() {
   const [specXpEarned, setSpecXpEarned] = useState<number | null>(null);
 
   // Mode 04 · Kuis Pilihan Ganda (20 Soal A-E)
+  const [mcqStarted, setMcqStarted] = useState(false);
+  const [mcqDifficulty, setMcqDifficulty] = useState<'semua' | McqDifficulty>('semua');
+  const [mcqTopic, setMcqTopic] = useState<'semua' | McqTopic>('semua');
+  const [mcqCount, setMcqCount] = useState<number>(10);
   const [mcqIdx, setMcqIdx] = useState(0);
   const [mcqSelected, setMcqSelected] = useState<number | null>(null);
   const [mcqResults, setMcqResults] = useState<
@@ -327,7 +332,8 @@ export function ArenaView() {
     );
     setMythDeck(orderIds.map((id) => MYTH_CARDS.find((c) => c.id === id)!));
     setMythIdx(0);
-    setMythStreak(0);
+    playWrong();
+      setMythStreak(0);
     setMythBestStreak(0);
     setMythAnswers([]);
     setMythReveal(null);
@@ -491,13 +497,39 @@ export function ArenaView() {
   const stepInitial = reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 };
   const stepExit = reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 };
 
-  const currentMcq = ARENA_MCQ_QUESTIONS[mcqIdx];
+  const filteredPool = useMemo(() => {
+    return ARENA_MCQ_QUESTIONS.filter((q) => {
+      const okDiff = mcqDifficulty === 'semua' || q.difficulty === mcqDifficulty;
+      const okTopic = mcqTopic === 'semua' || q.topic === mcqTopic;
+      return okDiff && okTopic;
+    });
+  }, [mcqDifficulty, mcqTopic]);
+
+  const activeMcqList = useMemo(() => {
+    const pool = filteredPool.length > 0 ? filteredPool : ARENA_MCQ_QUESTIONS;
+    return pool.slice(0, Math.min(mcqCount, pool.length));
+  }, [filteredPool, mcqCount]);
+
+  const currentMcq = activeMcqList[mcqIdx];
   const optionLetters = ['A', 'B', 'C', 'D', 'E'] as const;
+
+  const startCustomMcq = () => {
+    playStart();
+    setMcqIdx(0);
+    setMcqSelected(null);
+    setMcqResults([]);
+    setMcqFinished(false);
+    setMcqXpEarned(null);
+    setMcqStarted(true);
+  };
 
   const handleMcqPick = async (optionIdx: number) => {
     if (mcqSelected !== null || mcqFinished || !currentMcq) return;
     setMcqSelected(optionIdx);
     const isCorrect = optionIdx === currentMcq.correctIndex;
+    if (isCorrect) playCorrect();
+    else playWrong();
+
     const updated = [
       ...mcqResults,
       {
@@ -507,13 +539,14 @@ export function ArenaView() {
       },
     ];
     setMcqResults(updated);
-    if (updated.length === ARENA_MCQ_QUESTIONS.length) {
+    if (updated.length === activeMcqList.length) {
+      playSuccess();
       const score = updated.filter((r) => r.isCorrect).length;
       const xp = await recordQuizAttempt({
-        assessmentId: 'arena-mcq-20',
-        mode: 'Pilihan Ganda 20 Soal',
+        assessmentId: `arena-mcq-${mcqDifficulty}-${mcqTopic}-${activeMcqList.length}`,
+        mode: `Pilihan Ganda (${activeMcqList.length} Soal)`,
         score,
-        maxScore: ARENA_MCQ_QUESTIONS.length,
+        maxScore: activeMcqList.length,
         answersSummary: updated,
       });
       setMcqXpEarned(xp);
@@ -521,8 +554,9 @@ export function ArenaView() {
   };
 
   const nextMcq = () => {
-    if (mcqIdx + 1 >= ARENA_MCQ_QUESTIONS.length) {
+    if (mcqIdx + 1 >= activeMcqList.length) {
       setMcqFinished(true);
+      playSuccess();
     } else {
       setMcqIdx((i) => i + 1);
       setMcqSelected(null);
@@ -530,6 +564,7 @@ export function ArenaView() {
   };
 
   const resetMcq = () => {
+    setMcqStarted(false);
     setMcqIdx(0);
     setMcqSelected(null);
     setMcqResults([]);
@@ -1124,12 +1159,111 @@ export function ArenaView() {
               exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
             >
-              {!mcqFinished && currentMcq ? (
+              {!mcqStarted ? (
+                <div className="bg-white rounded-2xl border border-[#161616]/12 p-6 sm:p-8 space-y-6">
+                  <div className="space-y-1.5">
+                    <h2 className="font-display text-2xl font-bold text-[#161616]">
+                      Atur Kuis Pilihan Ganda
+                    </h2>
+                    <p className="text-sm text-[#57534E]">
+                      Pilih tingkat kesulitan, bidang soal, dan jumlah soal sebelum mulai. Tersedia {filteredPool.length} soal yang cocok.
+                    </p>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#8F6B24] block">
+                        Tingkat Kesulitan
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {([
+                          { id: 'semua', label: 'Semua' },
+                          { id: 'mudah', label: 'Mudah' },
+                          { id: 'sedang', label: 'Sedang' },
+                          { id: 'sulit', label: 'Sulit' },
+                        ] as const).map((d) => (
+                          <button
+                            key={d.id}
+                            type="button"
+                            onClick={() => setMcqDifficulty(d.id)}
+                            className={`px-4 py-2 rounded-xl border text-xs font-bold transition-colors ${
+                              mcqDifficulty === d.id
+                                ? 'bg-[#B91C1C] text-white border-[#B91C1C]'
+                                : 'bg-[#F9F8F5] text-[#161616] border-[#161616]/15 hover:border-[#B91C1C]'
+                            }`}
+                          >
+                            {d.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#8F6B24] block">
+                        Bidang Soal
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {([
+                          { id: 'semua', label: 'Semua Bidang' },
+                          { id: 'sejarah', label: 'Sejarah 1945' },
+                          { id: 'nilai', label: 'Nilai & Filsafat' },
+                          { id: 'hukum', label: 'Hukum & Pasal' },
+                          { id: 'modern', label: 'Isu Modern' },
+                        ] as const).map((t) => (
+                          <button
+                            key={t.id}
+                            type="button"
+                            onClick={() => setMcqTopic(t.id)}
+                            className={`px-4 py-2 rounded-xl border text-xs font-bold transition-colors ${
+                              mcqTopic === t.id
+                                ? 'bg-[#B91C1C] text-white border-[#B91C1C]'
+                                : 'bg-[#F9F8F5] text-[#161616] border-[#161616]/15 hover:border-[#B91C1C]'
+                            }`}
+                          >
+                            {t.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#8F6B24] block">
+                        Jumlah Soal
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {[5, 10, 15, 20, 30].map((num) => (
+                          <button
+                            key={num}
+                            type="button"
+                            onClick={() => setMcqCount(num)}
+                            className={`px-4 py-2 rounded-xl border text-xs font-bold tabular-nums transition-colors ${
+                              mcqCount === num
+                                ? 'bg-[#161616] text-[#F9F8F5] border-[#161616]'
+                                : 'bg-[#F9F8F5] text-[#161616] border-[#161616]/15 hover:border-[#161616]'
+                            }`}
+                          >
+                            {num} Soal
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={startCustomMcq}
+                    className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#B91C1C] text-white text-sm font-bold hover:bg-[#991B1B] transition-colors ${FOCUS_RING}`}
+                  >
+                    <span>Mulai Kuis ({activeMcqList.length} Soal)</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              ) : !mcqFinished && currentMcq ? (
                 <div className="bg-white rounded-2xl border border-[#161616]/12 p-6 sm:p-8 space-y-6">
                   {/* Top progress */}
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between text-xs font-semibold text-[#57534E] tabular-nums">
-                      <span>Soal {mcqIdx + 1} dari {ARENA_MCQ_QUESTIONS.length}</span>
+                      <span>Soal {mcqIdx + 1} dari {activeMcqList.length}</span>
                       <span className="text-[#8F6B24]">
                         Benar: {mcqResults.filter((r) => r.isCorrect).length}
                       </span>
@@ -1138,7 +1272,7 @@ export function ArenaView() {
                       <div
                         className="h-full bg-[#B91C1C] transition-[width] duration-300"
                         style={{
-                          width: `${((mcqIdx + (mcqSelected !== null ? 1 : 0)) / ARENA_MCQ_QUESTIONS.length) * 100}%`,
+                          width: `${((mcqIdx + (mcqSelected !== null ? 1 : 0)) / activeMcqList.length) * 100}%`,
                         }}
                       />
                     </div>
@@ -1222,7 +1356,7 @@ export function ArenaView() {
                           className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#B91C1C] text-white text-sm font-bold hover:bg-[#991B1B] transition-colors ${FOCUS_RING}`}
                         >
                           <span>
-                            {mcqIdx + 1 >= ARENA_MCQ_QUESTIONS.length
+                            {mcqIdx + 1 >= activeMcqList.length
                               ? 'Lihat Skor Akhir'
                               : 'Soal Berikutnya'}
                           </span>
@@ -1243,14 +1377,14 @@ export function ArenaView() {
                       {mcqXpEarned !== null ? ` · +${mcqXpEarned} XP` : ''}
                     </p>
                     <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#161616] tabular-nums">
-                      {mcqResults.filter((r) => r.isCorrect).length} / {ARENA_MCQ_QUESTIONS.length} Benar
+                      {mcqResults.filter((r) => r.isCorrect).length} / {activeMcqList.length} Benar
                     </h2>
                     <p className="text-sm text-[#57534E]">
                       Nilai akhir:{' '}
                       <strong className="text-[#161616]">
                         {Math.round(
                           (mcqResults.filter((r) => r.isCorrect).length /
-                            ARENA_MCQ_QUESTIONS.length) *
+                            activeMcqList.length) *
                             100
                         )}
                       </strong>

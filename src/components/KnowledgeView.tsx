@@ -3,6 +3,7 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, Check, Clock } from 'lucide-react';
 import { KNOWLEDGE_MODULES } from '../data/knowledgeModules';
 import { usePlatform } from '../context/PlatformContext';
+import { HeroesGallery } from './HeroesGallery';
 import { KnowledgeModule } from '../types/platform';
 import { ReadingDrawer } from './ui/ReadingDrawer';
 import {
@@ -881,6 +882,8 @@ export function KnowledgeView() {
       </footer>
 
       {/* Visual 7-Module Slide-Over Drawer */}
+      <HeroesGallery />
+
       <ReadingDrawer
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
