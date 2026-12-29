@@ -1,0 +1,1 @@
+import{j as r,a as n}from"./vendor-motion-ChX5Gn3s.js";function o(s){return s.split(/(\*[^*\n]+\*)/g).map((t,e)=>t.startsWith("*")&&t.endsWith("*")&&t.length>2?r.jsx("em",{className:"font-serif italic text-[1.06em] text-[#B91C1C]",children:t.slice(1,-1)},e):r.jsx(n.Fragment,{children:t},e))}export{o as r};

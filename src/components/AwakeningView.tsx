@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll } from 'framer-motion';
-import { ArrowDown, ArrowRight, Minus, Plus, RotateCcw } from 'lucide-react';
+import { ArrowRight, Minus, Plus } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
 import { PlatformSection } from '../types/platform';
 import { GarudaMonument3D } from './three/GarudaMonument3D';
@@ -300,9 +300,7 @@ const EXPERIENCE_SPACES: SpaceShowcaseItem[] = [
  * 3) Open Typographic Broadsheet of Lima Sila (CSS grid-row accordion, no neon cards)
  * 4) Shared Specimen Exhibition Directory uniting all 4 interactive worlds
  */
-export function AwakeningView({
-  onReplayIntro,
-}: {
+export function AwakeningView({}: {
   onReplayIntro?: () => void;
 }) {
   const { reducedMotion, navigateTo } = usePlatform();
