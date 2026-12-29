@@ -12,6 +12,7 @@ import type * as auth from "../auth.js";
 import type * as authActions from "../authActions.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as mentor from "../mentor.js";
+import type * as multiplayerQuiz from "../multiplayerQuiz.js";
 import type * as progress from "../progress.js";
 import type * as users from "../users.js";
 
@@ -26,6 +27,7 @@ declare const fullApi: ApiFromModules<{
   authActions: typeof authActions;
   "lib/auth": typeof lib_auth;
   mentor: typeof mentor;
+  multiplayerQuiz: typeof multiplayerQuiz;
   progress: typeof progress;
   users: typeof users;
 }>;
