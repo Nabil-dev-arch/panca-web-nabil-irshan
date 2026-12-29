@@ -52,7 +52,6 @@ export function ArenaRoomPanel() {
     if (
       !activeCode &&
       myActiveRoom?.code &&
-      myActiveRoom.status !== 'finished' &&
       myActiveRoom.code !== dismissedCodeRef.current
     ) {
       setActiveCode(myActiveRoom.code);
